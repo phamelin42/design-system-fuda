@@ -61,14 +61,14 @@ inject(FdThemeService).set('dark'); // ou .toggle()
 
 ## Composants
 
-| Famille               | Composants                                                                                               |
-| --------------------- | -------------------------------------------------------------------------------------------------------- |
-| Identité              | `fd-emblem`, `fd-avatar`, `fd-avatar-group`, `emblemFor(id)`                                             |
-| Actions               | `button[fdButton]`, `a[fdButton]`, `button[fdIconButton]`, `a[fdLink]`, `fd-spinner`                     |
-| Formulaires           | `fd-text-field`, `fd-select`, `fd-checkbox`, `fd-radio-group`, `fd-switch`                               |
-| Statut                | `fd-badge`, `fd-chip`, `fd-alert`, `FdToastService`, `fd-progress`                                       |
-| Navigation et contenu | `fd-tabs`, `fd-breadcrumb`, `a[fdCard]`, `fd-divider`, `fd-accordion`, `fd-empty-state`                  |
-| Superpositions        | `[fdTooltip]`, `FdDialog` (aussi importables depuis `@phamelin/fuda/tooltip` et `@phamelin/fuda/dialog`) |
+| Famille               | Composants                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| Identité              | `fd-emblem`, `fd-avatar`, `fd-avatar-group`, `emblemFor(id)`                               |
+| Actions               | `button[fdButton]`, `a[fdButton]`, `button[fdIconButton]`, `a[fdLink]`, `fd-spinner`       |
+| Formulaires           | `fd-text-field`, `fd-select`, `fd-checkbox`, `fd-radio-group`, `fd-switch`                 |
+| Statut                | `fd-badge`, `fd-chip`, `fd-alert`, `FdToastService`, `fd-progress`                         |
+| Navigation et contenu | `fd-tabs`, `fd-breadcrumb`, `a[fdCard]`, `fd-divider`, `fd-accordion`, `fd-empty-state`    |
+| Superpositions        | `[fdTooltip]`, `FdDialog` (à importer de `@phamelin/fuda/dialog`, voir le README du dépôt) |
 
 L'API de chaque composant est documentée dans sa story et dans son `README.md` du design system.
 

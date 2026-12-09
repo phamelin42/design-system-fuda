@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FdIconButton } from '@phamelin/fuda/icon-button';
-import { FdIcon } from '@phamelin/fuda/icon';
+import { FdIconButton } from '../button/icon-button';
+import { FdIcon } from '../icon/icon';
 import { FdTooltip } from './tooltip';
 
 @Component({

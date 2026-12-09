@@ -10,7 +10,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "Recommended import: `import { FdTooltip } from '@phamelin/fuda/tooltip'` (also re-exported by `@phamelin/fuda`). `button[fdIconButton]` already carries the tooltip, so any app using icon buttons loads `@angular/cdk/overlay` anyway.",
+          '`fdTooltip` is imported from `@phamelin/fuda`. `button[fdIconButton]` already carries it, so any app using icon buttons loads `@angular/cdk/overlay` anyway.',
       },
     },
   },

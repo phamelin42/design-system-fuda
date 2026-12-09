@@ -1,7 +1,8 @@
 import { DIALOG_DATA } from '@angular/cdk/dialog';
 import { Component, inject, input, signal } from '@angular/core';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vite';
-import { FdButton, FdDialog, FdDialogFrame, FdDialogRef } from '../../src/public-api';
+import { FdButton } from '../../src/public-api';
+import { FdDialog, FdDialogFrame, FdDialogRef } from '../../dialog/src/public-api';
 import { all, bool, pick, text } from '../controls';
 
 type Role = 'dialog' | 'alertdialog';
@@ -79,7 +80,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "Recommended import: `import { FdDialog } from '@phamelin/fuda/dialog'`. `@phamelin/fuda` still re-exports it, but that re-export pulls the dialog and `@angular/cdk/dialog` into the initial bundle of an esbuild app, even when only a lazy page opens dialogs.",
+          'Import `FdDialog`, `FdDialogRef` and `FdDialogFrame` from `@phamelin/fuda/dialog` (since 0.2.0 they are no longer exported by `@phamelin/fuda`). This keeps the dialog and `@angular/cdk/dialog` out of the initial bundle when only a lazy page opens dialogs.',
       },
     },
   },

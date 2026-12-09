@@ -1,5 +1,5 @@
 import { Component, computed, input, ViewEncapsulation } from '@angular/core';
-import { FdTooltip } from '@phamelin/fuda/tooltip';
+import { FdTooltip } from '../tooltip/tooltip';
 
 /**
  * Bouton carré qui ne montre qu'une icône : `<button fdIconButton label="Modifier"><svg fdIcon="edit" /></button>`.

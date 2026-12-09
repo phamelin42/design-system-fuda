@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FdButton } from '../../src/lib/button/button';
+import { FdButton } from '@phamelin/fuda';
 import { FdDialog, FdDialogFrame, FdDialogRef } from './dialog';
 
 @Component({

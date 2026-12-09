@@ -27,7 +27,7 @@ Dans `angular.json` (ou dans votre feuille de styles globale) :
 
 ### Alias `fuda` et installation depuis git
 
-Depuis la 0.2.0, les points d'entrée secondaires s'importent entre eux par leur nom réel (`@phamelin/fuda/icon`…). L'alias npm `fuda@npm:@phamelin/fuda` et l'installation depuis git (le paquet y porte le nom `fuda`) ne les résolvent donc plus : un projet qui les utilisait passe à `@phamelin/fuda` (remplacer les imports `from 'fuda'` et les chemins de styles).
+Le dialogue (`@phamelin/fuda/dialog`) importe le point d'entrée principal par son nom réel, `@phamelin/fuda`. L'alias npm `fuda@npm:@phamelin/fuda` et l'installation depuis git (le paquet y porte le nom `fuda`) ne le résolvent donc pas : un projet qui les utilise passe à `@phamelin/fuda` (imports `from 'fuda'` et chemins de styles à remplacer).
 
 ### Publier une version
 
@@ -80,17 +80,18 @@ inject(FdThemeService).set('dark'); // ou .toggle()
 | Navigation et contenu | `fd-tabs`, `fd-breadcrumb`, `a[fdCard]`, `fd-divider`, `fd-accordion`, `fd-empty-state` |
 | Superpositions        | `[fdTooltip]`, `FdDialog`                                                               |
 
-### Points d'entrée
+### Rupture en 0.2.0 : le dialogue a son point d'entrée
 
-Tout reste importable depuis `@phamelin/fuda`. Les composants qui tirent le CDK (`@angular/cdk/dialog`, `overlay`, `portal`) ont aussi un point d'entrée à eux, pour que leur code reste dans le chunk paresseux de la page qui s'en sert :
+`FdDialog`, `FdDialogFrame`, `FdDialogRef`, `FdDialogConfig` et `FD_DIALOG_IDS` ne s'importent **plus** de `@phamelin/fuda` mais de `@phamelin/fuda/dialog` :
 
-| Import                                              | Contenu                                                                                           |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `@phamelin/fuda/dialog`                             | `FdDialog`, `FdDialogFrame`, `FdDialogRef`, `FD_DIALOG_IDS`                                       |
-| `@phamelin/fuda/tooltip`                            | `FdTooltip`                                                                                       |
-| `@phamelin/fuda/icon`, `@phamelin/fuda/icon-button` | `FdIcon`, `FdIconButton` (séparés pour que le dialogue n'importe pas le point d'entrée principal) |
+```ts
+// avant (0.1.x)
+import { FdDialog } from '@phamelin/fuda';
+// depuis la 0.2.0
+import { FdDialog } from '@phamelin/fuda/dialog';
+```
 
-**Compatibilité** : le point d'entrée principal réexporte tout cela, donc `import { FdDialog } from '@phamelin/fuda'` continue de marcher. Mesuré avec esbuild (Angular 22), cette réexportation suffit à ranger le module du dialogue dans le chunk initial dès que le point d'entrée principal est importé quelque part au démarrage, même si la page paresseuse importe `@phamelin/fuda/dialog` : préférer néanmoins cet import, seul à profiter du découpage le jour où la réexportation sera retirée.
+Pourquoi : `@angular/cdk/dialog` et le code du dialogue entraient dans le bundle initial d'une application dès qu'un `FdButton` y figurait, même si seule une page paresseuse ouvrait un dialogue. Mesuré dans un projet Angular 22 (esbuild), avec une page paresseuse qui injecte `FdDialog` : 501,3 ko au démarrage avec la 0.1.1, 477,2 ko avec la 0.2.0 (-24,1 ko bruts, -5,4 ko transférés) ; le dialogue (25,5 ko) part dans le chunk de la page. Une réexportation depuis le point d'entrée principal, même nommée, annule ce gain (le dialogue retombe dans le chunk initial) : il n'y en a donc pas. Le reste des composants, infobulle comprise, s'importe toujours de `@phamelin/fuda`.
 
 L'API de chaque composant est documentée dans sa story et dans son `README.md` du design system.
 

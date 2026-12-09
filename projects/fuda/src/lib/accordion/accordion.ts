@@ -7,7 +7,7 @@ import {
   model,
   ViewEncapsulation,
 } from '@angular/core';
-import { FdIcon } from '@phamelin/fuda/icon';
+import { FdIcon } from '../icon/icon';
 
 /** Liste de sections repliables : des `fd-accordion-item` en contenu. */
 @Component({
