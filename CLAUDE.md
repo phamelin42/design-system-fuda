@@ -42,6 +42,7 @@ Une tâche est terminée quand `lint`, `typecheck`, `test` et `build` sont verts
 
 - Angular 22 : composants standalone, `OnPush` et zoneless sont les valeurs par défaut, on ne les répète pas. Aucun NgModule, aucun `standalone: true`.
 - Signaux partout : `input()`, `input.required()`, `model()`, `output()`, `computed()`, `viewChild()`, `contentChildren()`. Pas de `@Input`/`@Output`, pas de `ngOnChanges`. Les drapeaux booléens utilisent `{ transform: booleanAttribute }` pour s'écrire `<fd-switch disabled>`.
+- **Jamais d'import statique de `@angular/cdk/overlay` ni `portal` dans le FESM principal** : `FdTooltip` les charge par `import()` à la première ouverture (sinon ~31 ko de CDK dans le bundle initial de toute application qui pose un `FdIconButton`, mesuré dans jeanette). `tools/check-fesm.mjs` le vérifie à la fin de `npm run build`.
 - Contrôle de flux natif (`@if`, `@for`, `@switch`), jamais `*ngIf`.
 - `host: {}` dans le décorateur, pas de `@HostBinding`/`@HostListener`. `inject()` plutôt que l'injection par constructeur.
 - Sélecteurs préfixés `fd` ; composants posés sur l'élément natif quand c'est possible (`button[fdButton]`, `a[fdCard]`, `svg[fdIcon]`) pour garder la sémantique HTML. Ces sélecteurs d'attribut portent un `eslint-disable` expliqué.
