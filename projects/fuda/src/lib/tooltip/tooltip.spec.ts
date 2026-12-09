@@ -35,6 +35,7 @@ describe('FdTooltip', () => {
     expect(panel()).toBeNull();
 
     await vi.advanceTimersByTimeAsync(1);
+    await vi.waitFor(() => expect(panel()).not.toBeNull());
     fixture.detectChanges();
     expect(panel()!.getAttribute('role')).toBe('tooltip');
     expect(panel()!.textContent!.trim()).toBe('Partager le carnet');
@@ -46,8 +47,9 @@ describe('FdTooltip', () => {
     vi.spyOn(button, 'matches').mockReturnValue(true);
 
     button.dispatchEvent(new Event('focus'));
+    // Le CDK se charge à la première ouverture : la bulle apparaît quelques micro-tâches plus tard.
+    await vi.waitFor(() => expect(panel()).not.toBeNull());
     fixture.detectChanges();
-    expect(panel()).not.toBeNull();
 
     button.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     await vi.advanceTimersByTimeAsync(500);
@@ -67,9 +69,31 @@ describe('FdTooltip', () => {
     vi.spyOn(iconButton, 'matches').mockReturnValue(true);
 
     iconButton.dispatchEvent(new Event('focus'));
+    await vi.waitFor(() => expect(panel()).not.toBeNull());
     fixture.detectChanges();
     expect(panel()!.textContent!.trim()).toBe("Modifier l'étape");
     expect(iconButton.getAttribute('aria-label')).toBe("Modifier l'étape");
     expect(iconButton.hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it("n'ouvre rien quand le contrôle perd le focus avant la fin du chargement du CDK", async () => {
+    const { button, panel } = await setup();
+    vi.spyOn(button, 'matches').mockReturnValue(true);
+
+    button.dispatchEvent(new Event('focus'));
+    button.dispatchEvent(new Event('blur'));
+    await vi.advanceTimersByTimeAsync(1000);
+    await vi.waitFor(() => expect(document.querySelector('.fd-tooltip')).toBeNull());
+    expect(panel()).toBeNull();
+  });
+
+  it("n'ouvre rien quand le contrôle est détruit pendant le chargement du CDK", async () => {
+    const { fixture, button, panel } = await setup();
+    vi.spyOn(button, 'matches').mockReturnValue(true);
+
+    button.dispatchEvent(new Event('focus'));
+    fixture.destroy();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(panel()).toBeNull();
   });
 });
