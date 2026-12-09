@@ -14,8 +14,23 @@ test('toast: "uchi" entrance by default', async ({ page }) => {
   expect(await animationOf(await showToast(page))).toBe('fd-uchi');
 });
 
+const sheetAnimation = async (page: import('@playwright/test').Page) => {
+  await page.goto('/iframe.html?id=overlays-sheet--default&viewMode=story');
+  const sheet = page.locator('.fd-sheet[open]');
+  await sheet.waitFor();
+  return sheet.evaluate((el) => getComputedStyle(el).animationName);
+};
+
+test('sheet: slides up from the bottom by default', async ({ page }) => {
+  expect(await sheetAnimation(page)).toBe('fd-sheet-in');
+});
+
 test.describe('prefers-reduced-motion', () => {
   test.use({ reducedMotion: 'reduce' });
+
+  test('sheet: plain fade instead of the slide', async ({ page }) => {
+    expect(await sheetAnimation(page)).toBe('fd-fade');
+  });
 
   test('toast: plain fade instead of "uchi"', async ({ page }) => {
     expect(await animationOf(await showToast(page))).toBe('fd-fade');

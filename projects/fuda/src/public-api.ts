@@ -28,3 +28,4 @@ export * from './lib/nav-bar/nav-bar';
 export * from './lib/nav-bar/nav-item';
 export * from './lib/app-bar/app-bar';
 export * from './lib/fab/fab';
+export * from './lib/sheet/sheet';
