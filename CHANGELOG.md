@@ -2,7 +2,17 @@
 
 Les versions suivent [semver](https://semver.org/lang/fr/). En 0.x, une rupture monte la version mineure : une dépendance en `^0.1.x` ne passe pas seule en 0.2.0.
 
-## 0.2.0
+## 0.3.0
+
+Reprend la 0.2.0, jamais publiée sur npm (dernière version publiée : 0.1.0) : la rupture ci-dessous est donc à lire par qui passe de la 0.1.0 à la 0.3.0.
+
+### Ajouts
+
+- Composants d'application : `fd-nav-bar` avec `a[fdNavItem]` (barre d'onglets du bas ou rail vertical, pastille de notification, page courante par `aria-current="page"`), `fd-app-bar` (barre de titre collée en haut), `button[fdFab]` (bouton flottant) et `fd-sheet` (feuille du bas sur `<dialog>` natif, garde `canClose`, focus rendu à l'élément d'ouverture). Aucun n'importe `@angular/cdk` : le point d'entrée principal reste sans CDK statique.
+- Huit icônes : `home`, `checklist`, `meal`, `thermometer`, `message`, `settings`, `arrow-left` et `user`.
+- Marges d'encoche (`env(safe-area-inset-*)`) surchargeables par `--fd-safe-top` et `--fd-safe-bottom` ; `--fd-fab-offset` relève le bouton flottant au-dessus d'une barre d'onglets.
+
+## 0.2.0 (non publiée)
 
 ### Rupture
 
