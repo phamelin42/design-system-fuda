@@ -1,5 +1,6 @@
 export * from './lib/theme/theme.service';
-export * from './lib/icon/icon';
+// ICONS reste interne (testé par la spec) : seuls le composant et le type du nom sont publics.
+export { FdIcon, type FdIconName } from './lib/icon/icon';
 export * from './lib/emblem/emblem';
 export * from './lib/avatar/avatar';
 export * from './lib/spinner/spinner';

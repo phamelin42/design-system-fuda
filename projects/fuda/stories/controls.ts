@@ -41,5 +41,15 @@ export const ICON_NAMES = [
   'more',
   'search',
   'pin',
+  'chevron-right',
+  'chevron-down',
+  'home',
+  'checklist',
+  'meal',
+  'thermometer',
+  'message',
+  'settings',
+  'arrow-left',
+  'user',
 ];
 export const EMBLEMS = [...EMBLEM_NAMES];

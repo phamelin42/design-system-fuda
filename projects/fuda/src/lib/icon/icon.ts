@@ -7,7 +7,7 @@ interface IconShape {
 }
 
 /** Tracés des planches de référence (grille 24px, trait de 2px). Lucide reste le plus proche en substitution. */
-const ICONS = {
+export const ICONS = {
   plus: { paths: ['M12 5v14M5 12h14'] },
   trash: {
     paths: ['M4 7h16M10 11v6M14 11v6M6 7l1 12.2A2 2 0 0 0 9 21h6a2 2 0 0 0 2-1.8L18 7M9 7V4.5h6V7'],
@@ -35,6 +35,26 @@ const ICONS = {
   },
   'chevron-right': { paths: ['M9 6l6 6-6 6'] },
   'chevron-down': { paths: ['M6 9l6 6 6-6'] },
+  // Navigation d'une app : tracés dessinés pour Fuda dans le même style (pas de reprise de Lucide).
+  home: { paths: ['M4 11l8-7 8 7M6 9.5V19a1 1 0 0 0 1 1h3.5v-5.5h3V20H17a1 1 0 0 0 1-1V9.5'] },
+  checklist: { paths: ['M4 7l1.8 1.8L9 5.5M4 16.5l1.8 1.8L9 15M12.5 7h7.5M12.5 16.5h7.5'] },
+  meal: {
+    paths: ['M5.5 4v6.5a2 2 0 0 0 4 0V4M7.5 4v16M17.5 20V4c-2.2 1.2-3 4-3 7h3'],
+  },
+  thermometer: { paths: ['M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0zM12 9v8'] },
+  message: {
+    paths: [
+      'M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4.5 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z',
+    ],
+  },
+  settings: {
+    paths: [
+      'M12 3.5l1.6 2.1 2.6-.6.9 2.5 2.5.9-.6 2.6 2.1 1.6-2.1 1.6.6 2.6-2.5.9-.9 2.5-2.6-.6L12 20.5l-1.6-2.1-2.6.6-.9-2.5-2.5-.9.6-2.6L3 12l2.1-1.6-.6-2.6 2.5-.9.9-2.5 2.6.6L12 3.5z',
+    ],
+    circle: [12, 12, 3],
+  },
+  'arrow-left': { paths: ['M19 12H5M11 6l-6 6 6 6'] },
+  user: { paths: ['M5 20a7 7 0 0 1 14 0'], circle: [12, 8, 4] },
 } satisfies Record<string, IconShape>;
 
 export type FdIconName = keyof typeof ICONS;
