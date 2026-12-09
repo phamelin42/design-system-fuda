@@ -1,5 +1,4 @@
-import { Overlay, OverlayRef, ConnectedPosition } from '@angular/cdk/overlay';
-import { ComponentPortal } from '@angular/cdk/portal';
+import type { ConnectedPosition, OverlayRef } from '@angular/cdk/overlay';
 import {
   Component,
   ComponentRef,
@@ -7,12 +6,31 @@ import {
   Directive,
   ElementRef,
   inject,
+  Injector,
   input,
   signal,
   ViewEncapsulation,
 } from '@angular/core';
 
 export type FdTooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
+
+/**
+ * Le CDK (overlay + portal, ~50 ko) ne se charge qu'à la première ouverture : un import statique
+ * le rangerait dans le chunk initial de toute application qui pose un `FdIconButton`, car Fuda est
+ * livré en un seul fichier. Ne jamais le réimporter en tête de fichier (`tools/check-fesm.mjs`).
+ */
+let cdkModules:
+  | Promise<[typeof import('@angular/cdk/overlay'), typeof import('@angular/cdk/portal')]>
+  | undefined;
+function loadCdk() {
+  cdkModules ??= Promise.all([import('@angular/cdk/overlay'), import('@angular/cdk/portal')]).catch(
+    (error: unknown) => {
+      cdkModules = undefined; // un échec réseau ne doit pas être mémorisé
+      throw error;
+    },
+  );
+  return cdkModules;
+}
 
 const OFFSET = 10;
 const SHOW_DELAY = 400; // ms au survol ; le focus clavier ouvre sans délai
@@ -99,12 +117,15 @@ export class FdTooltip {
   readonly placement = input<FdTooltipPlacement>('top');
 
   private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly overlay = inject(Overlay);
+  private readonly injector = inject(Injector);
   private readonly panelId = `fd-tooltip-${nextId++}`;
 
   private overlayRef?: OverlayRef;
   private panel?: ComponentRef<FdTooltipPanel>;
   private timer?: ReturnType<typeof setTimeout>;
+  /** Jeton de l'ouverture en attente du CDK ; remis à 0 par `close()` et `dispose()` pour l'annuler. */
+  private pending = 0;
+  private lastToken = 0;
   protected readonly isOpen = signal(false);
 
   constructor() {
@@ -119,11 +140,13 @@ export class FdTooltip {
 
   protected onPointerEnter(event: PointerEvent): void {
     if (event.pointerType === 'touch') return;
-    this.schedule(() => this.show(), SHOW_DELAY);
+    // Le CDK se charge pendant le délai de 400 ms : la bulle n'attend alors plus rien.
+    loadCdk().catch(() => undefined);
+    this.schedule(() => void this.show(), SHOW_DELAY);
   }
 
   protected onFocus(): void {
-    if (this.host.matches(':focus-visible')) this.show();
+    if (this.host.matches(':focus-visible')) void this.show();
   }
 
   protected hide(immediately = false): void {
@@ -135,20 +158,33 @@ export class FdTooltip {
     this.timer = setTimeout(action, delay);
   }
 
-  private show(): void {
+  private async show(): Promise<void> {
     clearTimeout(this.timer);
     if (this.isOpen()) return;
 
+    const token = (this.pending = ++this.lastToken);
+    let modules;
+    try {
+      modules = await loadCdk();
+    } catch {
+      return; // CDK injoignable : pas d'infobulle, le contrôle se suffit (aria-label)
+    }
+    // Fermée, quittée ou détruite pendant le chargement : on n'ouvre rien.
+    if (token !== this.pending) return;
+    this.pending = 0;
+    const [{ Overlay }, { ComponentPortal }] = modules;
+    const overlay = this.injector.get(Overlay);
+
     const preferred = this.placement();
-    const positionStrategy = this.overlay
+    const positionStrategy = overlay
       .position()
       .flexibleConnectedTo(this.host)
       .withPositions([POSITIONS[preferred], POSITIONS[OPPOSITE[preferred]]])
       .withPush(false);
 
-    this.overlayRef = this.overlay.create({
+    this.overlayRef = overlay.create({
       positionStrategy,
-      scrollStrategy: this.overlay.scrollStrategies.close(),
+      scrollStrategy: overlay.scrollStrategies.close(),
     });
     this.panel = this.overlayRef.attach(new ComponentPortal(FdTooltipPanel));
     this.panel.setInput('text', this.fdTooltip());
@@ -171,6 +207,7 @@ export class FdTooltip {
   }
 
   private close(): void {
+    this.pending = 0;
     if (!this.isOpen()) return;
     this.panel?.instance.open.set(false);
     this.isOpen.set(false);
@@ -181,6 +218,7 @@ export class FdTooltip {
   }
 
   private dispose(): void {
+    this.pending = 0;
     clearTimeout(this.timer);
     this.overlayRef?.dispose();
   }
