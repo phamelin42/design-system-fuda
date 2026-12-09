@@ -5,7 +5,11 @@
   "compilerOptions": {
     "noImplicitOverride": true,
     "paths": {
-      "fuda": ["./dist/fuda"]
+      "fuda": ["./dist/fuda"],
+      "@phamelin/fuda/icon": ["./projects/fuda/icon/src/public-api.ts"],
+      "@phamelin/fuda/icon-button": ["./projects/fuda/icon-button/src/public-api.ts"],
+      "@phamelin/fuda/tooltip": ["./projects/fuda/tooltip/src/public-api.ts"],
+      "@phamelin/fuda/dialog": ["./projects/fuda/dialog/src/public-api.ts"]
     },
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,

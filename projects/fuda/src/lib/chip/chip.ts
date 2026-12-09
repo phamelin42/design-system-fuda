@@ -8,7 +8,7 @@ import {
   output,
   ViewEncapsulation,
 } from '@angular/core';
-import { FdIcon } from '../icon/icon';
+import { FdIcon } from '@phamelin/fuda/icon';
 
 /**
  * Pilule cliquable. Filtre par défaut (`[(selected)]`, bascule) ;

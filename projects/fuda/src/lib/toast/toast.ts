@@ -11,9 +11,9 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { FdTone, TONE_ICONS } from '../alert/alert';
-import { FdIconButton } from '../button/icon-button';
+import { FdIconButton } from '@phamelin/fuda/icon-button';
 import { FdLink } from '../button/link';
-import { FdIcon } from '../icon/icon';
+import { FdIcon } from '@phamelin/fuda/icon';
 
 export interface FdToastOptions {
   tone?: FdTone;

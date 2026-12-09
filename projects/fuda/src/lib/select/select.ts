@@ -8,7 +8,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { FormValueControl, ValidationError } from '@angular/forms/signals';
-import { FdIcon } from '../icon/icon';
+import { FdIcon } from '@phamelin/fuda/icon';
 
 export interface FdSelectOption {
   value: string;

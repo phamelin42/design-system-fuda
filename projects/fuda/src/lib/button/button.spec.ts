@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FdButton, FdButtonVariant } from './button';
-import { FdIcon } from '../icon/icon';
-import { FdIconButton } from './icon-button';
+import { FdIcon } from '@phamelin/fuda/icon';
+import { FdIconButton } from '@phamelin/fuda/icon-button';
 
 @Component({
   imports: [FdButton, FdIconButton, FdIcon],

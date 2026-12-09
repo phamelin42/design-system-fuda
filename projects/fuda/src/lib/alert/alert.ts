@@ -6,8 +6,8 @@ import {
   output,
   ViewEncapsulation,
 } from '@angular/core';
-import { FdIconButton } from '../button/icon-button';
-import { FdIcon, FdIconName } from '../icon/icon';
+import { FdIconButton } from '@phamelin/fuda/icon-button';
+import { FdIcon, FdIconName } from '@phamelin/fuda/icon';
 
 export type FdTone = 'info' | 'success' | 'warning' | 'danger';
 

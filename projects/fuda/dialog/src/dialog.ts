@@ -10,8 +10,8 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { Observable, filter } from 'rxjs';
-import { FdIconButton } from '../button/icon-button';
-import { FdIcon } from '../icon/icon';
+import { FdIconButton } from '@phamelin/fuda/icon-button';
+import { FdIcon } from '@phamelin/fuda/icon';
 
 /** Identifiants des éléments qui nomment et décrivent le dialogue (posés par le service). */
 export const FD_DIALOG_IDS = new InjectionToken<{ title: string; body: string }>('FD_DIALOG_IDS');

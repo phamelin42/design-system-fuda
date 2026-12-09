@@ -8,7 +8,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { FormValueControl, ValidationError } from '@angular/forms/signals';
-import { FdIcon, FdIconName } from '../icon/icon';
+import { FdIcon, FdIconName } from '@phamelin/fuda/icon';
 
 let nextId = 0;
 
