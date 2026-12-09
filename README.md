@@ -91,7 +91,7 @@ import { FdDialog } from '@phamelin/fuda';
 import { FdDialog } from '@phamelin/fuda/dialog';
 ```
 
-Pourquoi : `@angular/cdk/dialog` et le code du dialogue entraient dans le bundle initial d'une application dès qu'un `FdButton` y figurait, même si seule une page paresseuse ouvrait un dialogue. Mesuré dans un projet Angular 22 (esbuild), avec une page paresseuse qui injecte `FdDialog` : 501,3 ko au démarrage avec la 0.1.1, 477,2 ko avec la 0.2.0 (-24,1 ko bruts, -5,4 ko transférés) ; le dialogue (25,5 ko) part dans le chunk de la page. Une réexportation depuis le point d'entrée principal, même nommée, annule ce gain (le dialogue retombe dans le chunk initial) : il n'y en a donc pas. Le reste des composants, infobulle comprise, s'importe toujours de `@phamelin/fuda`.
+Pourquoi : `@angular/cdk/dialog` et le code du dialogue entraient dans le bundle initial d'une application dès qu'un `FdButton` y figurait, même si seule une page paresseuse ouvrait un dialogue. Mesuré dans un projet Angular 22 (esbuild), avec une page paresseuse qui injecte `FdDialog` : 501,3 ko au démarrage avec la 0.1.0, 477,2 ko avec la 0.2.0 (-24,1 ko bruts, -5,4 ko transférés) ; le dialogue (25,5 ko) part dans le chunk de la page. Une réexportation depuis le point d'entrée principal, même nommée, annule ce gain (le dialogue retombe dans le chunk initial) : il n'y en a donc pas. Le reste des composants, infobulle comprise, s'importe toujours de `@phamelin/fuda`.
 
 L'API de chaque composant est documentée dans sa story et dans son `README.md` du design system.
 
