@@ -1,0 +1,36 @@
+.fd-app-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 56px;
+  padding: max(var(--space-2), var(--fd-safe-top, env(safe-area-inset-top, 0px))) var(--space-2)
+    var(--space-2);
+  background: var(--surface-raised);
+  border-bottom: var(--border-hair) solid var(--line);
+  color: var(--ink);
+}
+.fd-app-bar__start,
+.fd-app-bar__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+.fd-app-bar__title {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  padding-inline: var(--space-2);
+  overflow: hidden;
+  font: 400 20px/28px var(--font-display);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fd-app-bar__title > * {
+  margin: 0;
+  overflow: hidden;
+  font: inherit;
+  text-overflow: ellipsis;
+}

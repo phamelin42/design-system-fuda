@@ -26,3 +26,5 @@ export * from './lib/accordion/accordion';
 export * from './lib/empty-state/empty-state';
 export * from './lib/nav-bar/nav-bar';
 export * from './lib/nav-bar/nav-item';
+export * from './lib/app-bar/app-bar';
+export * from './lib/fab/fab';
