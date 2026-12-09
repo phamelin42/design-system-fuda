@@ -90,3 +90,50 @@ test('toast: does not steal focus and is announced in a live region', async ({ p
   ).toContainText('Notebook created');
   await expect(trigger).toBeFocused();
 });
+
+test('sheet: focus enters, stays trapped, Escape closes and focus returns to the opener', async ({
+  page,
+}) => {
+  await page.goto('/iframe.html?id=overlays-sheet--default&viewMode=story&args=open:!false');
+  const opener = page.getByRole('button', { name: 'Open sheet' });
+  const sheet = page.getByRole('dialog', { name: 'New task' });
+
+  await opener.focus();
+  await page.keyboard.press('Enter');
+  await expect(sheet).toBeVisible();
+  // The focus enters on the title (autofocus), not on a control: the name is read, no tooltip on Close.
+  await expect(sheet.getByRole('heading', { name: 'New task' })).toBeFocused();
+
+  // The page behind is inert: Tab cycles in the sheet (or hands over to the browser UI, where nothing in the
+  // page has the focus) and never reaches the opener.
+  for (let i = 0; i < 6; i++) {
+    await page.keyboard.press('Tab');
+    await expect(opener).not.toBeFocused();
+    const insideOrNowhere = await page.evaluate(() => {
+      const active = document.activeElement;
+      return active === document.body || !!active?.closest('dialog.fd-sheet');
+    });
+    expect(insideOrNowhere).toBe(true);
+  }
+
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await expect(opener).toBeFocused();
+});
+
+test('sheet: the guard keeps it open while a field is filled and the user declines', async ({
+  page,
+}) => {
+  await page.goto('/iframe.html?id=overlays-sheet--default&viewMode=story');
+  const sheet = page.getByRole('dialog', { name: 'New task' });
+  await expect(sheet).toBeVisible();
+  await sheet.getByRole('textbox', { name: 'Task title' }).fill('Buy rice');
+
+  page.once('dialog', (confirm) => confirm.dismiss());
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeVisible();
+
+  page.once('dialog', (confirm) => confirm.accept());
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+});

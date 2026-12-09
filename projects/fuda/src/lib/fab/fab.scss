@@ -1,0 +1,36 @@
+.fd-fab {
+  position: fixed;
+  inset-inline-end: var(--space-4);
+  bottom: calc(
+    var(--fd-fab-offset, 0px) + var(--space-4) +
+      var(--fd-safe-bottom, env(safe-area-inset-bottom, 0px))
+  );
+  z-index: var(--layer-sticky);
+  display: inline-grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--sakura);
+  color: var(--on-sakura);
+  box-shadow: var(--shadow-float);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--duration-instant) var(--ease-kaze);
+}
+.fd-fab .fd-icon {
+  inline-size: 24px;
+  block-size: 24px;
+}
+.fd-fab:hover {
+  background: var(--sakura-press);
+}
+.fd-fab:active {
+  transform: translateY(1px);
+}
+.fd-fab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring), var(--shadow-float);
+}

@@ -1,0 +1,62 @@
+.fd-sheet-host {
+  display: contents;
+}
+.fd-sheet {
+  inline-size: min(100%, 600px);
+  max-inline-size: 100%;
+  max-block-size: 85dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-top: var(--border-hair) solid var(--rim);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  animation: fd-sheet-in var(--duration-base) var(--ease-kaze);
+}
+.fd-sheet[open] {
+  display: flex;
+  flex-direction: column;
+}
+.fd-sheet.is-leaving {
+  animation: fd-sheet-out var(--duration-quick) var(--ease-chiru) forwards;
+}
+.fd-sheet::backdrop {
+  background: var(--scrim);
+  animation: fd-fade var(--duration-base) linear;
+}
+.fd-sheet.is-leaving::backdrop {
+  animation: fd-fade-out var(--duration-quick) linear forwards;
+}
+.fd-sheet__handle {
+  flex: none;
+  align-self: center;
+  inline-size: 36px;
+  block-size: 4px;
+  margin-block-start: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--line-strong);
+}
+.fd-sheet__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) 0 var(--space-6);
+}
+.fd-sheet__title:focus {
+  outline: none; /* focus d'ouverture (autofocus) sur un titre non interactif : le nom est lu, pas de bulle sur Fermer */
+}
+.fd-sheet__title {
+  margin: 0;
+  font: 400 20px/28px var(--font-display);
+}
+.fd-sheet__body {
+  min-block-size: 0;
+  padding: var(--space-3) var(--space-6)
+    max(var(--space-6), var(--fd-safe-bottom, env(safe-area-inset-bottom, 0px)));
+  overflow-y: auto;
+}

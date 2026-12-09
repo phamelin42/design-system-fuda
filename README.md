@@ -78,6 +78,7 @@ inject(FdThemeService).set('dark'); // ou .toggle()
 | Formulaires           | `fd-text-field`, `fd-select`, `fd-checkbox`, `fd-radio-group`, `fd-switch`              |
 | Statut                | `fd-badge`, `fd-chip`, `fd-alert`, `FdToastService`, `fd-progress`                      |
 | Navigation et contenu | `fd-tabs`, `fd-breadcrumb`, `a[fdCard]`, `fd-divider`, `fd-accordion`, `fd-empty-state` |
+| Application           | `fd-nav-bar`, `a[fdNavItem]`, `fd-app-bar`, `button[fdFab]`, `fd-sheet`                 |
 | Superpositions        | `[fdTooltip]`, `FdDialog`                                                               |
 
 ### Rupture en 0.2.0 : le dialogue a son point d'entrée
