@@ -28,7 +28,8 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/fuda/tsconfig.spec.json"
+            "tsConfig": "projects/fuda/tsconfig.spec.json",
+            "include": ["**/*.spec.ts", "../*/src/**/*.spec.ts"]
           }
         },
         "lint": {

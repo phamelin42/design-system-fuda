@@ -6,6 +6,14 @@ const PLACEMENTS = ['top', 'right', 'bottom', 'left'] as const;
 
 const meta: Meta = {
   title: 'Overlays/Tooltip',
+  parameters: {
+    docs: {
+      description: {
+        component:
+          '`fdTooltip` is imported from `@phamelin/fuda`. `button[fdIconButton]` already carries it, so any app using icon buttons loads `@angular/cdk/overlay` anyway.',
+      },
+    },
+  },
   decorators: [moduleMetadata({ imports: [FdTooltip, FdButton, FdIconButton, FdIcon] })],
   args: { text: 'Share the notebook', placement: 'all' },
   argTypes: {

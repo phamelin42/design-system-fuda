@@ -5,7 +5,9 @@
   "compilerOptions": {
     "noImplicitOverride": true,
     "paths": {
-      "fuda": ["./dist/fuda"]
+      "fuda": ["./dist/fuda"],
+      "@phamelin/fuda": ["./projects/fuda/src/public-api.ts"],
+      "@phamelin/fuda/dialog": ["./projects/fuda/dialog/src/public-api.ts"]
     },
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,

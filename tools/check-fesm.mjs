@@ -1,11 +1,13 @@
-// Échoue si le FESM principal de la bibliothèque importe statiquement le CDK « overlay » ou « portal ».
-// Pourquoi : Fuda est livré en un seul fichier par entrée ; un import statique range ~50 ko de CDK
-// dans le chunk initial de toute application qui pose un FdIconButton (via FdTooltip).
+// Échoue si le FESM principal de la bibliothèque importe statiquement le CDK « overlay », « portal »
+// ou « dialog ».
+// Pourquoi : Fuda est livré en un seul fichier par entrée ; un import statique range du CDK
+// dans le chunk initial de toute application qui pose un FdIconButton (overlay et portal, via
+// FdTooltip : ~50 ko) ou un FdButton (dialog : ~24 ko, d'où l'entrée secondaire `dialog`).
 // Les `import('…')` dynamiques sont permis : c'est justement le chargement à la demande.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const INTERDITS = ['@angular/cdk/overlay', '@angular/cdk/portal'];
+const INTERDITS = ['@angular/cdk/overlay', '@angular/cdk/portal', '@angular/cdk/dialog'];
 const dossier = process.argv[2] ?? 'dist/fuda/fesm2022';
 
 // Seul le principal : une entrée secondaire (ex. `dialog`) peut garder ses dépendances du CDK.

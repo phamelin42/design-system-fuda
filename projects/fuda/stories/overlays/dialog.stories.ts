@@ -1,7 +1,8 @@
 import { DIALOG_DATA } from '@angular/cdk/dialog';
 import { Component, inject, input, signal } from '@angular/core';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vite';
-import { FdButton, FdDialog, FdDialogFrame, FdDialogRef } from '../../src/public-api';
+import { FdButton } from '../../src/public-api';
+import { FdDialog, FdDialogFrame, FdDialogRef } from '../../dialog/src/public-api';
 import { all, bool, pick, text } from '../controls';
 
 type Role = 'dialog' | 'alertdialog';
@@ -75,6 +76,14 @@ class DemoDialogs {
 
 const meta: Meta = {
   title: 'Overlays/Dialog',
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Import `FdDialog`, `FdDialogRef` and `FdDialogFrame` from `@phamelin/fuda/dialog` (since 0.2.0 they are no longer exported by `@phamelin/fuda`). This keeps the dialog and `@angular/cdk/dialog` out of the initial bundle when only a lazy page opens dialogs.',
+      },
+    },
+  },
   decorators: [moduleMetadata({ imports: [DemoDialogs] })],
   args: {
     role: 'all',

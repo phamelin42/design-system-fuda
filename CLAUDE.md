@@ -8,14 +8,14 @@ Implémentation Angular de **Fuda**, le design system inspiré du hanafuda. Sour
 
 Node ≥ 22.22.3 (exigé par Angular 22).
 
-| Commande | Rôle |
-|---|---|
-| `npm run tokens` | Régénère `projects/fuda/src/styles/tokens.css` depuis `projects/fuda/tokens/tokens.json` |
-| `npm run build` | Tokens, puis build de la lib (`dist/fuda`) |
-| `npm test` | Tests unitaires (Vitest via `ng test`) |
-| `npm run lint` / `npm run typecheck` | ESLint (angular-eslint) / tsc sur la lib, les specs et les stories |
-| `npm run storybook` / `npm run build-storybook` | Documentation vivante |
-| `npm run e2e` | Playwright sur `storybook-static` : visuel Jour/Nuit, axe, clavier, mouvement réduit |
+| Commande                                        | Rôle                                                                                     |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `npm run tokens`                                | Régénère `projects/fuda/src/styles/tokens.css` depuis `projects/fuda/tokens/tokens.json` |
+| `npm run build`                                 | Tokens, puis build de la lib (`dist/fuda`)                                               |
+| `npm test`                                      | Tests unitaires (Vitest via `ng test`)                                                   |
+| `npm run lint` / `npm run typecheck`            | ESLint (angular-eslint) / tsc sur la lib, les specs et les stories                       |
+| `npm run storybook` / `npm run build-storybook` | Documentation vivante                                                                    |
+| `npm run e2e`                                   | Playwright sur `storybook-static` : visuel Jour/Nuit, axe, clavier, mouvement réduit     |
 
 Une tâche est terminée quand `lint`, `typecheck`, `test` et `build` sont verts (et `e2e` si l'apparence ou le clavier change).
 
@@ -26,6 +26,7 @@ Une tâche est terminée quand `lint`, `typecheck`, `test` et `build` sont verts
 - `projects/fuda/tokens/tokens.json` : tokens. Parti de la source de vérité, il en **diverge** désormais (palette, voir plus bas) : ne pas l'écraser en resynchronisant. Ne jamais éditer `tokens.css` à la main.
 - `projects/fuda/src/styles/` : `tokens.css` (généré), `base.css` (reset, keyframes, mouvement réduit), `fonts.css`, `fuda.css` (point d'entrée).
 - `projects/fuda/src/lib/<composant>/` : un dossier par composant, avec `<composant>.ts`, `<composant>.html` (template), `<composant>.scss` (styles) et la spec à côté. `lib/shared/` : partiels SCSS partagés par plusieurs composants (`_field`, `_status`, `_hint`, `_overlay`), importés par `@use '../shared/…'`.
+- **Point d'entrée secondaire `dialog`** (ng-packagr) : `projects/fuda/dialog/` (`ng-package.json` + `src/`), importable par `@phamelin/fuda/dialog`. **Rupture de la 0.2.0** : le dialogue n'est plus réexporté par `@phamelin/fuda` (migration : `from '@phamelin/fuda'` devient `from '@phamelin/fuda/dialog'` pour `FdDialog`, `FdDialogRef`, `FdDialogFrame`, `FdDialogConfig`, `FD_DIALOG_IDS`). Pourquoi : une réexportation, même nommée, range le dialogue et `@angular/cdk/dialog` dans le chunk initial d'une application esbuild (mesuré dans jeanette : 501,3 ko contre 477,2 ko au démarrage avec une page paresseuse qui ouvre un dialogue). Ne jamais la rétablir. Une entrée secondaire peut importer le principal (`from '@phamelin/fuda'`, résolu en local par `paths` de `tsconfig.json`), jamais l'inverse (cycle). Un nouveau composant qui tire un gros morceau du CDK sans que le principal en ait besoin va dans une entrée de ce type ; l'infobulle reste dans le principal (`FdIconButton` la porte en `hostDirectives`). Les specs de l'entrée tournent grâce à l'`include` de la cible `test` d'`angular.json`.
 - `projects/fuda/stories/<famille>/<composant>.stories.ts` : **une seule story par composant**, qui affiche toutes ses variantes, et **chaque `input` du composant a son contrôle** dans le panneau Controls. Règles :
   - une entrée qui définit des variantes (variante/taille/ton d'un bouton, taille d'un spinner…) a l'option `all` par défaut (`all(...)` + `pick(...)` dans `controls.ts`), ou une valeur précise pour n'en montrer qu'une ;
   - un booléen qui définit des variantes (`soft`, `quiet`, `kasumi`, `multiple`…) est un contrôle `both | on | off` (`both` + `states(...)`) ;
@@ -34,13 +35,14 @@ Une tâche est terminée quand `lint`, `typecheck`, `test` et `build` sont verts
   - les entrées objet (`options`, `tabs`, `items`, `names`) passent par un contrôle `object`.
 
   Pas de story par variante, pas de copie « avec contrôles ». Tout le texte de Storybook (titres, descriptions, contenu de démonstration) est en **anglais** ; les textes intégrés à la bibliothèque (libellés ARIA comme « Fermer », « Retirer… ») restent en français.
+
 - `e2e/` : tests Playwright ; `e2e/__screenshots__/` : captures de référence (versionnées).
 
 ## Conventions Angular
 
 - Angular 22 : composants standalone, `OnPush` et zoneless sont les valeurs par défaut, on ne les répète pas. Aucun NgModule, aucun `standalone: true`.
 - Signaux partout : `input()`, `input.required()`, `model()`, `output()`, `computed()`, `viewChild()`, `contentChildren()`. Pas de `@Input`/`@Output`, pas de `ngOnChanges`. Les drapeaux booléens utilisent `{ transform: booleanAttribute }` pour s'écrire `<fd-switch disabled>`.
-- **Jamais d'import statique de `@angular/cdk/overlay` ni `portal` dans le FESM principal** : `FdTooltip` les charge par `import()` à la première ouverture (sinon ~31 ko de CDK dans le bundle initial de toute application qui pose un `FdIconButton`, mesuré dans jeanette). `tools/check-fesm.mjs` le vérifie à la fin de `npm run build`.
+- **Jamais d'import statique de `@angular/cdk/overlay`, `portal` ni `dialog` dans le FESM principal** (le dialogue vit dans l'entrée secondaire) : `FdTooltip` les charge par `import()` à la première ouverture (sinon ~31 ko de CDK dans le bundle initial de toute application qui pose un `FdIconButton`, mesuré dans jeanette). `tools/check-fesm.mjs` le vérifie à la fin de `npm run build`.
 - Contrôle de flux natif (`@if`, `@for`, `@switch`), jamais `*ngIf`.
 - `host: {}` dans le décorateur, pas de `@HostBinding`/`@HostListener`. `inject()` plutôt que l'injection par constructeur.
 - Sélecteurs préfixés `fd` ; composants posés sur l'élément natif quand c'est possible (`button[fdButton]`, `a[fdCard]`, `svg[fdIcon]`) pour garder la sémantique HTML. Ces sélecteurs d'attribut portent un `eslint-disable` expliqué.
@@ -90,5 +92,5 @@ Une tâche est terminée quand `lint`, `typecheck`, `test` et `build` sont verts
 
 1. Lire son `README.md` et sa `preview.html` dans la source de vérité.
 2. Écrire ses styles dans `<nom>.scss` (valeurs de tokens uniquement, classes de la planche si elles existent) et son template dans `<nom>.html`.
-3. Écrire le composant (`@Component` avec `templateUrl`, `styleUrl` et `ViewEncapsulation.None`) et sa spec dans `src/lib/<nom>/`, l'exporter dans `src/public-api.ts`.
+3. Écrire le composant (`@Component` avec `templateUrl`, `styleUrl` et `ViewEncapsulation.None`) et sa spec dans `src/lib/<nom>/`, l'exporter dans `src/public-api.ts` (un composant qui tire le CDK dialog va dans un point d'entrée secondaire, voir Structure).
 4. Ajouter une story (textes de la planche) ; `npm run e2e -- --update-snapshots` pour la capture, puis la relire.

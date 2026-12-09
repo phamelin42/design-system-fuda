@@ -23,4 +23,3 @@ export * from './lib/card/card';
 export * from './lib/divider/divider';
 export * from './lib/accordion/accordion';
 export * from './lib/empty-state/empty-state';
-export * from './lib/dialog/dialog';
