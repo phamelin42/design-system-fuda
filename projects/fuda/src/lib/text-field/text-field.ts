@@ -41,6 +41,13 @@ export class FdTextField implements FormValueControl<string> {
   readonly placeholder = input('');
   readonly type = input<'text' | 'email' | 'search' | 'tel' | 'url' | 'password'>('text');
 
+  /**
+   * Finalité de la saisie (WCAG 1.3.5), transmise à l'`<input>` ou au `<textarea>` natif.
+   * Une page de connexion pose `username` et `current-password` pour que les gestionnaires de mots
+   * de passe remplissent le champ. Absente, l'attribut n'est pas posé.
+   */
+  readonly autocomplete = input<string>();
+
   // Entrées renseignées par la directive de Signal Forms.
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly invalid = input(false, { transform: booleanAttribute });

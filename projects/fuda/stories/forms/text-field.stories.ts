@@ -18,6 +18,7 @@ const meta: Meta = {
     icon: '',
     placeholder: '',
     type: 'text',
+    autocomplete: '',
     disabled: false,
     invalid: false,
     touched: false,
@@ -37,6 +38,11 @@ const meta: Meta = {
     icon: choice(['', 'search', 'pin', 'edit', 'info']),
     placeholder: text,
     type: choice(['text', 'email', 'search', 'tel', 'url', 'password']),
+    autocomplete: {
+      ...text,
+      description:
+        'Purpose of the input (WCAG 1.3.5), for example `username` or `current-password`; unset by default',
+    },
     disabled: bool,
     invalid: { ...bool, description: 'Set by Signal Forms' },
     touched: {
@@ -51,7 +57,7 @@ const meta: Meta = {
       <div style="display: grid; gap: 24px; width: 340px">
         <fd-text-field [value]="value" [label]="label" [hint]="hint || undefined" [error]="error || undefined" [optional]="optional"
           [multiline]="multiline" [maxLength]="maxLength || undefined" [icon]="icon || undefined" [placeholder]="placeholder"
-          [type]="type" [disabled]="disabled" [invalid]="invalid" [touched]="touched" [errors]="errors" />
+          [type]="type" [autocomplete]="autocomplete || undefined" [disabled]="disabled" [invalid]="invalid" [touched]="touched" [errors]="errors" />
         <fd-text-field label="Home city" optional placeholder="For example Lyon" />
         <fd-text-field label="Short name" error="The name must be at least 3 characters long." />
         <fd-text-field label="Search a stop" icon="search" placeholder="Temple, garden, district…" />

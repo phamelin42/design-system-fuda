@@ -31,6 +31,20 @@ class WithSignalForms {
   });
 }
 
+@Component({
+  imports: [FdTextField],
+  template: `<fd-text-field
+    label="Mot de passe"
+    type="password"
+    [multiline]="multiline()"
+    [autocomplete]="autocomplete()"
+  />`,
+})
+class WithAutocomplete {
+  autocomplete = signal<string | undefined>(undefined);
+  multiline = signal(false);
+}
+
 describe('FdTextField', () => {
   it('relie le libellé, la valeur et le compteur', async () => {
     const fixture = TestBed.createComponent(Standalone);
@@ -87,5 +101,49 @@ describe('FdTextField', () => {
     await fixture.whenStable();
     expect(fixture.componentInstance.model().name).toBe('Kyoto');
     expect(host.querySelector('.fd-field__error')).toBeNull();
+  });
+
+  describe('autocomplete', () => {
+    const setup = async () => {
+      const fixture = TestBed.createComponent(WithAutocomplete);
+      await fixture.whenStable();
+      const field = () => (fixture.nativeElement as HTMLElement).querySelector('input, textarea')!;
+      return { fixture, field };
+    };
+
+    it("ne pose pas l'attribut quand l'entrée est absente", async () => {
+      const { field } = await setup();
+      expect(field().hasAttribute('autocomplete')).toBe(false);
+    });
+
+    it("pose exactement la valeur donnée sur l'input", async () => {
+      const { fixture, field } = await setup();
+      fixture.componentInstance.autocomplete.set('current-password');
+      await fixture.whenStable();
+      expect(field().tagName).toBe('INPUT');
+      expect(field().getAttribute('autocomplete')).toBe('current-password');
+    });
+
+    it("suit la valeur de l'entrée, jusqu'au retrait de l'attribut", async () => {
+      const { fixture, field } = await setup();
+      fixture.componentInstance.autocomplete.set('username');
+      await fixture.whenStable();
+      expect(field().getAttribute('autocomplete')).toBe('username');
+      fixture.componentInstance.autocomplete.set('new-password');
+      await fixture.whenStable();
+      expect(field().getAttribute('autocomplete')).toBe('new-password');
+      fixture.componentInstance.autocomplete.set(undefined);
+      await fixture.whenStable();
+      expect(field().hasAttribute('autocomplete')).toBe(false);
+    });
+
+    it('est aussi posé sur le textarea en mode multiligne', async () => {
+      const { fixture, field } = await setup();
+      fixture.componentInstance.multiline.set(true);
+      fixture.componentInstance.autocomplete.set('street-address');
+      await fixture.whenStable();
+      expect(field().tagName).toBe('TEXTAREA');
+      expect(field().getAttribute('autocomplete')).toBe('street-address');
+    });
   });
 });
