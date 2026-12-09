@@ -8,14 +8,14 @@ Implémentation Angular de **Fuda**, le design system inspiré du hanafuda. Sour
 
 Node ≥ 22.22.3 (exigé par Angular 22).
 
-| Commande | Rôle |
-|---|---|
-| `npm run tokens` | Régénère `projects/fuda/src/styles/tokens.css` depuis `projects/fuda/tokens/tokens.json` |
-| `npm run build` | Tokens, puis build de la lib (`dist/fuda`) |
-| `npm test` | Tests unitaires (Vitest via `ng test`) |
-| `npm run lint` / `npm run typecheck` | ESLint (angular-eslint) / tsc sur la lib, les specs et les stories |
-| `npm run storybook` / `npm run build-storybook` | Documentation vivante |
-| `npm run e2e` | Playwright sur `storybook-static` : visuel Jour/Nuit, axe, clavier, mouvement réduit |
+| Commande                                        | Rôle                                                                                     |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `npm run tokens`                                | Régénère `projects/fuda/src/styles/tokens.css` depuis `projects/fuda/tokens/tokens.json` |
+| `npm run build`                                 | Tokens, puis build de la lib (`dist/fuda`)                                               |
+| `npm test`                                      | Tests unitaires (Vitest via `ng test`)                                                   |
+| `npm run lint` / `npm run typecheck`            | ESLint (angular-eslint) / tsc sur la lib, les specs et les stories                       |
+| `npm run storybook` / `npm run build-storybook` | Documentation vivante                                                                    |
+| `npm run e2e`                                   | Playwright sur `storybook-static` : visuel Jour/Nuit, axe, clavier, mouvement réduit     |
 
 Une tâche est terminée quand `lint`, `typecheck`, `test` et `build` sont verts (et `e2e` si l'apparence ou le clavier change).
 
@@ -26,6 +26,7 @@ Une tâche est terminée quand `lint`, `typecheck`, `test` et `build` sont verts
 - `projects/fuda/tokens/tokens.json` : tokens. Parti de la source de vérité, il en **diverge** désormais (palette, voir plus bas) : ne pas l'écraser en resynchronisant. Ne jamais éditer `tokens.css` à la main.
 - `projects/fuda/src/styles/` : `tokens.css` (généré), `base.css` (reset, keyframes, mouvement réduit), `fonts.css`, `fuda.css` (point d'entrée).
 - `projects/fuda/src/lib/<composant>/` : un dossier par composant, avec `<composant>.ts`, `<composant>.html` (template), `<composant>.scss` (styles) et la spec à côté. `lib/shared/` : partiels SCSS partagés par plusieurs composants (`_field`, `_status`, `_hint`, `_overlay`), importés par `@use '../shared/…'`.
+- **Points d'entrée secondaires** (ng-packagr) : `projects/fuda/{dialog,tooltip,icon,icon-button}/` (`ng-package.json` + `src/`, mêmes fichiers qu'un composant ordinaire), importables par `@phamelin/fuda/<nom>`. `dialog` et `tooltip` isolent le CDK (`dialog`, `overlay`, `portal`). `icon` et `icon-button` existent parce qu'une entrée ne peut pas dépendre de l'entrée principale (cycle) : le dialogue en a besoin, et le principal les réexporte tous. Le principal et les entrées s'importent par le nom réel (`@phamelin/fuda/icon`, jamais un chemin relatif entre entrées), résolu en local par `paths` de `tsconfig.json`. Un nouveau composant qui tire le CDK : nouvelle entrée, jamais dans le principal. **Piège mesuré** (esbuild, jeanette) : la réexportation depuis le principal, même nommée, range l'entrée dans le chunk initial ; le gain du découpage n'apparaît que si le principal ne réexporte plus l'entrée (rupture à décider, voir PR).
 - `projects/fuda/stories/<famille>/<composant>.stories.ts` : **une seule story par composant**, qui affiche toutes ses variantes, et **chaque `input` du composant a son contrôle** dans le panneau Controls. Règles :
   - une entrée qui définit des variantes (variante/taille/ton d'un bouton, taille d'un spinner…) a l'option `all` par défaut (`all(...)` + `pick(...)` dans `controls.ts`), ou une valeur précise pour n'en montrer qu'une ;
   - un booléen qui définit des variantes (`soft`, `quiet`, `kasumi`, `multiple`…) est un contrôle `both | on | off` (`both` + `states(...)`) ;
@@ -34,6 +35,7 @@ Une tâche est terminée quand `lint`, `typecheck`, `test` et `build` sont verts
   - les entrées objet (`options`, `tabs`, `items`, `names`) passent par un contrôle `object`.
 
   Pas de story par variante, pas de copie « avec contrôles ». Tout le texte de Storybook (titres, descriptions, contenu de démonstration) est en **anglais** ; les textes intégrés à la bibliothèque (libellés ARIA comme « Fermer », « Retirer… ») restent en français.
+
 - `e2e/` : tests Playwright ; `e2e/__screenshots__/` : captures de référence (versionnées).
 
 ## Conventions Angular
@@ -89,5 +91,5 @@ Une tâche est terminée quand `lint`, `typecheck`, `test` et `build` sont verts
 
 1. Lire son `README.md` et sa `preview.html` dans la source de vérité.
 2. Écrire ses styles dans `<nom>.scss` (valeurs de tokens uniquement, classes de la planche si elles existent) et son template dans `<nom>.html`.
-3. Écrire le composant (`@Component` avec `templateUrl`, `styleUrl` et `ViewEncapsulation.None`) et sa spec dans `src/lib/<nom>/`, l'exporter dans `src/public-api.ts`.
+3. Écrire le composant (`@Component` avec `templateUrl`, `styleUrl` et `ViewEncapsulation.None`) et sa spec dans `src/lib/<nom>/`, l'exporter dans `src/public-api.ts` (un composant qui importe le CDK va dans un point d'entrée secondaire, voir Structure).
 4. Ajouter une story (textes de la planche) ; `npm run e2e -- --update-snapshots` pour la capture, puis la relire.

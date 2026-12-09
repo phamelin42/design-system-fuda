@@ -75,6 +75,14 @@ class DemoDialogs {
 
 const meta: Meta = {
   title: 'Overlays/Dialog',
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "Recommended import: `import { FdDialog } from '@phamelin/fuda/dialog'`. `@phamelin/fuda` still re-exports it, but that re-export pulls the dialog and `@angular/cdk/dialog` into the initial bundle of an esbuild app, even when only a lazy page opens dialogs.",
+      },
+    },
+  },
   decorators: [moduleMetadata({ imports: [DemoDialogs] })],
   args: {
     role: 'all',
