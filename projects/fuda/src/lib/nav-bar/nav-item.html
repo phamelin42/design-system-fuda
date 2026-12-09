@@ -1,0 +1,8 @@
+<svg [fdIcon]="icon()"></svg>
+<span class="fd-nav-item__label"><ng-content /></span>
+@if ((badge() ?? 0) > 0) {
+  <span class="fd-nav-item__badge" aria-hidden="true">{{ badge() }}</span>
+  @if (badgeLabel(); as phrase) {
+    <span class="fd-sr">{{ phrase }}</span>
+  }
+}
