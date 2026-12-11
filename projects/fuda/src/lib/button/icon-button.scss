@@ -1,8 +1,12 @@
 .fd-icon-button {
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  /* Minimums, pas des tailles fixes : l'icône peut grandir avec le texte agrandi. */
+  /* `fit-content` + minimums : voir `.fd-button` (pas d'étirement en flex ni en grille). */
+  inline-size: fit-content;
+  block-size: fit-content;
+  min-inline-size: 44px;
+  min-block-size: 44px;
   padding: 0;
   flex: none;
   border-radius: var(--radius-md);
@@ -32,8 +36,8 @@
   background: var(--surface-raised);
 }
 .fd-icon-button--sm {
-  width: 36px;
-  height: 36px;
+  min-inline-size: 36px;
+  min-block-size: 36px;
 }
 .fd-icon-button--sm .fd-icon {
   width: 18px;

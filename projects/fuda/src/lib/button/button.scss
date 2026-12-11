@@ -3,19 +3,30 @@
   --_fg: var(--ink);
   --_bd: var(--rim);
   --_bg-hover: var(--surface-sunken);
+  /* Hauteur minimale, jamais fixe : un libellé long passe à la ligne entre les mots et le bouton grandit
+     (texte agrandi par le système, WCAG 1.4.4). `--_h` et `--_lh` donnent le rendu d'avant à 100 %. */
+  --_h: 44px;
+  --_lh: 20px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  height: 44px;
-  padding: 0 var(--space-5);
+  /* `fit-content` + minimum : une taille `auto` s'étirerait dans une ligne flex, une colonne flex ou une cellule de grille
+     (les anciennes hauteurs fixes l'en empêchaient) ; `fit-content` suit le contenu sans s'étirer. */
+  block-size: fit-content;
+  min-block-size: var(--_h);
+  box-sizing: border-box;
+  padding: calc((var(--_h) - var(--_lh)) / 2 - var(--border-ink)) var(--space-5);
   border-radius: var(--radius-md);
   border: var(--border-ink) solid var(--_bd);
   background: var(--_bg);
   color: var(--_fg);
-  font: 700 14px/20px var(--font-text);
+  font: 700 14px/var(--_lh) var(--font-text);
+  /* Ne jamais descendre sous 1,428 em : si le texte grandit (réglage système), l'interligne le suit. */
+  line-height: max(var(--_lh), 1.428em);
   letter-spacing: 0.01em;
-  white-space: nowrap;
+  text-align: center;
+  white-space: normal;
   text-decoration: none;
   cursor: pointer;
   user-select: none;
@@ -28,6 +39,7 @@
 .fd-button .fd-icon {
   width: 18px;
   height: 18px;
+  flex: none;
   margin-left: -4px;
 }
 .fd-button:hover {
@@ -61,14 +73,14 @@
   --_bg: transparent;
 }
 .fd-button--sm {
-  height: 36px;
-  padding: 0 var(--space-4);
+  --_h: 36px;
+  padding-inline: var(--space-4);
 }
 .fd-button--lg {
-  height: 52px;
-  padding: 0 var(--space-6);
+  --_h: 52px;
+  --_lh: 24px;
+  padding-inline: var(--space-6);
   font-size: 16px;
-  line-height: 24px;
 }
 .fd-button--block {
   display: flex;
