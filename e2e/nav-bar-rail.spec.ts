@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import { openStory } from './stories';
 
 // jsdom has no layout: what depends on geometry is checked here.
 

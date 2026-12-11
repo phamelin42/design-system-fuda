@@ -49,7 +49,15 @@ function drag(input: HTMLInputElement, value: number) {
 
 @Component({
   imports: [FdSlider],
-  template: `<input type="range" fdSlider aria-label="Test" unit="%" [min]="0" [max]="100" [(value)]="v" />`,
+  template: `<input
+    type="range"
+    fdSlider
+    aria-label="Test"
+    unit="%"
+    [min]="0"
+    [max]="100"
+    [(value)]="v"
+  />`,
 })
 class Decimal {
   v = signal(19.5);
