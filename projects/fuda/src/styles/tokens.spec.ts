@@ -40,4 +40,21 @@ describe('tokens.css', () => {
     const dark = css.slice(css.indexOf('[data-theme="dark"]'));
     expect(dark).toContain('--link: var(--asagi);');
   });
+
+  it('met la famille du signe degré en tête des deux piles de polices', () => {
+    for (const name of ['display', 'text']) {
+      expect(tokens.type.families[name], name).toMatch(/^"Fuda Degree", /);
+      expect(css, name).toMatch(new RegExp(`--font-${name}: "Fuda Degree", `));
+    }
+  });
+
+  it('base.css déclare « Fuda Degree » pour U+00B0 seulement, sans télécharger de fichier', () => {
+    const base = readFileSync(join(__dirname, 'base.css'), 'utf8');
+    const faces = base.match(/@font-face\s*\{[^}]*"Fuda Degree"[^}]*\}/g) ?? [];
+    expect(faces.length).toBeGreaterThanOrEqual(2);
+    for (const face of faces) {
+      expect(face).toContain('unicode-range: U+00B0;');
+      expect(face).not.toMatch(/url\(/);
+    }
+  });
 });
