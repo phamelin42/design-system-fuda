@@ -10,7 +10,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          'Page title bar, sticky at the top: `slot="start"` (back button), the title (default content, an `<h1>` or text, one line with an ellipsis) and `slot="actions"`. It has no input.',
+          'Page title bar, sticky at the top: `slot="start"` (back button), the title (default content, an `<h1>` or text, one line with an ellipsis) and `slot="actions"`. It has no input. Cutout margins: `--fd-safe-top`, `--fd-safe-left` and `--fd-safe-right` (default `env(safe-area-inset-*)`) keep the bar out of the notch and the system bars, in landscape too.',
       },
     },
   },

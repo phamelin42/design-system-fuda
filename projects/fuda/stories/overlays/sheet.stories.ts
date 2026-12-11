@@ -35,7 +35,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          'Bottom sheet on a native `<dialog>`: focus trap, inert page and Escape come from the browser. Escape, the scrim and the close button go through the `canClose` guard (here: confirm when the field is filled); `open.set(false)` closes without asking and focus returns to the opener.',
+          'Bottom sheet on a native `<dialog>`: focus trap, inert page and Escape come from the browser. Escape, the scrim and the close button go through the `canClose` guard (here: confirm when the field is filled); `open.set(false)` closes without asking and focus returns to the opener. The body keeps clear of the cutouts through `--fd-safe-left`, `--fd-safe-right` and `--fd-safe-bottom` (default `env(safe-area-inset-*)`).',
       },
     },
   },

@@ -10,7 +10,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          'App navigation: a bottom tab bar (`bar`) or a vertical rail (`rail`) of `a[fdNavItem]`. The current page carries `aria-current="page"` (with `routerLinkActive` + `ariaCurrentWhenActive="page"` in an app); the tab is also marked by a pill behind its icon and a bolder label, never by color alone.',
+          'App navigation: a bottom tab bar (`bar`) or a vertical rail (`rail`) of `a[fdNavItem]`. The current page carries `aria-current="page"` (with `routerLinkActive` + `ariaCurrentWhenActive="page"` in an app); the tab is also marked by a pill behind its icon and a bolder label, never by color alone. A label wraps between words (two lines at most) and is never split inside a word: a word wider than its tab ends with an ellipsis, its full name stays in the page. The bar reads `--fd-safe-bottom`, `--fd-safe-left` and `--fd-safe-right`, the rail `--fd-safe-left` (default `env(safe-area-inset-*)`). The focus ring is drawn inside the entry, so the first and last tabs keep it on screen.',
       },
     },
   },

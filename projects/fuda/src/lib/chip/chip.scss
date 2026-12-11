@@ -2,8 +2,10 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 36px;
-  padding: 0 16px;
+  min-block-size: 36px;
+  box-sizing: border-box;
+  padding: calc((36px - 20px) / 2 - var(--border-control)) 16px;
+  text-align: center;
   border-radius: var(--radius-full);
   border: var(--border-control) solid var(--line-strong);
   background: var(--surface-raised);
@@ -48,6 +50,7 @@
 }
 .fd-chip--input {
   cursor: default;
+  padding-block: 0;
   padding-right: 6px;
   background: var(--surface-sunken);
   border-color: transparent;

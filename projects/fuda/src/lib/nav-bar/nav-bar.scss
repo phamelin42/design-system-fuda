@@ -9,6 +9,9 @@
   bottom: 0;
   z-index: var(--layer-sticky);
   padding-bottom: var(--fd-safe-bottom, env(safe-area-inset-bottom, 0px));
+  /* Paysage : l'encoche ou la barre système latérale ne recouvre ni le premier ni le dernier onglet. */
+  padding-inline: var(--fd-safe-left, env(safe-area-inset-left, 0px))
+    var(--fd-safe-right, env(safe-area-inset-right, 0px));
 }
 .fd-nav-bar__nav {
   display: flex;
@@ -20,7 +23,9 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  inline-size: 112px;
+  /* Le rail est collé au bord gauche : sa marge d'encoche s'ajoute à ses 112 px. */
+  inline-size: calc(112px + var(--fd-safe-left, env(safe-area-inset-left, 0px)));
+  padding-left: var(--fd-safe-left, env(safe-area-inset-left, 0px));
   block-size: 100%;
   align-self: stretch;
   border-top: 0;
@@ -63,7 +68,9 @@
 }
 .fd-nav-item:focus-visible {
   outline: none;
-  box-shadow: var(--focus-ring);
+  /* Contour à l'intérieur : l'ombre extérieure de `--focus-ring` sortait de l'écran pour le premier et le
+     dernier onglet. `--focus` (asagi) fait au moins 3:1 sur `surface-raised` dans les deux thèmes. */
+  box-shadow: inset 0 0 0 3px var(--focus);
 }
 .fd-nav-item .fd-icon {
   box-sizing: content-box;
@@ -72,13 +79,16 @@
   transition: background-color var(--duration-quick) var(--ease-kaze);
 }
 .fd-nav-item__label {
-  display: -webkit-box;
+  display: block;
   max-inline-size: 100%;
+  /* Deux lignes au plus, retour à la ligne entre les mots seulement. Un mot plus large que l'onglet (texte
+     agrandi) se termine par « … » au lieu de se couper en deux ; son nom complet reste dans le DOM, donc
+     lu en entier. Pas de `overflow-wrap: anywhere` : « Accu / eil » n'est pas lisible. */
+  line-height: max(16px, 1.33em);
+  max-block-size: 2lh;
   overflow: hidden;
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
 }
 .fd-nav-item[aria-current='page'] {
   color: var(--sakura-deep);
