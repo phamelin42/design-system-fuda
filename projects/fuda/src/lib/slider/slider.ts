@@ -1,8 +1,11 @@
+import { DOCUMENT } from '@angular/common';
 import {
   booleanAttribute,
   Component,
   computed,
+  inject,
   input,
+  LOCALE_ID,
   model,
   numberAttribute,
   output,
@@ -60,10 +63,16 @@ export class FdSlider implements FormValueControl<number> {
     const span = this.upper() - this.lower();
     return span > 0 ? Math.min(1, Math.max(0, (this.value() - this.lower()) / span)) : 0;
   });
+  // La langue de la page (`lang` de <html>, lisible aussi en rendu serveur) prime : les applications la
+  // posent sans fournir LOCALE_ID, et « 19,5 % » doit s'annoncer avec la virgule en français.
+  private readonly locale = inject(DOCUMENT).documentElement.lang || inject(LOCALE_ID);
+  private readonly format = new Intl.NumberFormat(this.locale);
   protected readonly valueText = computed(() => {
     const unit = this.unit();
+    // Bornée comme `ratio` et comme le navigateur, qui affiche le curseur à la valeur ramenée dans [min, max].
+    const shown = Math.min(this.upper(), Math.max(this.lower(), this.value()));
     // Espace insécable : « 40 % » ne se coupe pas en fin de ligne.
-    return unit ? `${this.value()}\u00A0${unit}` : null;
+    return unit ? `${this.format.format(shown)}\u00A0${unit}` : null;
   });
 
   protected onInput(event: Event): void {

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, LOCALE_ID, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormField, form, min } from '@angular/forms/signals';
 import { FdSlider } from './slider';
@@ -47,7 +47,17 @@ function drag(input: HTMLInputElement, value: number) {
   input.dispatchEvent(new Event('input'));
 }
 
+@Component({
+  imports: [FdSlider],
+  template: `<input type="range" fdSlider aria-label="Test" unit="%" [min]="0" [max]="100" [(value)]="v" />`,
+})
+class Decimal {
+  v = signal(19.5);
+}
+
 describe('FdSlider', () => {
+  afterEach(() => document.documentElement.removeAttribute('lang'));
+
   it("reste l'input natif : nom par label, bornes, pas et valeur", async () => {
     const { fixture, el } = setup(Standalone);
     await fixture.whenStable();
@@ -90,6 +100,42 @@ describe('FdSlider', () => {
     const bare = TestBed.createComponent(WithSignalForms);
     await bare.whenStable();
     expect(bare.nativeElement.querySelector('input').hasAttribute('aria-valuetext')).toBe(false);
+  });
+
+  it('borne la valeur annoncée entre min et max, comme le fait le navigateur', async () => {
+    const { fixture, el } = setup(Standalone);
+    await fixture.whenStable();
+    const input = el.querySelector('input')!;
+
+    fixture.componentInstance.volume.set(150);
+    await fixture.whenStable();
+    expect(input.value).toBe('60');
+    expect(input.getAttribute('aria-valuetext')).toBe('60\u00A0%');
+
+    fixture.componentInstance.volume.set(-8);
+    await fixture.whenStable();
+    expect(input.getAttribute('aria-valuetext')).toBe('0\u00A0%');
+  });
+
+  it('formate la valeur annoncée selon le lang de la page : « 19,5 % » en fr', async () => {
+    document.documentElement.lang = 'fr';
+    const { fixture, el } = setup(Decimal);
+    await fixture.whenStable();
+    expect(el.querySelector('input')!.getAttribute('aria-valuetext')).toBe('19,5\u00A0%');
+  });
+
+  it("retombe sur LOCALE_ID quand lang est vide, et sur l'anglais par défaut", async () => {
+    TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: 'fr' }] });
+    const { fixture, el } = setup(Decimal);
+    await fixture.whenStable();
+    expect(el.querySelector('input')!.getAttribute('aria-valuetext')).toBe('19,5\u00A0%');
+  });
+
+  it('garde le point décimal en anglais (lang="en")', async () => {
+    document.documentElement.lang = 'en';
+    const { fixture, el } = setup(Decimal);
+    await fixture.whenStable();
+    expect(el.querySelector('input')!.getAttribute('aria-valuetext')).toBe('19.5\u00A0%');
   });
 
   it('le remplissage de la piste suit la valeur, de 0 à 1', async () => {
