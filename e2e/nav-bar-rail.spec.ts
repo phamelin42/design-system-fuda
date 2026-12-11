@@ -44,35 +44,21 @@ for (const height of [150, 600]) {
 
     const sizes = await rail.evaluate((el) => {
       const nav = el.querySelector('.fd-nav-bar__nav')!;
-      const items = [...nav.querySelectorAll<HTMLElement>('.fd-nav-item')];
       return {
         overflows: nav.scrollHeight > nav.clientHeight,
-        navHeight: nav.clientHeight,
-        heights: items.map((item) => item.getBoundingClientRect().height),
-        // Height of the content (padding included) that an entry needs to show its icon and label.
-        needed: items.map((item) => {
-          const style = getComputedStyle(item);
-          const children = [...item.children] as HTMLElement[];
-          const gap = parseFloat(style.rowGap) || 0;
-          return (
-            children.reduce((sum, c) => sum + c.getBoundingClientRect().height, 0) +
-            gap * (children.length - 1) +
-            parseFloat(style.paddingTop) +
-            parseFloat(style.paddingBottom)
-          );
-        }),
+        heights: [...nav.querySelectorAll<HTMLElement>('.fd-nav-item')].map(
+          (item) => item.getBoundingClientRect().height,
+        ),
       };
     });
 
-    sizes.heights.forEach((h, i) => expect(h).toBeGreaterThanOrEqual(sizes.needed[i] - 1));
-    if (height === 150) {
-      // Short rail: the entries overflow and the nav scrolls instead of squeezing them.
-      expect(sizes.overflows).toBe(true);
-    } else {
-      // Tall rail: the entries do not stretch to fill it.
-      const total = sizes.heights.reduce((sum, h) => sum + h, 0);
-      expect(total).toBeLessThan(sizes.navHeight * 0.8);
-      sizes.heights.forEach((h, i) => expect(h).toBeLessThanOrEqual(sizes.needed[i] + 12));
+    // An entry is 60 px high (76 px for the one whose label wraps). Squeezed it drops to ~48 px (or less), stretched
+    // it grows with the rail (~110 px at 600 px): both leave this window.
+    for (const h of sizes.heights) {
+      expect(h).toBeGreaterThanOrEqual(58);
+      expect(h).toBeLessThanOrEqual(80);
     }
+    // Short rail: the entries overflow and the nav scrolls instead of squeezing them.
+    expect(sizes.overflows).toBe(height === 150);
   });
 }
