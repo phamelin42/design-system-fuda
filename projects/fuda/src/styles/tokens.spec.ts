@@ -41,11 +41,12 @@ describe('tokens.css', () => {
     expect(dark).toContain('--link: var(--asagi);');
   });
 
-  it('met la famille du signe degré en tête des deux piles de polices', () => {
-    for (const name of ['display', 'text']) {
-      expect(tokens.type.families[name], name).toMatch(/^"Fuda Degree", /);
-      expect(css, name).toMatch(new RegExp(`--font-${name}: "Fuda Degree", `));
-    }
+  it('met la famille du signe degré en tête de --font-text seulement', () => {
+    expect(tokens.type.families['text']).toMatch(/^"Fuda Degree", /);
+    expect(css).toMatch(/--font-text: "Fuda Degree", /);
+    // En Dela Gothic One, le « ° » natif (anneau épais) est correct : la police système le rendrait trop fin.
+    expect(tokens.type.families['display']).not.toContain('Fuda Degree');
+    expect(css).not.toMatch(/--font-display:[^;]*Fuda Degree/);
   });
 
   it('base.css déclare « Fuda Degree » pour U+00B0 seulement, sans télécharger de fichier', () => {

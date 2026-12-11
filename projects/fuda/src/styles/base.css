@@ -10,7 +10,7 @@ body { margin: 0; font-family: var(--font-text); font-size: 16px; line-height: 2
 
 /* Signe degré : dans Zen Maru Gothic, « ° » (U+00B0) est un petit rond au milieu d'une chasse large
    (« 160 °C » s'affiche « 160 ˚ C »). Cette famille ne couvre que lui, avec la police système, et passe en
-   tête des piles --font-text et --font-display : l'ordre des feuilles (@fontsource avant ou après
+   tête de --font-text seulement (le « ° » épais de Dela Gothic One est correct en --font-display) : l'ordre des feuilles (@fontsource avant ou après
    fuda.css) n'y change rien, ce qu'une face « Zen Maru Gothic » de repli ne garantirait pas. Aucune
    police installée sous ces noms : la face échoue sans bruit et le navigateur retombe sur Zen Maru Gothic. */
 @font-face { font-family: "Fuda Degree"; font-weight: 400 500; unicode-range: U+00B0; src: local("Roboto"), local("Arial"), local("Helvetica Neue"), local("Helvetica"), local("Liberation Sans"), local("DejaVu Sans"); }
