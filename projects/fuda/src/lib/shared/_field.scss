@@ -44,13 +44,16 @@
   width: 100%;
   min-block-size: 44px;
   box-sizing: border-box;
-  padding: calc((44px - 24px) / 2 - var(--border-control)) 14px;
+  /* 8 px : 24 + 16 + les 2 px de bordure (1,5 px arrondi à 1 px) < 44, donc le minimum tient la hauteur et
+     l'input centre son texte ; à texte agrandi la ligne grandit et le champ la suit. */
+  padding: var(--space-2) 14px;
   margin: 0;
   border: var(--border-control) solid var(--line-strong);
   border-radius: var(--radius-md);
   background: var(--surface-raised);
   color: var(--ink);
   font: 500 16px/24px var(--font-text);
+  line-height: max(24px, 1.5em);
   transition:
     border-color var(--duration-quick) var(--ease-kaze),
     box-shadow var(--duration-quick) var(--ease-kaze);
