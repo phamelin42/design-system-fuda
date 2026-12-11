@@ -4,7 +4,11 @@ interface IconShape {
   paths: string[];
   circle?: [cx: number, cy: number, r: number];
   strokeWidth?: number;
+  /** Remplie de la couleur courante (état « actif » d'une icône bascule). */
+  filled?: true;
 }
+
+const STAR = 'M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.2 6-.8z';
 
 /** Tracés des planches de référence (grille 24px, trait de 2px). Lucide reste le plus proche en substitution. */
 export const ICONS = {
@@ -55,6 +59,9 @@ export const ICONS = {
   },
   'arrow-left': { paths: ['M19 12H5M11 6l-6 6 6 6'] },
   user: { paths: ['M5 20a7 7 0 0 1 14 0'], circle: [12, 8, 4] },
+  // Favori : contour pour « Ajouter aux favoris », plein pour « Retirer des favoris » (même tracé).
+  star: { paths: [STAR] },
+  'star-filled': { paths: [STAR], filled: true },
 } satisfies Record<string, IconShape>;
 
 export type FdIconName = keyof typeof ICONS;
@@ -67,7 +74,12 @@ export type FdIconName = keyof typeof ICONS;
   templateUrl: './icon.html',
   styleUrl: './icon.scss',
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'fd-icon', viewBox: '0 0 24 24', 'aria-hidden': 'true' },
+  host: {
+    class: 'fd-icon',
+    '[class.fd-icon--filled]': 'shape().filled',
+    viewBox: '0 0 24 24',
+    'aria-hidden': 'true',
+  },
 })
 export class FdIcon {
   readonly fdIcon = input.required<FdIconName>();

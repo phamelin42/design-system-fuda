@@ -71,15 +71,15 @@ inject(FdThemeService).set('dark'); // ou .toggle()
 
 ## Composants
 
-| Famille               | Composants                                                                              |
-| --------------------- | --------------------------------------------------------------------------------------- |
-| Identité              | `fd-emblem`, `fd-avatar`, `fd-avatar-group`, `emblemFor(id)`                            |
-| Actions               | `button[fdButton]`, `a[fdButton]`, `button[fdIconButton]`, `a[fdLink]`, `fd-spinner`    |
-| Formulaires           | `fd-text-field`, `fd-select`, `fd-checkbox`, `fd-radio-group`, `fd-switch`              |
-| Statut                | `fd-badge`, `fd-chip`, `fd-alert`, `FdToastService`, `fd-progress`                      |
-| Navigation et contenu | `fd-tabs`, `fd-breadcrumb`, `a[fdCard]`, `fd-divider`, `fd-accordion`, `fd-empty-state` |
-| Application           | `fd-nav-bar`, `a[fdNavItem]`, `fd-app-bar`, `button[fdFab]`, `fd-sheet`                 |
-| Superpositions        | `[fdTooltip]`, `FdDialog`                                                               |
+| Famille               | Composants                                                                                    |
+| --------------------- | --------------------------------------------------------------------------------------------- |
+| Identité              | `fd-emblem`, `fd-avatar`, `fd-avatar-group`, `emblemFor(id)`                                  |
+| Actions               | `button[fdButton]`, `a[fdButton]`, `button[fdIconButton]`, `a[fdLink]`, `fd-spinner`          |
+| Formulaires           | `fd-text-field`, `fd-select`, `fd-checkbox`, `fd-radio-group`, `fd-switch`, `input[fdSlider]` |
+| Statut                | `fd-badge`, `fd-chip`, `fd-alert`, `FdToastService`, `fd-progress`                            |
+| Navigation et contenu | `fd-tabs`, `fd-breadcrumb`, `a[fdCard]`, `fd-divider`, `fd-accordion`, `fd-empty-state`       |
+| Application           | `fd-nav-bar`, `a[fdNavItem]`, `fd-app-bar`, `button[fdFab]`, `fd-sheet`                       |
+| Superpositions        | `[fdTooltip]`, `FdDialog`                                                                     |
 
 ### Rupture en 0.2.0 : le dialogue a son point d'entrée
 

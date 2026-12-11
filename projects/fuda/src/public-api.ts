@@ -13,6 +13,7 @@ export * from './lib/select/select';
 export * from './lib/checkbox/checkbox';
 export * from './lib/radio/radio-group';
 export * from './lib/switch/switch';
+export * from './lib/slider/slider';
 export * from './lib/badge/badge';
 export * from './lib/chip/chip';
 export * from './lib/alert/alert';

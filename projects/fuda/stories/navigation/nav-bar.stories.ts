@@ -35,7 +35,8 @@ const meta: Meta = {
         @for (width of ['100%', '320px']; track width) {
           <div
             [style.width]="width"
-            style="position: relative; height: 200px; transform: translateZ(0); display: flex; border: 1px dashed var(--line-strong); overflow: hidden"
+            [style.height]="orientation === 'rail' ? '360px' : '200px'"
+            style="position: relative; transform: translateZ(0); display: flex; border: 1px dashed var(--line-strong); overflow: hidden"
           >
             <fd-nav-bar [label]="label" [orientation]="orientation">
               <a fdNavItem icon="home" href="#home">Home</a>

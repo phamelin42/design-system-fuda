@@ -2,6 +2,18 @@
 
 Les versions suivent [semver](https://semver.org/lang/fr/). En 0.x, une rupture monte la version mineure : une dépendance en `^0.1.x` ne passe pas seule en 0.2.0.
 
+## 0.4.0
+
+### Ajouts
+
+- `input[type=range][fdSlider]` : curseur posé sur l'`<input type="range">` natif (clavier et lecteurs d'écran du navigateur). Entrées : `value` (`model`), `min`, `max`, `step`, `unit` (lue après la valeur dans `aria-valuetext`, « 40 % »), `disabled`. Implémente `FormValueControl<number>` : `[formField]` fonctionne. Cible tactile de 44 px, piste et pouce à 3:1 minimum dans les deux thèmes, focus par `--focus-ring`.
+- Icônes `star` (contour) et `star-filled` (plein), pour « Ajouter aux favoris » et « Retirer des favoris ». La version pleine porte la classe `fd-icon--filled`.
+
+### Corrections
+
+- `fd-nav-bar` en `orientation="rail"` : le rail remplit la hauteur de son conteneur (fond et filet couraient jusqu'à la dernière entrée seulement), et ses entrées gardent la hauteur de leur contenu (le `flex: 1 1 0` de la barre du bas les écrasait en colonne, libellé réduit à quelques pixels). Une application qui contournait cela (`block-size: 100%` sur le rail, `flex: none` sur les entrées) peut retirer sa surcharge.
+- Signe degré : avec Zen Maru Gothic, « ° » (U+00B0) était un petit rond au milieu d'une chasse large (« 160 °C » s'affichait « 160 ˚ C »). Une famille `Fuda Degree`, qui ne couvre que U+00B0 avec la police système (`local()` : Roboto, Arial, Helvetica, Liberation Sans, DejaVu Sans), passe en tête de `--font-text` seulement (en Dela Gothic One, le « ° » natif est un anneau épais, correct : `--font-display` n'est pas touchée) ; elle est déclarée dans `styles/base.css`, importé par `styles/fuda.css`, sans rien à ajouter dans l'application. Sans police système de ce nom, le navigateur retombe sur Zen Maru Gothic comme avant. Une application qui écrit `font-family: 'Zen Maru Gothic'` en dur n'en profite pas : elle passe par `var(--font-text)`.
+
 ## 0.3.0
 
 Reprend la 0.2.0, jamais publiée sur npm (dernière version publiée : 0.1.0) : la rupture ci-dessous est donc à lire par qui passe de la 0.1.0 à la 0.3.0.

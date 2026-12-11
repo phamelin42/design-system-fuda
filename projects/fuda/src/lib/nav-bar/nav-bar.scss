@@ -13,15 +13,31 @@
 .fd-nav-bar__nav {
   display: flex;
 }
+/* Le rail prend la hauteur de son conteneur (stretch dans une ligne flex, 100 % ailleurs) : sans cela, fond
+   et filet s'arrêtaient à la hauteur des entrées. Le `nav` remplit le rail et défile si les entrées
+   dépassent. */
 .fd-nav-bar--rail {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
   inline-size: 112px;
+  block-size: 100%;
+  align-self: stretch;
   border-top: 0;
   border-inline-end: var(--border-hair) solid var(--line);
 }
 .fd-nav-bar--rail .fd-nav-bar__nav {
+  flex: 1 1 auto;
+  min-block-size: 0;
   flex-direction: column;
   gap: var(--space-1);
   padding: var(--space-2);
+  overflow-y: auto;
+}
+/* Les entrées du rail gardent la hauteur de leur contenu : `flex: 1 1 0` (barre du bas, où il partage la
+   largeur) les écrasait en colonne, libellé réduit à quelques pixels. */
+.fd-nav-bar--rail .fd-nav-item {
+  flex: none;
 }
 
 .fd-nav-item {

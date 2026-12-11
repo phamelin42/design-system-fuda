@@ -51,5 +51,7 @@ export const ICON_NAMES = [
   'settings',
   'arrow-left',
   'user',
+  'star',
+  'star-filled',
 ];
 export const EMBLEMS = [...EMBLEM_NAMES];

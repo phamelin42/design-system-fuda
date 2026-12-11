@@ -124,7 +124,7 @@
   --layer-toast: 300;
   --layer-tooltip: 400;
   --font-display: "Dela Gothic One", "Zen Maru Gothic", sans-serif;
-  --font-text: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", ui-rounded, system-ui, sans-serif;
+  --font-text: "Fuda Degree", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", ui-rounded, system-ui, sans-serif;
 }
 
 .display { font-family: var(--font-display); font-size: 48px; line-height: 52px; font-weight: 400; letter-spacing: -0.01em; }
