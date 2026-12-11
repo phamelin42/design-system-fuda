@@ -137,3 +137,27 @@ test('sheet: the guard keeps it open while a field is filled and the user declin
   await page.keyboard.press('Escape');
   await expect(sheet).toBeHidden();
 });
+
+test('slider: arrows, Home and End move the value, announced with its unit', async ({ page }) => {
+  await openStory(page, 'forms-slider--default');
+  const slider = page.getByRole('slider', { name: 'Brightness' });
+
+  await slider.focus();
+  await expect(slider).toHaveValue('40');
+  await expect(slider).toHaveAttribute('aria-valuetext', '40\u00A0%');
+  await page.keyboard.press('ArrowRight');
+  await expect(slider).toHaveValue('41');
+  await expect(slider).toHaveAttribute('aria-valuetext', '41\u00A0%');
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowLeft');
+  await expect(slider).toHaveValue('39');
+  await page.keyboard.press('End');
+  await expect(slider).toHaveValue('100');
+  await page.keyboard.press('Home');
+  await expect(slider).toHaveValue('0');
+  // The 0-60 slider keeps its own bound: End stops at 60, not 100.
+  const volume = page.getByRole('slider', { name: 'Volume (0 to 60)' });
+  await volume.focus();
+  await page.keyboard.press('End');
+  await expect(volume).toHaveValue('60');
+});

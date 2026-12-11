@@ -1,0 +1,82 @@
+.fd-slider {
+  --fd-slider-thumb: 28px;
+  --fd-slider-track: 10px;
+  --fd-slider-ratio: 0;
+  /* Parcours du centre du pouce : le remplissage s'arrête sous lui, pas à côté. */
+  --fd-slider-fill: calc(
+    var(--fd-slider-thumb) / 2 + (100% - var(--fd-slider-thumb)) * var(--fd-slider-ratio)
+  );
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  /* Zone tactile de 44 px : la piste, plus fine, est dessinée dans les pseudo-éléments. */
+  block-size: 44px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.fd-slider:focus {
+  outline: none;
+}
+.fd-slider::-webkit-slider-runnable-track {
+  block-size: var(--fd-slider-track);
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    to right,
+    var(--sakura) var(--fd-slider-fill),
+    var(--surface-sunken) var(--fd-slider-fill)
+  );
+  box-shadow: inset 0 0 0 var(--border-control) var(--line-strong);
+}
+.fd-slider::-moz-range-track {
+  block-size: var(--fd-slider-track);
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    to right,
+    var(--sakura) var(--fd-slider-fill),
+    var(--surface-sunken) var(--fd-slider-fill)
+  );
+  box-shadow: inset 0 0 0 var(--border-control) var(--line-strong);
+}
+.fd-slider::-webkit-slider-thumb {
+  box-sizing: border-box;
+  inline-size: var(--fd-slider-thumb);
+  block-size: var(--fd-slider-thumb);
+  /* Centre le pouce sur la piste : (piste - pouce) / 2. */
+  margin-block-start: calc((var(--fd-slider-track) - var(--fd-slider-thumb)) / 2);
+  border: var(--border-control) solid var(--sakura-deep);
+  border-radius: var(--radius-full);
+  background: var(--sakura);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: box-shadow var(--duration-quick) var(--ease-kaze);
+}
+.fd-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--fd-slider-thumb);
+  block-size: var(--fd-slider-thumb);
+  border: var(--border-control) solid var(--sakura-deep);
+  border-radius: var(--radius-full);
+  background: var(--sakura);
+  transition: box-shadow var(--duration-quick) var(--ease-kaze);
+}
+.fd-slider:hover::-webkit-slider-thumb {
+  background: var(--sakura-press);
+}
+.fd-slider:hover::-moz-range-thumb {
+  background: var(--sakura-press);
+}
+.fd-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: var(--focus-ring);
+}
+.fd-slider:focus-visible::-moz-range-thumb {
+  box-shadow: var(--focus-ring);
+}
+.fd-slider:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
