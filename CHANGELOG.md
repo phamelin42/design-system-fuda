@@ -2,6 +2,18 @@
 
 Les versions suivent [semver](https://semver.org/lang/fr/). En 0.x, une rupture monte la version mineure : une dépendance en `^0.1.x` ne passe pas seule en 0.2.0.
 
+## Non publié
+
+### Ajouts
+
+- `--fd-safe-left` et `--fd-safe-right`, sur le même schéma que `--fd-safe-top` et `--fd-safe-bottom` (défaut : `env(safe-area-inset-left)` et `env(safe-area-inset-right)`). Lues par `fd-app-bar` (remplissage latéral), `fd-nav-bar` (barre du bas ; le rail, collé au bord gauche, ne lit que `--fd-safe-left` et s'élargit d'autant) et `fd-sheet` (en-tête et corps). En paysage, l'icône Retour, les actions et le premier et le dernier onglet ne passent plus sous l'encoche ni sous une barre système latérale. Une application qui définit déjà `--fd-safe-top` et `--fd-safe-bottom` à la main (Capacitor : `--safe-area-inset-*`) définit maintenant aussi `--fd-safe-left` et `--fd-safe-right` de la même façon ; sans définition, `env(safe-area-inset-*)` s'applique et rien n'est à faire (à 0 hors encoche, le rendu ne change pas).
+
+### Corrections
+
+- Texte agrandi par le système (WCAG 1.4.4) : `button[fdButton]`, `button[fdIconButton]`, `fd-chip`, `fd-badge` et les champs (`fd-input`) n'ont plus de hauteur fixe mais un minimum (44, 36 ou 52 px pour un bouton ; 36 px pour une puce ; 22 px pour un badge ; 44 px pour un champ). Un libellé long, comme « Générer la liste de courses », passe à la ligne entre les mots (`white-space: normal`, centré) et le bouton grandit ; l'icône d'un bouton garde sa taille. L'interligne suit la taille du texte (`max(<valeur d'avant>, 1,428 em)`). À 100 %, le rendu est identique (captures de référence inchangées). Une application qui forçait `white-space: nowrap` ou une `height` sur un bouton pour le même défaut peut retirer sa surcharge.
+- `fd-nav-bar` : le libellé d'un onglet ne se coupe plus au milieu d'un mot (« Accu / eil »). Il passe à la ligne entre les mots, sur deux lignes au plus ; un mot plus large que l'onglet (texte à 200 %) se termine par « … » au lieu d'être scindé, son nom complet restant dans la page, donc lu en entier. Pas de changement à 100 %. Fuda ne réserve pas d'espace sous le contenu pour la barre fixe : une application qui le fait avec une constante (`4.5rem`) vérifie qu'elle suit la hauteur de la barre à texte agrandi.
+- `fd-nav-bar` : le focus d'un onglet est tracé à l'intérieur (ombre `inset` de 3 px, `--focus`, 5,5:1 en Jour et 7,2:1 en Nuit sur `surface-raised`). L'ombre extérieure de `--focus-ring` sortait de l'écran pour le premier et le dernier onglet.
+
 ## 0.4.0
 
 ### Ajouts
