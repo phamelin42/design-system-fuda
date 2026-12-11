@@ -42,8 +42,8 @@
   margin-top: var(--space-2);
 }
 .fd-toast .fd-icon-button {
-  width: 32px;
-  height: 32px;
+  min-inline-size: 32px;
+  min-block-size: 32px;
 }
 @media (max-width: 599px) {
   .fd-toast-region {

@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { openStory } from './stories';
+import { ellipsisDrawn } from './ellipsis';
 import { applyTextZoom } from './text-zoom';
 
 // WCAG 1.4.4: at 200 % text on a 390 px phone, a control grows with its text instead of clipping it, and a
@@ -112,6 +113,22 @@ for (const labels of LABELS) {
   });
 }
 
+// A third line, or a word wider than its tab, ends with a drawn "…" (checked on the pixels, not on the CSS): the
+// text is never cut silently.
+test('nav-bar: an ellipsis is drawn after two lines and on a word wider than its tab', async ({
+  page,
+}) => {
+  await openStory(page, 'navigation-navbar--default');
+  await applyTextZoom(page);
+  const labels = ['Accueil', 'Mur', 'Wall and announcements today', 'Maison', 'Paramètres'];
+  const items = page.locator('fd-nav-bar').first().locator('.fd-nav-item__label');
+  for (const [i, label] of labels.entries())
+    await items.nth(i).evaluate((el, t) => (el.textContent = t), label);
+  const drawn = await Promise.all(labels.map((_, i) => ellipsisDrawn(items.nth(i))));
+  // « Accueil » and « Paramètres » are wider than a 78 px tab at 200 %, « Mur » fits (control: no false positive).
+  expect(drawn).toEqual([true, false, true, true, true]);
+});
+
 // The page title is the only thing that says where the person is: at 200 % text it wraps between words
 // (two lines at most) and the bar grows, instead of keeping a fixed height that clips it or an ellipsis that
 // leaves « Week… ».
@@ -171,7 +188,6 @@ for (const { text, long } of TITLES) {
           wide: el.scrollWidth > el.clientWidth,
           lineHeight: parseFloat(getComputedStyle(el).lineHeight),
           height: el.getBoundingClientRect().height,
-          ellipsis: getComputedStyle(el).textOverflow === 'ellipsis',
         };
       }, long);
       expect(m.clippedBox).toBe(false);
@@ -179,11 +195,12 @@ for (const { text, long } of TITLES) {
       if (long) {
         // Beyond two lines the rest is cut with an ellipsis, never in the middle of the layout.
         expect(m.lines).toBeGreaterThan(2);
-        expect(m.ellipsis).toBe(true);
+        expect(await ellipsisDrawn(h1)).toBe(true);
       } else {
         // Whole title visible: two lines at most, no word wider than the heading.
         expect(m.lines).toBeLessThanOrEqual(2);
         expect(m.wide).toBe(false);
+        expect(await ellipsisDrawn(h1)).toBe(false);
       }
       for (const button of await bar.locator('button').all()) {
         const box = (await button.boundingBox())!;
@@ -192,5 +209,40 @@ for (const { text, long } of TITLES) {
       }
       await noHorizontalScroll(page);
     });
+  }
+}
+
+// At 100 % the title bar must not change for a phone: the markup of an app puts a back button, a title and a
+// household button (name capped at 7 rem) + avatar in the bar. The actions only fall under the title at larger text.
+for (const width of [360, 390]) {
+  for (const back of [true, false]) {
+    for (const name of ['Maison', 'Chez nous', 'Résidence des Tilleuls']) {
+      test(`app-bar at 100 %, ${width} px, ${back ? 'with' : 'without'} back, « ${name} »: one row, 61 px`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 700 });
+        await openStory(page, 'navigation-appbar--default');
+        await page.addStyleTag({ content: '.sb-main-padded { padding: 0 !important }' });
+        const m = await page.evaluate(
+          ({ back, name }) => {
+            const bar = document.querySelector('fd-app-bar')!;
+            const start = bar.querySelector('.fd-app-bar__start')!;
+            const title = bar.querySelector('.fd-app-bar__title')!;
+            const actions = bar.querySelector('.fd-app-bar__actions')!;
+            const icon = document.querySelector('.fd-icon-button')!;
+            start.innerHTML = '';
+            if (back) start.appendChild(icon.cloneNode(true));
+            title.innerHTML = '<h1>Accueil</h1>';
+            actions.innerHTML = `<div style="display:flex;align-items:center;gap:8px;min-inline-size:0"><button style="display:inline-flex;align-items:center;gap:4px;max-inline-size:7rem;margin:0;border:0;background:transparent;min-block-size:2.75rem;padding:0 8px;font:700 14px/20px var(--font-text)"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${name}</span><svg width="18" height="18"></svg></button><button style="display:inline-grid;place-items:center;min-inline-size:2.75rem;min-block-size:2.75rem;padding:0;border:0;background:transparent"><span style="width:32px;height:32px;border-radius:50%;background:#c33"></span></button></div>`;
+            const a = actions.getBoundingClientRect();
+            const t = title.getBoundingClientRect();
+            return { height: bar.getBoundingClientRect().height, below: a.top >= t.bottom - 1 };
+          },
+          { back, name },
+        );
+        expect(m.below).toBe(false);
+        expect(m.height).toBe(61);
+      });
+    }
   }
 }

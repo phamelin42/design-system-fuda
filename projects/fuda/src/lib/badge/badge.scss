@@ -4,6 +4,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  block-size: fit-content;
   min-block-size: 22px;
   box-sizing: border-box;
   padding: calc((22px - 16px) / 2) 12px;

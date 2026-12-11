@@ -24,8 +24,8 @@
   margin-top: var(--space-2);
 }
 .fd-alert .fd-icon-button {
-  width: 32px;
-  height: 32px;
+  min-inline-size: 32px;
+  min-block-size: 32px;
   margin: -2px -4px 0 0;
 }
 .fd-alert .fd-icon-button:hover {

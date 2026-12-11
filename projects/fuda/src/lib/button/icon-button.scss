@@ -2,6 +2,9 @@
   display: inline-grid;
   place-items: center;
   /* Minimums, pas des tailles fixes : l'icône peut grandir avec le texte agrandi. */
+  /* `fit-content` + minimums : voir `.fd-button` (pas d'étirement en flex ni en grille). */
+  inline-size: fit-content;
+  block-size: fit-content;
   min-inline-size: 44px;
   min-block-size: 44px;
   padding: 0;

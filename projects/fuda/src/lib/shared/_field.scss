@@ -42,6 +42,7 @@
 }
 .fd-input {
   width: 100%;
+  block-size: fit-content;
   min-block-size: 44px;
   box-sizing: border-box;
   /* 8 px : 24 + 16 + les 2 px de bordure (1,5 px arrondi à 1 px) < 44, donc le minimum tient la hauteur et

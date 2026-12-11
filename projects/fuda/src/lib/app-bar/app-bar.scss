@@ -26,8 +26,7 @@
 .fd-app-bar__actions {
   margin-inline-start: auto;
 }
-/* Titre sur deux lignes au plus, coupé entre les mots ; un mot trop large ou une troisième ligne finit par
-   « … ». Aucune hauteur fixe : la barre grandit avec le texte, et l'interligne suit la taille du texte
+/* Titre sur deux lignes au plus, coupé entre les mots ; une troisième ligne finit par « … » (`line-clamp`). Aucune hauteur fixe : la barre grandit avec le texte, et l'interligne suit la taille du texte
    (1,5 em - 2 px = 28 px à 20 px) : la zone de texte de Dela Gothic One fait 1,45 em, moins haute elle rognerait les
    jambes des lettres. */
 .fd-app-bar__title,
@@ -41,8 +40,10 @@
   line-clamp: 2;
 }
 .fd-app-bar__title {
-  flex: 1 1 8em;
-  min-inline-size: 0;
+  /* Seuil de repli des actions : 100 px à 100 % (rien ne change sur un téléphone), 260 px à 200 % (de quoi lire
+     un mot du titre). Le terme fixe est réglé par la mesure ; `em` fait grandir le reste avec le texte. */
+  flex: 1 1 0;
+  min-inline-size: calc(8em - 60px);
   padding-inline: var(--space-2);
   font: 400 20px/28px var(--font-display);
   line-height: max(28px, calc(1.5em - 2px));

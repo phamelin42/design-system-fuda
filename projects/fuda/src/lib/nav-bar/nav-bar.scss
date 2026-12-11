@@ -79,16 +79,19 @@
   transition: background-color var(--duration-quick) var(--ease-kaze);
 }
 .fd-nav-item__label {
-  display: block;
+  display: -webkit-box;
   max-inline-size: 100%;
-  /* Deux lignes au plus, retour à la ligne entre les mots seulement. Un mot plus large que l'onglet (texte
-     agrandi) se termine par « … » au lieu de se couper en deux ; son nom complet reste dans le DOM, donc
-     lu en entier. Pas de `overflow-wrap: anywhere` : « Accu / eil » n'est pas lisible. */
+  /* Deux lignes au plus, retour à la ligne entre les mots seulement : une troisième ligne finit par « … »
+     (`line-clamp`) et un mot plus large que l'onglet (texte agrandi) par `text-overflow`, au lieu d'être scindé.
+     Son nom complet reste dans le DOM, donc lu en entier. Pas de `overflow-wrap: anywhere` : « Accu / eil »
+     n'est pas lisible. */
   line-height: max(16px, 1.33em);
-  max-block-size: 2lh;
   overflow: hidden;
   overflow-wrap: normal;
   text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 .fd-nav-item[aria-current='page'] {
   color: var(--sakura-deep);

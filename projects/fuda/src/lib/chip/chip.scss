@@ -2,6 +2,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  block-size: fit-content;
   min-block-size: 36px;
   box-sizing: border-box;
   padding: calc((36px - 20px) / 2 - var(--border-control)) 16px;
