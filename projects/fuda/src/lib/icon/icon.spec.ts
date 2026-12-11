@@ -26,4 +26,20 @@ describe('FdIcon', () => {
   it('ICON_NAMES couvre exactement ICONS', () => {
     expect([...ICON_NAMES].sort()).toEqual(Object.keys(ICONS).sort());
   });
+
+  it("l'étoile existe en contour et en plein, avec le même tracé", async () => {
+    const render = async (name: FdIconName) => {
+      const fixture = TestBed.createComponent(Host);
+      fixture.componentRef.setInput('name', name);
+      await fixture.whenStable();
+      return fixture.nativeElement.querySelector('svg') as SVGElement;
+    };
+    const outline = await render('star');
+    const filled = await render('star-filled');
+    expect(outline.classList).not.toContain('fd-icon--filled');
+    expect(filled.classList).toContain('fd-icon--filled');
+    expect(filled.querySelector('path')!.getAttribute('d')).toBe(
+      outline.querySelector('path')!.getAttribute('d'),
+    );
+  });
 });
