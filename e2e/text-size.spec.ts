@@ -111,3 +111,86 @@ for (const labels of LABELS) {
     await noHorizontalScroll(page);
   });
 }
+
+// The page title is the only thing that says where the person is: at 200 % text it wraps between words
+// (two lines at most) and the bar grows, instead of keeping a fixed height that clips it or an ellipsis that
+// leaves « Week… ».
+const TITLES = [
+  { text: 'Planning de la semaine', long: false },
+  { text: 'Appareils exposés', long: false },
+  {
+    text: 'Un titre de page vraiment très long qui dépasse largement deux lignes',
+    long: true,
+  },
+];
+
+for (const { text, long } of TITLES) {
+  for (const actions of [false, true]) {
+    test(`app-bar: title « ${text.slice(0, 22)} » at 200 % text, ${actions ? 'with' : 'without'} actions`, async ({
+      page,
+    }) => {
+      await openStory(page, 'navigation-appbar--default');
+      await page.locator('fd-app-bar').first().waitFor();
+      await applyTextZoom(page);
+      const bar = page.locator('fd-app-bar').first();
+      if (!actions)
+        await bar.locator('[slot=actions]').evaluateAll((els) => els.forEach((e) => e.remove()));
+      // Storybook args refuse accents: the title is written into the heading itself.
+      const h1 = bar.locator('h1');
+      await h1.evaluate((el, t) => (el.textContent = t), text);
+
+      const m = await h1.evaluate((el, long) => {
+        const node = el.firstChild as Text;
+        const range = document.createRange();
+        const tops = new Set<number>();
+        const rects: DOMRect[] = [];
+        for (let c = 0; c < node.length; c++) {
+          range.setStart(node, c);
+          range.setEnd(node, c + 1);
+          const rect = range.getBoundingClientRect();
+          tops.add(Math.round(rect.top));
+          rects.push(rect);
+        }
+        // Glyphs of the two visible lines: none sticks out of the heading, at the top or the bottom.
+        const box = el.getBoundingClientRect();
+        const visible = [...tops].sort((a, b) => a - b).slice(0, 2);
+        const glyphClipped = rects.some(
+          (r) =>
+            visible.includes(Math.round(r.top)) &&
+            (r.top < box.top - 0.5 || r.bottom > box.bottom + 0.5),
+        );
+        const title = el.parentElement!;
+        return {
+          lines: tops.size,
+          // No glyph clipped, at the top or the bottom, by the title or the heading.
+          // `scrollHeight` counts the lines hidden by the clamp: for a whole title it must equal `clientHeight`.
+          clippedBox:
+            glyphClipped ||
+            (!long &&
+              (el.scrollHeight > el.clientHeight || title.scrollHeight > title.clientHeight)),
+          wide: el.scrollWidth > el.clientWidth,
+          lineHeight: parseFloat(getComputedStyle(el).lineHeight),
+          height: el.getBoundingClientRect().height,
+          ellipsis: getComputedStyle(el).textOverflow === 'ellipsis',
+        };
+      }, long);
+      expect(m.clippedBox).toBe(false);
+      expect(m.height).toBeLessThanOrEqual(2 * m.lineHeight + 1);
+      if (long) {
+        // Beyond two lines the rest is cut with an ellipsis, never in the middle of the layout.
+        expect(m.lines).toBeGreaterThan(2);
+        expect(m.ellipsis).toBe(true);
+      } else {
+        // Whole title visible: two lines at most, no word wider than the heading.
+        expect(m.lines).toBeLessThanOrEqual(2);
+        expect(m.wide).toBe(false);
+      }
+      for (const button of await bar.locator('button').all()) {
+        const box = (await button.boundingBox())!;
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(390);
+      }
+      await noHorizontalScroll(page);
+    });
+  }
+}

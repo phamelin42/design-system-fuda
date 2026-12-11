@@ -3,6 +3,9 @@
   top: 0;
   z-index: var(--layer-sticky);
   display: flex;
+  /* À texte agrandi, le titre garde sa place et les actions passent sur une seconde ligne, plutôt que
+     de réduire le titre à « Week… » (WCAG 1.4.4, 1.4.10). */
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
   min-block-size: 56px;
@@ -20,18 +23,31 @@
   align-items: center;
   gap: var(--space-1);
 }
+.fd-app-bar__actions {
+  margin-inline-start: auto;
+}
+/* Titre sur deux lignes au plus, coupé entre les mots ; un mot trop large ou une troisième ligne finit par
+   « … ». Aucune hauteur fixe : la barre grandit avec le texte, et l'interligne suit la taille du texte
+   (1,5 em - 2 px = 28 px à 20 px) : la zone de texte de Dela Gothic One fait 1,45 em, moins haute elle rognerait les
+   jambes des lettres. */
+.fd-app-bar__title,
+.fd-app-bar__title > * {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
 .fd-app-bar__title {
-  flex: 1 1 0;
+  flex: 1 1 8em;
   min-inline-size: 0;
   padding-inline: var(--space-2);
-  overflow: hidden;
   font: 400 20px/28px var(--font-display);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: max(28px, calc(1.5em - 2px));
 }
 .fd-app-bar__title > * {
   margin: 0;
-  overflow: hidden;
   font: inherit;
-  text-overflow: ellipsis;
 }
