@@ -19,9 +19,16 @@ test('switch: the native checkbox covers a 48 px target and is clicked without f
   await toggle.click(); // no `force`: nothing covers it
   await expect(toggle).toBeChecked();
   // A click on the track itself, or on the label text, toggles too.
-  await page.locator('.fd-switch__track').first().click();
+  // (By coordinates: the checkbox sits on top of them, so Playwright would not "click the track".)
+  const center = async (selector: string) => {
+    const b = (await page.locator(selector).first().boundingBox())!;
+    await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+  };
+  await center('.fd-switch__track');
   await expect(toggle).not.toBeChecked();
-  await page.getByText('Offline mode', { exact: true }).click();
+  await page.getByText('Offline mode', { exact: true }).hover(); // the label text is under the checkbox too
+  const label = (await page.getByText('Offline mode', { exact: true }).boundingBox())!;
+  await page.mouse.click(label.x + label.width / 2, label.y + label.height / 2);
   await expect(toggle).toBeChecked();
 });
 
@@ -48,7 +55,7 @@ test('switch: aria-disabled stays focusable by Tab, ignores Space and click', as
   await expect(soft).toBeFocused();
   await page.keyboard.press('Space');
   await expect(soft).not.toBeChecked();
-  await soft.click();
+  await soft.click({ force: true }); // Playwright treats aria-disabled as not actionable
   await expect(soft).not.toBeChecked();
   expect(await soft.evaluate((el) => getComputedStyle(el.parentElement!).cursor)).toBe(
     'not-allowed',
