@@ -2,6 +2,33 @@
 
 Les versions suivent [semver](https://semver.org/lang/fr/). En 0.x, une rupture monte la version mineure : une dépendance en `^0.1.x` ne passe pas seule en 0.2.0.
 
+## 0.5.0
+
+Rupture visuelle : les cibles tactiles passent de 44 à 48 px dans toutes les applications (0.x : une rupture monte la mineure). Prend aussi la 0.4.0, pas encore publiée : à publier d'abord.
+
+### À faire dans une application
+
+- **Revoir les mises en page serrées.** `button[fdButton]` (taille moyenne) et `button[fdIconButton]` (taille moyenne) font 48 px au lieu de 44, et la barre de titre 64 px (au lieu de 56) : un bouton à côté d'un champ de 44 px, une rangée d'actions ou un décalage calculé sous la barre (`top` d'un second élément collant, `padding-top`) sont à contrôler à 360 et 390 px. Les tailles `sm` (36 px) et `lg` (52 px), et les boutons Fermer de l'alerte et du toast (32 px), ne changent pas.
+- **Actions de `fd-app-bar`** : chaque enfant direct de `[slot=start]` et `[slot=actions]` fait au moins 48 px de haut, et Fuda place **2 rem (32 px)** entre deux d'entre eux (au lieu de 4 px). Un groupe d'actions que l'application enveloppe dans son propre `div` n'est pas concerné par cet écart : il garde son `gap`, à régler à la main (8 px suffisent à la mesure : sur un téléphone, avec Retour, un titre, un bouton de logement de 7 rem et un avatar, la barre reste sur une ligne de 65 px à 360 et 390 px ; à 32 px entre le bouton de logement et l'avatar, les actions passent sous le titre dès 360 px). Le seuil de repli (`8 em - 60 px`) est inchangé.
+- **Onglet actif plein** (`fd-nav-bar`) : rien à déclarer. Pour `home`, `checklist`, `meal`, `thermometer` et `message`, l'onglet qui porte `aria-current="page"` montre la variante pleine (`<nom>-filled`) de son icône à la place du contour. Une icône sans variante pleine garde son contour. Si l'application stylisait `.fd-nav-item .fd-icon` (la pilule), la pilule est maintenant `.fd-nav-item__icon`.
+- **Voile de `fd-sheet` et `fd-dialog`** : `--scrim` passe à 32 % d'opacité en Jour comme en Nuit (50 % et 70 % avant). Une application qui pose son propre voile garde ses valeurs.
+- **`fd-switch`** : si l'application surchargeait la case native (`.fd-switch__input` : taille, `z-index`) pour qu'elle couvre la cible, elle retire sa surcharge (Fuda le fait). Pour un interrupteur indisponible mais lisible au clavier et par le lecteur d'écran, `ariaDisabled` remplace `disabled`.
+- **Champs et curseur** : `fd-text-field`, `fd-select` et `fd-slider` restent à 44 px (hors de la décision des cibles de 48 px) : un bouton de 48 px à côté d'un champ de 44 px n'est pas aligné, à régler dans la mise en page de l'application.
+- **Feuille** : une application dont la garde `canClose` demande une confirmation la verra aussi appelée quand la personne tire la feuille vers le bas. Rien d'autre à faire.
+
+### Ajouts
+
+- `fd-sheet` se ferme quand on tire la poignée ou l'en-tête vers le bas (pointeur : souris, doigt, stylet), par **la même garde `canClose`** que Retour, Échap, le fond et la croix. La feuille suit le pointeur par `transform` ; elle ferme à 30 % de sa hauteur ou sur un geste vif (0,5 px/ms sur 32 px au moins) ; si la garde refuse, ou si le glissé est court ou annulé, elle revient en place. Le corps garde son défilement. Avec `prefers-reduced-motion`, la feuille ne suit pas le pointeur (`--fd-drag-follow: 0` dans `base.css`) : seule la fermeture se décide, par le fondu habituel. La poignée reste décorative (`aria-hidden`, ni rôle ni `tabindex`) : le clavier et le lecteur d'écran gardent la croix. La zone de prise de la poignée fait 20 px de haut (la pastille en garde 4).
+- `fd-switch` : la case native couvre toute la cible (piste et libellé, 48 px de haut au moins), au-dessus de la piste et transparente. Un clic sur la piste ou le libellé bascule ; le focus visible reste dessiné sur la piste ; Playwright la clique par `getByRole('switch')` sans `force` (elle faisait 28 px et passait sous la piste).
+- `fd-switch` : entrée `ariaDisabled` (`<fd-switch ariaDisabled>`) : désactivé mais focalisable (`aria-disabled="true"`, grisé, clic et Espace ignorés, aucune valeur émise). `disabled` ne change pas.
+- Contraste forcé (`forced-colors: active`) : les détails en creux d'une icône pleine prennent `Canvas`, sinon les coches de `checklist-filled` s'effacent.
+- Variantes pleines `home-filled`, `checklist-filled`, `meal-filled`, `thermometer-filled` et `message-filled`. Un détail en creux (`cut` dans le tracé) prend la couleur `--fd-icon-cut` (défaut `surface-raised`) ; `fd-nav-item` la règle sur la pilule.
+- Icônes de réglages : `users` (personnes), `mail` (enveloppe), `smart-home` (maison connectée), `room` (pièce, plan avec porte), `plug` (prise) et `display` (écran).
+
+### Modifications
+
+- Boutons à 48 px, barre de titre à 64 px, voile à 32 %, écart de 2 rem dans les groupes d'actions de `fd-app-bar` : voir ci-dessus. Les garde-fous `e2e/stretch.spec.ts` attendent 48 px en ligne flex, en colonne flex et en cellule de grille ; `e2e/sheet-drag.spec.ts` et `e2e/app-contrast.spec.ts` sont nouveaux.
+
 ## 0.4.0
 
 ### Ajouts

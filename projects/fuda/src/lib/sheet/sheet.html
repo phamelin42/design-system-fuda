@@ -5,12 +5,20 @@
   (cancel)="onCancel($event)"
   (close)="onNativeClose()"
 >
-  <span class="fd-sheet__handle" aria-hidden="true"></span>
-  <div class="fd-sheet__head">
-    <h2 class="fd-sheet__title" [id]="titleId" tabindex="-1" autofocus>{{ label() }}</h2>
-    <button fdIconButton [label]="closeLabel()" (click)="requestClose()">
-      <svg fdIcon="close"></svg>
-    </button>
+  <div
+    class="fd-sheet__grip"
+    (pointerdown)="onGripDown($event)"
+    (pointermove)="onGripMove($event)"
+    (pointerup)="onGripUp($event)"
+    (pointercancel)="onGripCancel($event)"
+  >
+    <span class="fd-sheet__handle" aria-hidden="true"></span>
+    <div class="fd-sheet__head">
+      <h2 class="fd-sheet__title" [id]="titleId" tabindex="-1" autofocus>{{ label() }}</h2>
+      <button fdIconButton [label]="closeLabel()" (click)="requestClose()">
+        <svg fdIcon="close"></svg>
+      </button>
+    </div>
   </div>
   <div class="fd-sheet__body"><ng-content /></div>
 </dialog>

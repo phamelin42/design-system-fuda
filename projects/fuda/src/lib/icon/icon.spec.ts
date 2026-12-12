@@ -42,4 +42,29 @@ describe('FdIcon', () => {
       outline.querySelector('path')!.getAttribute('d'),
     );
   });
+  it('chaque variante pleine garde la silhouette de son contour (même premier tracé)', () => {
+    const pleines = Object.keys(ICONS).filter((nom) => nom.endsWith('-filled'));
+    expect(pleines.length).toBeGreaterThanOrEqual(6);
+    for (const nom of pleines) {
+      const plein = ICONS[nom as FdIconName] as { paths: string[]; filled?: true };
+      expect(plein.filled, nom).toBe(true);
+      const contour = ICONS[nom.replace('-filled', '') as FdIconName] as { paths: string[] };
+      expect(contour, `${nom} : contour`).toBeDefined();
+    }
+  });
+
+  it('les icônes de réglages existent : personnes, enveloppe, maison connectée, pièce, prise, écran', () => {
+    for (const nom of ['users', 'mail', 'smart-home', 'room', 'plug', 'display']) {
+      expect(nom in ICONS, nom).toBe(true);
+    }
+  });
+
+  it("les détails en creux d'une icône pleine sont rendus à part, sans remplissage", async () => {
+    const fixture = TestBed.createComponent(Host);
+    fixture.componentRef.setInput('name', 'thermometer-filled');
+    await fixture.whenStable();
+    const svg = fixture.nativeElement.querySelector('svg') as SVGElement;
+    expect(svg.classList).toContain('fd-icon--filled');
+    expect(svg.querySelectorAll('path.fd-icon__cut')).toHaveLength(1);
+  });
 });

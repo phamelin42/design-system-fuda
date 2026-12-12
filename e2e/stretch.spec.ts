@@ -4,7 +4,8 @@ import { openStory } from './stories';
 // The controls used to have a fixed height (and width, for the icon button), which also kept them from
 // stretching in a flex row or column or in a grid cell. With only minimums they stretched (a 44 px button 120 px
 // high in a row, a 44 px icon button 400 px wide in a column). Expected sizes are those of the previous version
-// (cc1dc69), measured at 960 px in the three containers.
+// (cc1dc69), measured at 960 px in the three containers, except for the targets that went from 44 to 48 px in
+// 0.5.0 (the medium button and icon button): only their height (and the icon button's width) changed.
 test.use({ viewport: { width: 960, height: 800 } });
 
 type Size = [number, number];
@@ -21,9 +22,9 @@ const CASES: Case[] = [
   {
     story: 'actions-button--default',
     selector: '.fd-button:not(.fd-button--sm):not(.fd-button--lg)',
-    row: [183.06, 44],
-    col: [400, 44],
-    grid: [200, 44],
+    row: [183.06, 48],
+    col: [400, 48],
+    grid: [200, 48],
   },
   {
     story: 'actions-button--default',
@@ -35,9 +36,9 @@ const CASES: Case[] = [
   {
     story: 'actions-icon-button--default',
     selector: '.fd-icon-button:not(.fd-icon-button--sm)',
-    row: [44, 44],
-    col: [44, 44],
-    grid: [44, 44],
+    row: [48, 48],
+    col: [48, 48],
+    grid: [48, 48],
   },
   {
     story: 'actions-icon-button--default',
@@ -114,7 +115,7 @@ for (const c of CASES) {
   });
 }
 
-// The internal overrides of the close buttons (32 px) must still beat the 44 px minimum of the icon button.
+// The internal overrides of the close buttons (32 px) must still beat the 48 px minimum of the icon button.
 test('alert: the close button stays 32 px', async ({ page }) => {
   await page.goto('/iframe.html?id=status-alert--default&viewMode=story&args=dismissible:!true');
   await page.locator('.fd-alert .fd-icon-button').first().waitFor();

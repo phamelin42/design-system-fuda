@@ -217,7 +217,7 @@ for (const { text, long } of TITLES) {
 for (const width of [360, 390]) {
   for (const back of [true, false]) {
     for (const name of ['Maison', 'Chez nous', 'Résidence des Tilleuls']) {
-      test(`app-bar at 100 %, ${width} px, ${back ? 'with' : 'without'} back, « ${name} »: one row, 61 px`, async ({
+      test(`app-bar at 100 %, ${width} px, ${back ? 'with' : 'without'} back, « ${name} »: one row, 65 px`, async ({
         page,
       }) => {
         await page.setViewportSize({ width, height: 700 });
@@ -233,7 +233,7 @@ for (const width of [360, 390]) {
             start.innerHTML = '';
             if (back) start.appendChild(icon.cloneNode(true));
             title.innerHTML = '<h1>Accueil</h1>';
-            actions.innerHTML = `<div style="display:flex;align-items:center;gap:8px;min-inline-size:0"><button style="display:inline-flex;align-items:center;gap:4px;max-inline-size:7rem;margin:0;border:0;background:transparent;min-block-size:2.75rem;padding:0 8px;font:700 14px/20px var(--font-text)"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${name}</span><svg width="18" height="18"></svg></button><button style="display:inline-grid;place-items:center;min-inline-size:2.75rem;min-block-size:2.75rem;padding:0;border:0;background:transparent"><span style="width:32px;height:32px;border-radius:50%;background:#c33"></span></button></div>`;
+            actions.innerHTML = `<div style="display:flex;align-items:center;gap:8px;min-inline-size:0"><button style="display:inline-flex;align-items:center;gap:4px;max-inline-size:7rem;margin:0;border:0;background:transparent;min-block-size:3rem;padding:0 8px;font:700 14px/20px var(--font-text)"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${name}</span><svg width="18" height="18"></svg></button><button style="display:inline-grid;place-items:center;min-inline-size:3rem;min-block-size:3rem;padding:0;border:0;background:transparent"><span style="width:32px;height:32px;border-radius:50%;background:#c33"></span></button></div>`;
             const a = actions.getBoundingClientRect();
             const t = title.getBoundingClientRect();
             return { height: bar.getBoundingClientRect().height, below: a.top >= t.bottom - 1 };
@@ -241,7 +241,7 @@ for (const width of [360, 390]) {
           { back, name },
         );
         expect(m.below).toBe(false);
-        expect(m.height).toBe(61);
+        expect(m.height).toBe(65);
       });
     }
   }

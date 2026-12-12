@@ -26,9 +26,19 @@ const PETALS = [
 export class FdSwitch implements FormCheckboxControl {
   readonly checked = model(false);
   readonly disabled = input(false, { transform: booleanAttribute });
+  /**
+   * Désactivé mais focalisable : `aria-disabled="true"` sur la case, grisé, clic et Espace sans effet. Préférable
+   * à `disabled`, qui retire l'interrupteur de l'ordre de tabulation (le lecteur d'écran ne le trouve plus).
+   */
+  readonly ariaDisabled = input(false, { transform: booleanAttribute });
   readonly touch = output<void>();
 
   protected readonly petals = PETALS;
+
+  protected onClick(event: Event): void {
+    // Annule la bascule native (clic, Espace) : aucun `change`, donc aucune valeur émise.
+    if (this.ariaDisabled()) event.preventDefault();
+  }
 
   protected onChange(event: Event): void {
     this.checked.set((event.target as HTMLInputElement).checked);

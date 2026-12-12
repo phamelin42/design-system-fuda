@@ -7,7 +7,7 @@ const meta: Meta = {
   title: 'Forms/Switch',
   decorators: [moduleMetadata({ imports: [FdSwitch] })],
   parameters: { layout: 'padded' },
-  args: { label: 'Offline mode', checked: false, disabled: false },
+  args: { label: 'Offline mode', checked: false, disabled: false, ariaDisabled: false },
   argTypes: {
     label: {
       ...text,
@@ -15,15 +15,20 @@ const meta: Meta = {
     },
     checked: { ...bool, description: '`model`, two-way bindable' },
     disabled: bool,
+    ariaDisabled: {
+      ...bool,
+      description: 'Disabled but still focusable (`aria-disabled`): grey, click and Space ignored',
+    },
   },
   render: (args) => ({
     props: args,
     template: `
       <div style="display: grid; gap: 12px">
-        <fd-switch [checked]="checked" [disabled]="disabled">{{ label }}</fd-switch>
+        <fd-switch [checked]="checked" [disabled]="disabled" [ariaDisabled]="ariaDisabled">{{ label }}</fd-switch>
         <fd-switch [checked]="true">On</fd-switch>
         <fd-switch disabled>Cellular sync (unavailable)</fd-switch>
         <fd-switch [checked]="true" disabled>Autosave (required)</fd-switch>
+        <fd-switch ariaDisabled>Beta (focusable, unavailable)</fd-switch>
       </div>`,
   }),
 };

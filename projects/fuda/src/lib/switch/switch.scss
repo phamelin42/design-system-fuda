@@ -2,18 +2,22 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  min-block-size: 48px;
   gap: 12px;
   cursor: pointer;
   font: 500 16px/24px var(--font-text);
   color: var(--ink);
 }
+/* La case native couvre toute la cible (piste et libellé, 48 px de haut au moins), au-dessus de la piste et
+   transparente : un clic n'importe où la bascule, et Playwright peut la cliquer sans `force`. Le focus visible
+   reste dessiné sur la piste (`:focus-visible + .fd-switch__track`). */
 .fd-switch__input {
   position: absolute;
-  left: 0;
-  top: 50%;
-  width: 48px;
-  height: 28px;
-  margin: -14px 0 0;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
   opacity: 0;
   cursor: inherit;
 }
@@ -71,10 +75,12 @@
 .fd-switch__input:focus-visible + .fd-switch__track {
   box-shadow: var(--focus-ring);
 }
-.fd-switch__input:disabled + .fd-switch__track {
+.fd-switch__input:disabled + .fd-switch__track,
+.fd-switch__input[aria-disabled='true'] + .fd-switch__track {
   opacity: 0.5;
 }
-.fd-switch:has(.fd-switch__input:disabled) {
+.fd-switch:has(.fd-switch__input:disabled),
+.fd-switch:has(.fd-switch__input[aria-disabled='true']) {
   cursor: not-allowed;
   color: var(--ink-muted);
 }
