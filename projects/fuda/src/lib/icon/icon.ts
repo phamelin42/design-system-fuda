@@ -6,6 +6,11 @@ interface IconShape {
   strokeWidth?: number;
   /** Remplie de la couleur courante (état « actif » d'une icône bascule). */
   filled?: true;
+  /**
+   * Détails d'une icône pleine, tracés en creux : ils prennent la couleur du fond (`--fd-icon-cut`, par défaut
+   * `surface-raised`) pour se détacher du remplissage. Sur un autre fond, l'application définit la variable.
+   */
+  cut?: string[];
 }
 
 const STAR = 'M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.2 6-.8z';
@@ -62,6 +67,63 @@ export const ICONS = {
   // Favori : contour pour « Ajouter aux favoris », plein pour « Retirer des favoris » (même tracé).
   star: { paths: [STAR] },
   'star-filled': { paths: [STAR], filled: true },
+  // Variantes pleines des icônes de navigation : `fd-nav-item` les montre à la place du contour quand l'onglet
+  // est la page courante (`<nom>-filled`). Mêmes silhouettes, détails en creux.
+  'home-filled': {
+    paths: ['M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z'],
+    filled: true,
+  },
+  'checklist-filled': {
+    paths: ['M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z'],
+    cut: ['M7 9l1.2 1.2L10.5 8M7 15l1.2 1.2L10.5 14M13 9h4M13 15h4'],
+    filled: true,
+  },
+  'meal-filled': {
+    paths: ['M5.5 4v6.5a2 2 0 0 0 4 0V4M7.5 4v16M17.5 20V4c-2.2 1.2-3 4-3 7h3'],
+    filled: true,
+  },
+  'thermometer-filled': {
+    paths: ['M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z'],
+    cut: ['M12 9v8'],
+    filled: true,
+  },
+  'message-filled': {
+    paths: [
+      'M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4.5 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z',
+    ],
+    cut: ['M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01'],
+    filled: true,
+  },
+  // Réglages d'un logement.
+  users: {
+    paths: [
+      'M3.5 20a5.5 5.5 0 0 1 11 0M15.5 4.6a3.5 3.5 0 0 1 0 6.8M17 14.4a5.5 5.5 0 0 1 3.5 5.6',
+    ],
+    circle: [9, 8, 3.5],
+  },
+  mail: {
+    paths: [
+      'M4 5.5h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1zM3.5 7l8.5 6.5L20.5 7',
+    ],
+  },
+  'smart-home': {
+    paths: [
+      'M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM8.5 13.8a5 5 0 0 1 7 0M10.4 15.9a2.4 2.4 0 0 1 3.2 0M12 18h.01',
+    ],
+  },
+  room: {
+    paths: [
+      'M10 20H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3M10 20v-6M10 14a6 6 0 0 1 6 6',
+    ],
+  },
+  plug: {
+    paths: ['M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4'],
+  },
+  display: {
+    paths: [
+      'M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 20h6M12 16v4',
+    ],
+  },
 } satisfies Record<string, IconShape>;
 
 export type FdIconName = keyof typeof ICONS;

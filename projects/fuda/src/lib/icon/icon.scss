@@ -12,3 +12,8 @@
 .fd-icon--filled {
   fill: currentColor;
 }
+/* Détails en creux d'une icône pleine : trait seul, de la couleur du fond. */
+.fd-icon__cut {
+  fill: none;
+  stroke: var(--fd-icon-cut, var(--surface-raised));
+}

@@ -5,7 +5,7 @@
   --_bg-hover: var(--surface-sunken);
   /* Hauteur minimale, jamais fixe : un libellé long passe à la ligne entre les mots et le bouton grandit
      (texte agrandi par le système, WCAG 1.4.4). `--_h` et `--_lh` donnent le rendu d'avant à 100 %. */
-  --_h: 44px;
+  --_h: 48px;
   --_lh: 20px;
   display: inline-flex;
   align-items: center;

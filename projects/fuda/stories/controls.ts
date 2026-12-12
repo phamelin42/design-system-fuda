@@ -53,5 +53,16 @@ export const ICON_NAMES = [
   'user',
   'star',
   'star-filled',
+  'home-filled',
+  'checklist-filled',
+  'meal-filled',
+  'thermometer-filled',
+  'message-filled',
+  'users',
+  'mail',
+  'smart-home',
+  'room',
+  'plug',
+  'display',
 ];
 export const EMBLEMS = [...EMBLEM_NAMES];

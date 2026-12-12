@@ -1,4 +1,9 @@
-<svg [fdIcon]="icon()"></svg>
+<span class="fd-nav-item__icon">
+  <svg [fdIcon]="icon()" class="fd-nav-item__outline"></svg>
+  @if (filledIcon(); as filled) {
+    <svg [fdIcon]="filled" class="fd-nav-item__solid"></svg>
+  }
+</span>
 <span class="fd-nav-item__label"><ng-content /></span>
 @if ((badge() ?? 0) > 0) {
   <span class="fd-nav-item__badge" aria-hidden="true">{{ badge() }}</span>
