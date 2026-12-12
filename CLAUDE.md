@@ -60,7 +60,7 @@ Une tâche est terminée quand `lint`, `typecheck`, `test` et `build` sont verts
 
 ## Accessibilité (WCAG 2.2 AA)
 
-- Focus toujours visible (`--focus-ring`), cibles de 44 px, libellé de champ toujours visible.
+- Focus toujours visible (`--focus-ring`), cibles de 48 px (boutons, boutons à icône, actions de la barre de titre ; 2 rem entre deux cibles voisines que Fuda place côte à côte ; `sm` à 36 px et les boutons Fermer de l'alerte et du toast à 32 px sont des exceptions assumées), libellé de champ toujours visible.
 - Texte à 4.5:1 dans les deux thèmes : `contrast.spec.ts` lit la note de chaque token (« sur `surface` »…) et vérifie chaque paire.
 - `e2e/a11y.spec.ts` passe axe sur chaque story dans les deux thèmes ; aucune violation tolérée. `openStory` passe `a11y.manual` : l'addon a11y de Storybook ne lance pas son propre axe en parallèle (sinon « Axe is already running »).
 - **Texte agrandi** : `html { font-size: 200% }` ne simule pas le zoom du texte système pour une bibliothèque qui écrit ses tailles en px. Les e2e de `e2e/text-size.spec.ts` passent par `applyTextZoom` (`e2e/text-zoom.ts`), qui double la taille calculée de chaque élément. Pas de hauteur fixe sur ce qui contient du texte : `min-block-size`, `padding-block` et un interligne `max(valeur, N em)`. Un minimum seul rend l'élément étirable en flex et en grid (`align-items: stretch`) : poser `block-size: fit-content` (et `inline-size: fit-content` pour un bouton à icône) avec le minimum ; une règle interne qui fixe la taille d'un composant (`.fd-alert .fd-icon-button`) passe elle aussi par `min-*`. Une PR qui touche une taille compare à `main` dans un conteneur flex, une colonne et une cellule de grille (`e2e/stretch.spec.ts`).

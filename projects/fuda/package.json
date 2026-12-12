@@ -1,6 +1,6 @@
 {
   "name": "@phamelin/fuda",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Fuda, design system inspiré du hanafuda, en composants Angular.",
   "license": "MIT",
   "author": "Philippe Hamelin",
