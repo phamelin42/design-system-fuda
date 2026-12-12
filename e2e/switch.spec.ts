@@ -26,7 +26,6 @@ test('switch: the native checkbox covers a 48 px target and is clicked without f
   };
   await center('.fd-switch__track');
   await expect(toggle).not.toBeChecked();
-  await page.getByText('Offline mode', { exact: true }).hover(); // the label text is under the checkbox too
   const label = (await page.getByText('Offline mode', { exact: true }).boundingBox())!;
   await page.mouse.click(label.x + label.width / 2, label.y + label.height / 2);
   await expect(toggle).toBeChecked();
