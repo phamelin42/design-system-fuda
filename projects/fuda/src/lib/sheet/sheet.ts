@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import {
   Component,
+  DestroyRef,
   effect,
   ElementRef,
   inject,
@@ -17,6 +18,7 @@ import { shouldDismiss } from './sheet-drag';
 
 const LEAVE_DURATION = 300; // marge au-dessus de duration-quick, si animationend n'arrive pas
 
+const SETTLE_FALLBACK = 400; // ms : au-delà de duration-quick, si transitionend n'arrive pas
 const DRAG_WINDOW = 100; // ms retenues pour mesurer la vitesse au relâchement
 
 let nextId = 0;
@@ -58,6 +60,7 @@ export class FdSheet {
   private asking = false;
   private opener: HTMLElement | null = null;
   private cancelLeave: (() => void) | null = null;
+  private endSettle: (() => void) | null = null;
   private drag: {
     pointerId: number;
     startY: number;
@@ -66,6 +69,7 @@ export class FdSheet {
   } | null = null;
 
   constructor() {
+    inject(DestroyRef).onDestroy(() => this.endSettle?.());
     effect(() => {
       const wanted = this.open();
       const dialog = this.dialog()?.nativeElement;
@@ -109,6 +113,11 @@ export class FdSheet {
   protected onGripMove(event: PointerEvent): void {
     const drag = this.drag;
     if (!drag || event.pointerId !== drag.pointerId) return;
+    // Fermée pendant le geste (Échap, programme) : plus rien à suivre.
+    if (!this.open()) {
+      this.drag = null;
+      return;
+    }
     // Vers le haut, la feuille reste en place : elle ne se tire que vers le bas.
     drag.distance = Math.max(0, event.clientY - drag.startY);
     drag.samples.push([event.timeStamp, event.clientY]);
@@ -122,6 +131,8 @@ export class FdSheet {
     const drag = this.drag;
     if (!drag || event.pointerId !== drag.pointerId) return;
     this.drag = null;
+    // Fermée pendant le geste : la garde ne se consulte pas sur une feuille déjà fermée.
+    if (!this.open()) return;
     const dialog = this.dialog()?.nativeElement;
     if (!dialog) return;
     const [t0, y0] = drag.samples[0];
@@ -142,13 +153,24 @@ export class FdSheet {
   /** Ramène la feuille en place (garde refusée, glissé trop court ou interrompu). */
   private settle(dialog: HTMLDialogElement): void {
     if (!dialog.style.getPropertyValue('--_drag')) return;
+    this.endSettle?.();
+    // Mouvement réduit : la feuille n'a pas suivi le pointeur, rien à animer (et aucun `transitionend` ne viendrait).
+    if (getComputedStyle(dialog).getPropertyValue('--fd-drag-follow').trim() === '0') {
+      dialog.style.removeProperty('--_drag');
+      return;
+    }
     dialog.classList.add('is-returning');
     dialog.style.removeProperty('--_drag');
+    // `transitionend` ne vient pas si la transition est coupée ou interrompue : la minuterie referme la fenêtre.
     const done = () => {
-      dialog.classList.remove('is-returning');
+      clearTimeout(timer);
       dialog.removeEventListener('transitionend', done);
+      dialog.classList.remove('is-returning');
+      this.endSettle = null;
     };
+    const timer = setTimeout(done, SETTLE_FALLBACK);
     dialog.addEventListener('transitionend', done);
+    this.endSettle = done;
   }
 
   /** Demande la fermeture à la garde ; rend `true` si la feuille se ferme. */

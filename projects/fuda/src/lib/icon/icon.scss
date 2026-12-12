@@ -17,3 +17,10 @@
   fill: none;
   stroke: var(--fd-icon-cut, var(--surface-raised));
 }
+/* Contraste forcé : la couleur du fond est imposée par le système, pas par la pilule de l'application ; le creux
+   reprend `Canvas`, sinon les détails (coches) s'effacent. */
+@media (forced-colors: active) {
+  .fd-icon__cut {
+    stroke: Canvas;
+  }
+}

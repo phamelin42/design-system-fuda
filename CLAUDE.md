@@ -65,6 +65,9 @@ Une tâche est terminée quand `lint`, `typecheck`, `test` et `build` sont verts
 - `e2e/a11y.spec.ts` passe axe sur chaque story dans les deux thèmes ; aucune violation tolérée. `openStory` passe `a11y.manual` : l'addon a11y de Storybook ne lance pas son propre axe en parallèle (sinon « Axe is already running »).
 - **Texte agrandi** : `html { font-size: 200% }` ne simule pas le zoom du texte système pour une bibliothèque qui écrit ses tailles en px. Les e2e de `e2e/text-size.spec.ts` passent par `applyTextZoom` (`e2e/text-zoom.ts`), qui double la taille calculée de chaque élément. Pas de hauteur fixe sur ce qui contient du texte : `min-block-size`, `padding-block` et un interligne `max(valeur, N em)`. Un minimum seul rend l'élément étirable en flex et en grid (`align-items: stretch`) : poser `block-size: fit-content` (et `inline-size: fit-content` pour un bouton à icône) avec le minimum ; une règle interne qui fixe la taille d'un composant (`.fd-alert .fd-icon-button`) passe elle aussi par `min-*`. Une PR qui touche une taille compare à `main` dans un conteneur flex, une colonne et une cellule de grille (`e2e/stretch.spec.ts`).
 
+- **Un glissé testé à la souris ne prouve rien du tactile** : sans `touch-action: none` sur la zone de prise, le navigateur prend le geste tactile pour un défilement et annule le pointeur après deux mouvements, tests souris verts. Garde-fou : lire `touchAction` (e2e) et faire un vrai glissé tactile par CDP (`Input.dispatchTouchEvent`, `hasTouch`).
+- **Une icône qui dessine hors de `currentColor`** (creux de couleur de fond, `--fd-icon-cut`) prévoit `forced-colors: active` : le système impose les couleurs, une variable d'application n'est pas suivie.
+
 ## Tests
 
 - Unitaires (Vitest, jsdom) : comportement et ARIA de chaque composant, tokens, contrastes. jsdom n'a pas de mise en page : ce qui en dépend (focus initial d'un dialogue, position d'une infobulle) est couvert par Playwright.

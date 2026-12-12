@@ -117,3 +117,83 @@ test('sheet: with reduced motion the sheet does not follow the pointer, but a lo
   await page.mouse.up();
   await expect(sheet(page)).toBeHidden();
 });
+
+// A mouse drag proves nothing about touch: without `touch-action: none` on the grip, the browser takes the
+// gesture for a pan and cancels the pointer after a couple of moves (found in review; the mouse tests stayed green).
+test.describe('touch', () => {
+  test.use({ hasTouch: true, isMobile: true });
+
+  test('sheet: the handle and the header opt out of browser panning', async ({ page }) => {
+    await openSheet(page);
+    for (const zone of ['.fd-sheet__handle', '.fd-sheet__head']) {
+      expect(
+        await page.locator(zone).evaluate((el) => getComputedStyle(el).touchAction),
+        zone,
+      ).toBe('none');
+    }
+  });
+
+  async function touchPull(page: Page, zone: string, distance: number) {
+    const box = (await page.locator(zone).first().boundingBox())!;
+    const x = box.x + box.width / 2;
+    const y = box.y + Math.min(box.height / 2, 10);
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    for (let i = 1; i <= 10; i++) {
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [{ x, y: y + (distance * i) / 10 }],
+      });
+      await page.waitForTimeout(20);
+    }
+    return () => cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  }
+
+  test('sheet: a real touch drag follows the finger to the end and closes it', async ({ page }) => {
+    await openSheet(page);
+    const end = await touchPull(page, '.fd-sheet__handle', 300);
+    // Still following after many moves: a cancelled pointer would have frozen it early.
+    expect(await translateY(page)).toBeGreaterThan(250);
+    await end();
+    await expect(sheet(page)).toBeHidden();
+  });
+});
+
+test('app-bar: 2 rem between two direct children of the actions, and each is at least 48 px high', async ({
+  page,
+}) => {
+  await openStory(page, 'navigation-appbar--default');
+  const m = await page.evaluate(() => {
+    const actions = document.querySelector('.fd-app-bar__actions')!;
+    actions.innerHTML =
+      '<button type="button" style="all:unset;inline-size:48px;block-size:48px"></button>' +
+      '<a href="#x" style="display:inline-block;inline-size:60px;block-size:20px">Lien</a>' +
+      '<div style="inline-size:40px;block-size:10px"></div>';
+    const [a, b, c] = [...actions.children].map((el) => el.getBoundingClientRect());
+    return { gap1: b.left - a.right, gap2: c.left - b.right, h: [a, b, c].map((r) => r.height) };
+  });
+  expect(m.gap1).toBe(32);
+  expect(m.gap2).toBe(32);
+  expect(Math.min(...m.h)).toBeGreaterThanOrEqual(48);
+});
+
+test('icon: the cut-out details of a filled icon stay visible in forced colors', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ forcedColors: 'active' });
+  const page = await context.newPage();
+  await openStory(page, 'navigation-navbar--default', 'dark');
+  const stroke = await page
+    .locator('.fd-nav-item[aria-current="page"] .fd-nav-item__solid .fd-icon__cut')
+    .first()
+    .evaluate((el) => getComputedStyle(el).stroke);
+  // `Canvas` in forced colors: the system background, i.e. what the icon is cut out of.
+  const canvas = await page.evaluate(() => {
+    const probe = document.createElement('div');
+    probe.style.backgroundColor = 'Canvas';
+    document.body.appendChild(probe);
+    return getComputedStyle(probe).backgroundColor;
+  });
+  expect(stroke).toBe(canvas);
+  await context.close();
+});

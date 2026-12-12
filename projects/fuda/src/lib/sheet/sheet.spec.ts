@@ -308,6 +308,52 @@ describe('FdSheet', () => {
       expect(shift(dialog)).toBe('');
     });
 
+    it("Échap pendant le glissé ferme, et le relâchement ne rappelle pas la garde d'une feuille fermée", async () => {
+      const { fixture, host, dialog, opener } = await setup();
+      const guard = vi.fn(() => true);
+      host.guard.set(guard);
+      await open(fixture, opener);
+
+      vi.useFakeTimers();
+      const { release } = await pull(dialog, handleOf(dialog), 200);
+      dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+      await vi.advanceTimersByTimeAsync(400);
+      expect(host.open()).toBe(false);
+      expect(guard).toHaveBeenCalledTimes(1);
+
+      release();
+      await vi.advanceTimersByTimeAsync(400);
+      expect(guard).toHaveBeenCalledTimes(1);
+    });
+
+    it('un glissé court remet la feuille en place par une transition, nettoyée même sans transitionend', async () => {
+      const { fixture, dialog, opener } = await setup();
+      await open(fixture, opener);
+
+      vi.useFakeTimers();
+      const { release } = await pull(dialog, handleOf(dialog), 10);
+      release();
+      expect(dialog.classList).toContain('is-returning');
+      await vi.advanceTimersByTimeAsync(500);
+      expect(dialog.classList).not.toContain('is-returning');
+    });
+
+    it('en mouvement réduit (suivi nul), le retour en place ne pose ni classe ni écouteur', async () => {
+      const { fixture, dialog, opener } = await setup();
+      await open(fixture, opener);
+      dialog.style.setProperty('--fd-drag-follow', '0');
+      const listen = vi.spyOn(dialog, 'addEventListener');
+
+      for (let i = 0; i < 4; i++) {
+        const { release } = await pull(dialog, handleOf(dialog), 10);
+        release();
+      }
+
+      expect(listen.mock.calls.filter(([type]) => type === 'transitionend')).toHaveLength(0);
+      expect(dialog.classList).not.toContain('is-returning');
+      expect(shift(dialog)).toBe('');
+    });
+
     it('la poignée est décorative : aria-hidden, ni rôle ni tabindex', async () => {
       const { dialog } = await setup();
       const handle = handleOf(dialog);

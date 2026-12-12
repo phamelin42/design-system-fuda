@@ -5,6 +5,8 @@
     role="switch"
     [checked]="checked()"
     [disabled]="disabled()"
+    [attr.aria-disabled]="ariaDisabled() ? 'true' : null"
+    (click)="onClick($event)"
     (change)="onChange($event)"
     (blur)="touch.emit()"
   />
