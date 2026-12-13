@@ -70,6 +70,8 @@ for (const theme of themes) {
     });
     const scrim = parse(backdrop);
     expect(scrim[3]).toBeCloseTo(0.32, 1);
+    // Night: a black scrim; the former pale violet one barely dimmed the content behind it.
+    if (theme === 'dark') expect(scrim.slice(0, 3)).toEqual([0, 0, 0]);
     const [surface, raised] = await page.evaluate(() => {
       const root = getComputedStyle(document.documentElement);
       const probe = document.createElement('div');

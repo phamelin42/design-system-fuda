@@ -41,6 +41,14 @@ describe('tokens.css', () => {
     expect(dark).toContain('--link: var(--asagi);');
   });
 
+  it('voile : 32 % d’opacité, noir en Nuit (le violet clair atténuait peu le contenu dessous)', () => {
+    const scrim = tokens.color.tokens.find((token: { name: string }) => token.name === 'scrim');
+    expect(scrim.value).toEqual({ light: '#4A447052', dark: '#00000052' });
+    // 0x52 / 255 = 32 % : même opacité dans les deux thèmes.
+    expect(css).toContain('--scrim: #4A447052;');
+    expect(css.slice(css.indexOf('[data-theme="dark"]'))).toContain('--scrim: #00000052;');
+  });
+
   it('met la famille du signe degré en tête de --font-text seulement', () => {
     expect(tokens.type.families['text']).toMatch(/^"Fuda Degree", /);
     expect(css).toMatch(/--font-text: "Fuda Degree", /);
