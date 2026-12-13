@@ -32,7 +32,7 @@ body { margin: 0; font-family: var(--font-text); font-size: 16px; line-height: 2
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0s !important; }
   /* Feuille du bas : fondu seul, sans glissement. */
-  .fd-sheet { animation-name: fd-fade !important; }
+  .fd-sheet { animation-name: fd-fade !important; --fd-drag-follow: 0; }
   .fd-sheet.is-leaving { animation-name: fd-fade-out !important; }
   .fd-sheet::backdrop { animation-name: fd-fade !important; }
   .fd-sheet.is-leaving::backdrop { animation-name: fd-fade-out !important; }

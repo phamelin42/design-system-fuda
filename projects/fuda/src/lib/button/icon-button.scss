@@ -5,8 +5,8 @@
   /* `fit-content` + minimums : voir `.fd-button` (pas d'étirement en flex ni en grille). */
   inline-size: fit-content;
   block-size: fit-content;
-  min-inline-size: 44px;
-  min-block-size: 44px;
+  min-inline-size: 48px;
+  min-block-size: 48px;
   padding: 0;
   flex: none;
   border-radius: var(--radius-md);

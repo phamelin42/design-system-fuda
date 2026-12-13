@@ -14,7 +14,13 @@
   color: var(--ink);
   box-shadow: var(--shadow-float);
   overflow: hidden;
+  /* Glissé vers le bas : `--_drag` (posée par le composant) suit le pointeur ; `--fd-drag-follow` la met à 0 en
+     mouvement réduit (`base.css`) : la feuille ne suit alors pas le doigt, seule la fermeture se décide. */
+  transform: translateY(calc(var(--_drag, 0px) * var(--fd-drag-follow, 1)));
   animation: fd-sheet-in var(--duration-base) var(--ease-kaze);
+}
+.fd-sheet.is-returning {
+  transition: transform var(--duration-quick) var(--ease-kaze);
 }
 .fd-sheet[open] {
   display: flex;
@@ -30,12 +36,25 @@
 .fd-sheet.is-leaving::backdrop {
   animation: fd-fade-out var(--duration-quick) linear forwards;
 }
-.fd-sheet__handle {
+.fd-sheet__grip {
+  display: flex;
   flex: none;
-  align-self: center;
+  flex-direction: column;
+}
+/* Zone de prise de 20 px de haut (la pastille n'en fait que 4) ; décorative, le clavier a la croix. */
+.fd-sheet__handle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--space-5);
+  cursor: grab;
+  touch-action: none;
+}
+.fd-sheet__handle::before {
+  content: '';
   inline-size: 36px;
   block-size: 4px;
-  margin-block-start: var(--space-2);
   border-radius: var(--radius-full);
   background: var(--line-strong);
 }
@@ -45,8 +64,10 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-2) max(var(--space-2), var(--fd-safe-right, env(safe-area-inset-right, 0px)))
-    0 max(var(--space-6), var(--fd-safe-left, env(safe-area-inset-left, 0px)));
+  /* Le glissé de l'en-tête ne doit pas devenir un défilement de la page. */
+  touch-action: none;
+  padding: 0 max(var(--space-2), var(--fd-safe-right, env(safe-area-inset-right, 0px))) 0
+    max(var(--space-6), var(--fd-safe-left, env(safe-area-inset-left, 0px)));
 }
 .fd-sheet__title:focus {
   outline: none; /* focus d'ouverture (autofocus) sur un titre non interactif : le nom est lu, pas de bulle sur Fermer */
