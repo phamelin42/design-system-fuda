@@ -30,24 +30,24 @@ const meta: Meta = {
     template: `
       <div style="display: grid; gap: 16px; max-width: 360px">
         <div>
-          <label for="slider-main" style="font: 700 14px/20px var(--font-text)">{{ label }}</label>
+          <label for="slider-main" style="font: 700 14px/1.4286 var(--font-text)">{{ label }}</label>
           <input id="slider-main" type="range" fdSlider [min]="min" [max]="max" [step]="step"
             [unit]="unit" [value]="value" [disabled]="disabled" />
         </div>
         <div>
-          <label for="slider-volume" style="font: 700 14px/20px var(--font-text)">Volume (0 to 60)</label>
+          <label for="slider-volume" style="font: 700 14px/1.4286 var(--font-text)">Volume (0 to 60)</label>
           <input id="slider-volume" type="range" fdSlider max="60" [value]="25" />
         </div>
         <div>
-          <label for="slider-empty" style="font: 700 14px/20px var(--font-text)">At the minimum</label>
+          <label for="slider-empty" style="font: 700 14px/1.4286 var(--font-text)">At the minimum</label>
           <input id="slider-empty" type="range" fdSlider [value]="0" />
         </div>
         <div>
-          <label for="slider-full" style="font: 700 14px/20px var(--font-text)">At the maximum</label>
+          <label for="slider-full" style="font: 700 14px/1.4286 var(--font-text)">At the maximum</label>
           <input id="slider-full" type="range" fdSlider [value]="100" />
         </div>
         <div>
-          <label for="slider-off" style="font: 700 14px/20px var(--font-text)">Unavailable</label>
+          <label for="slider-off" style="font: 700 14px/1.4286 var(--font-text)">Unavailable</label>
           <input id="slider-off" type="range" fdSlider [value]="60" disabled />
         </div>
       </div>`,

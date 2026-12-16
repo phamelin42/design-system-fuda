@@ -6,9 +6,10 @@
   --_bw: var(--border-control);
   --_bg-hover: var(--surface-sunken);
   /* Hauteur minimale, jamais fixe : un libellé long passe à la ligne entre les mots et le bouton grandit
-     (texte agrandi par le système, WCAG 1.4.4). `--_h` et `--_lh` donnent le rendu d'avant à 100 %. */
+     (texte agrandi par le système, WCAG 1.4.4). `--_h` et `--_lh` (en px, pour le seul remplissage) donnent le rendu d’avant à 100 %, `--_lr` est l’interligne sans unité. */
   --_h: 48px;
   --_lh: 20px;
+  --_lr: 1.4286;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -23,9 +24,7 @@
   border: var(--_bw) solid var(--_bd);
   background: var(--_bg);
   color: var(--_fg);
-  font: 700 14px/var(--_lh) var(--font-text);
-  /* Ne jamais descendre sous 1,428 em : si le texte grandit (réglage système), l'interligne le suit. */
-  line-height: max(var(--_lh), 1.428em);
+  font: 700 14px/var(--_lr) var(--font-text);
   letter-spacing: 0.01em;
   text-align: center;
   white-space: normal;
@@ -99,6 +98,7 @@
 .fd-button--lg {
   --_h: 52px;
   --_lh: 24px;
+  --_lr: 1.5;
   padding-inline: var(--space-6);
   font-size: 16px;
 }

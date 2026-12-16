@@ -10,7 +10,7 @@
   min-block-size: 48px;
   -webkit-tap-highlight-color: transparent;
   cursor: pointer;
-  font: 500 16px/24px var(--font-text);
+  font: 500 16px/1.5 var(--font-text);
   color: var(--ink);
 }
 .fd-radio__label {
@@ -100,6 +100,6 @@
 .fd-radio-group > legend {
   padding: 0;
   margin-bottom: var(--space-1);
-  font: 700 14px/20px var(--font-text);
+  font: 700 14px/1.4286 var(--font-text);
   color: var(--ink);
 }

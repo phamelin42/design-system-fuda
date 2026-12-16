@@ -84,16 +84,16 @@
 }
 .fd-card__title {
   margin: 0;
-  font: 700 18px/26px var(--font-text);
+  font: 700 18px/1.4444 var(--font-text);
 }
 .fd-card__meta {
   margin: 0;
-  font: 500 12px/18px var(--font-text);
+  font: 500 12px/1.5 var(--font-text);
   color: var(--ink-muted);
 }
 .fd-card__text {
   margin: var(--space-1) 0 0;
-  font: 500 14px/22px var(--font-text);
+  font: 500 14px/1.5714 var(--font-text);
   color: var(--ink);
 }
 .fd-card__actions {

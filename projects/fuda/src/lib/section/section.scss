@@ -48,7 +48,7 @@
   flex: 1;
   min-width: 0;
   margin: 0;
-  font: 700 18px/26px var(--font-text);
+  font: 700 18px/1.4444 var(--font-text);
   overflow-wrap: anywhere;
 }
 .fd-section__count {
@@ -60,7 +60,7 @@
   padding: 0 var(--space-2);
   border-radius: var(--radius-full);
   background: var(--surface-raised);
-  font: 700 14px/20px var(--font-text);
+  font: 700 14px/1.4286 var(--font-text);
 }
 /* Lien ou bouton d'action : cible de 48 px, bord à bord avec la marge de l'en-tête. */
 .fd-section__head > [slot='action'] {
@@ -71,7 +71,7 @@
   min-block-size: 48px;
   padding-inline: var(--space-2);
   font-size: 14px;
-  line-height: 20px;
+  line-height: 1.4286;
   text-decoration: none;
 }
 /* Le conteneur rogne (`overflow: hidden`, coins arrondis) : l'anneau de focus extérieur de `fdLink` serait coupé en

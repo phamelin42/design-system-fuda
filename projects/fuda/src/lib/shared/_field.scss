@@ -5,7 +5,7 @@
   min-width: 0;
 }
 .fd-field__label {
-  font: 700 14px/20px var(--font-text);
+  font: 700 14px/1.4286 var(--font-text);
   color: var(--ink);
 }
 .fd-field__optional {
@@ -13,7 +13,7 @@
   color: var(--ink-muted);
 }
 .fd-field__help {
-  font: 500 12px/18px var(--font-text);
+  font: 500 12px/1.5 var(--font-text);
   color: var(--ink-muted);
   margin: 0;
 }
@@ -23,7 +23,7 @@
   gap: var(--space-3);
 }
 .fd-field__count {
-  font: 500 12px/18px var(--font-text);
+  font: 500 12px/1.5 var(--font-text);
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -32,7 +32,7 @@
   align-items: flex-start;
   gap: 6px;
   margin: 0;
-  font: 700 12px/18px var(--font-text);
+  font: 700 12px/1.5 var(--font-text);
   color: var(--enji);
 }
 .fd-field__error .fd-icon {
@@ -53,8 +53,7 @@
   border-radius: var(--radius-md);
   background: var(--surface-raised);
   color: var(--ink);
-  font: 500 16px/24px var(--font-text);
-  line-height: max(24px, 1.5em);
+  font: 500 16px/1.5 var(--font-text);
   transition:
     border-color var(--duration-quick) var(--ease-kaze),
     box-shadow var(--duration-quick) var(--ease-kaze);

@@ -17,8 +17,8 @@ const meta: Meta = {
     template: `
       <div style="max-width: 420px">
         <fd-sky>
-          <p style="margin: 0; font: 400 30px/36px var(--font-display)">{{ heading }}</p>
-          <p style="margin: 0 0 12px; font: 700 16px/24px var(--font-text)">{{ subheading }}</p>
+          <p style="margin: 0; font: 400 30px/1.2 var(--font-display)">{{ heading }}</p>
+          <p style="margin: 0 0 12px; font: 700 16px/1.5 var(--font-text)">{{ subheading }}</p>
           @if (pills) {
             <div style="display: flex; flex-wrap: wrap; gap: 8px">
               <fd-badge>5 todos</fd-badge>

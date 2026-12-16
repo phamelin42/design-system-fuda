@@ -53,8 +53,7 @@
   flex: 1 1 0;
   min-inline-size: calc(8em - 60px);
   padding-inline: var(--space-2);
-  font: 400 20px/28px var(--font-display);
-  line-height: max(28px, calc(1.5em - 2px));
+  font: 400 20px/1.4 var(--font-display);
 }
 .fd-app-bar__title > * {
   margin: 0;
