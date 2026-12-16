@@ -1,0 +1,76 @@
+/* Hauteur de la cible : 48 px au moins, bord et remplissage compris. Le bord de 1,5 px est arrondi à 1 px sur un
+   écran 1x : on retranche celui-là (`border-hair`), jamais plus que ce que le navigateur dessine. */
+.fd-segmented {
+  --_pad: 3px;
+  display: flex;
+  gap: 2px;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: fit-content;
+  padding: var(--_pad);
+  border: var(--border-control) solid var(--line-strong);
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+}
+.fd-segmented__option {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  cursor: pointer;
+}
+/* La case native couvre toute l'option et reste transparente : clic et focus sont ceux du navigateur. */
+.fd-segmented__input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.fd-segmented__label {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: calc(48px - 2 * var(--_pad) - 2 * var(--border-hair));
+  padding: 4px var(--space-2);
+  border: var(--border-control) solid transparent;
+  border-radius: var(--radius-full);
+  color: var(--ink-muted);
+  font: 700 14px/20px var(--font-text);
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition:
+    background-color var(--duration-quick) var(--ease-kaze),
+    border-color var(--duration-quick) var(--ease-kaze),
+    color var(--duration-quick) var(--ease-kaze),
+    box-shadow var(--duration-quick) var(--ease-kaze);
+}
+.fd-segmented__option:hover .fd-segmented__input:not(:checked, :disabled) + .fd-segmented__label {
+  color: var(--ink);
+}
+.fd-segmented__input:checked + .fd-segmented__label {
+  background: var(--surface-raised);
+  border-color: var(--rim);
+  color: var(--ink);
+  box-shadow: var(--shadow-lift);
+}
+.fd-segmented__input:focus-visible + .fd-segmented__label {
+  box-shadow: var(--focus-ring);
+}
+.fd-segmented__input:checked:focus-visible + .fd-segmented__label {
+  box-shadow: var(--focus-ring), var(--shadow-lift);
+}
+.fd-segmented__option:has(.fd-segmented__input:disabled) {
+  cursor: not-allowed;
+}
+.fd-segmented__input:disabled + .fd-segmented__label {
+  opacity: 0.5;
+}
+@media (forced-colors: active) {
+  .fd-segmented__input:checked + .fd-segmented__label {
+    border-color: Highlight;
+  }
+}
