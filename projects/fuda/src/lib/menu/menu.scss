@@ -1,0 +1,37 @@
+fd-menu {
+  display: inline-block;
+}
+/* Couche supérieure du navigateur : position fixe, placée en JS à l'ouverture (voir `place()`). */
+.fd-menu__panel {
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  min-inline-size: 200px;
+  max-inline-size: calc(100vw - 16px);
+  max-block-size: calc(100dvh - 16px);
+  padding: var(--space-1);
+  overflow: auto;
+  border: var(--border-hair) solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+}
+.fd-menu__panel:focus {
+  outline: none;
+}
+.fd-menu__panel:popover-open {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-quick) var(--ease-kaze),
+    transform var(--duration-quick) var(--ease-kaze);
+}
+@starting-style {
+  .fd-menu__panel:popover-open {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-1)));
+  }
+}

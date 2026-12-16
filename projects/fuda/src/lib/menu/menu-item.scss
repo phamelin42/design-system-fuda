@@ -1,0 +1,41 @@
+.fd-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: fit-content;
+  min-block-size: 48px;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font: 500 16px/24px var(--font-text);
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.fd-menu-item:hover {
+  background: var(--surface-sunken);
+}
+.fd-menu-item:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 2px var(--surface-raised),
+    inset 0 0 0 4px var(--focus);
+}
+.fd-menu-item__label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+/* Distinguée par trois signes : couleur, icône et filet qui la sépare des actions courantes. */
+.fd-menu-item--destructive {
+  color: var(--enji-press);
+}
+.fd-menu-item:not(.fd-menu-item--destructive) + .fd-menu-item--destructive {
+  margin-block-start: var(--space-1);
+  border-block-start: var(--border-hair) solid var(--line);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
