@@ -17,7 +17,7 @@ Surfaces et formes (revue de design de Jeanette, 16/12/2026). Rupture visuelle :
 
 ### Ajouts
 
-- `section[fdSection]` : carte de section à en-tête teinté (`tone` : `sakura`, `yamabuki`, `tokiwa`, `asagi`, `enji`, `fuji` ; `icon`, `title`, `level` de 2 à 6, `count` et `countLabel`, `padded`), lien ou bouton d'action en `slot="action"`. `<section>` nommée par son titre.
+- `section[fdSection]` : carte de section à en-tête teinté (`tone` : `sakura`, `yamabuki`, `tokiwa`, `asagi`, `enji`, `fuji` ; `icon`, `heading`, `level` de 2 à 6, `count` et `countLabel`, `padded`), lien ou bouton d'action en `slot="action"`. `<section>` nommée par son titre.
 - `fd-sky` : bandeau « ciel » d'un en-tête de page (nuages et fleur `aria-hidden`), avec les jetons `--sky` (rose en Jour, rose profond en Nuit) et `--on-sky`. `--fd-sky-ground` règle la couleur des nuages hors du fond de page.
 - `fd-skeleton` (`line`, `block`, `circle`) : emplacement de chargement qui pulse (`aria-hidden` ; mouvement réduit : statique, par `base.css`).
 - `fd-empty-state` : `emblem="hana"` (la fleur seule) et `slot="action"` facultatif (le conteneur disparaît sans action).

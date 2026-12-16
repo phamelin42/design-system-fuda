@@ -14,7 +14,7 @@ let nextId = 0;
 
 /**
  * Carte de section : un en-tête teinté (icône, titre, compteur, action) au-dessus d'un contenu, pour regrouper
- * ce qui va ensemble sur une page : `<section fdSection title="Todos" tone="sakura" icon="checklist" [count]="5">`.
+ * ce qui va ensemble sur une page : `<section fdSection heading="Todos" tone="sakura" icon="checklist" [count]="5">`.
  *
  * Emplacements : `slot="action"` (un lien `a[fdLink]` ou un bouton `ghost`, à droite de l'en-tête) et le contenu
  * par défaut. Le corps n'a pas de marge : des lignes pleine largeur (`.fd-row`) s'y empilent ; `padded` en ajoute
@@ -35,8 +35,11 @@ let nextId = 0;
   },
 })
 export class FdSection {
-  /** Texte du titre : il nomme aussi la région pour les lecteurs d'écran. */
-  readonly title = input.required<string>();
+  /**
+   * Texte du titre : il nomme aussi la région pour les lecteurs d'écran. Pas `title` : sur un `<section>` natif,
+   * un `title="…"` statique resterait en attribut DOM (infobulle sur toute la carte, description en doublon).
+   */
+  readonly heading = input.required<string>();
   /** Teinte de l'en-tête (fond doux, icône de la couleur forte). */
   readonly tone = input<FdSectionTone>('sakura');
   /** Icône décorative devant le titre. */

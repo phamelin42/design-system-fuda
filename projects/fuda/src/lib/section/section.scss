@@ -74,6 +74,11 @@
   line-height: 20px;
   text-decoration: none;
 }
+/* Le conteneur rogne (`overflow: hidden`, coins arrondis) : l'anneau de focus extérieur de `fdLink` serait coupé en
+   haut et en bas de l'en-tête. Il passe à l'intérieur de la cible, comme celui des lignes. */
+.fd-section__head > [slot='action']:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--focus);
+}
 .fd-section__head > [slot='action'] .fd-icon {
   inline-size: 18px;
   block-size: 18px;

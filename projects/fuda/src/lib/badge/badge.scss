@@ -90,11 +90,11 @@
   inset-inline: 0;
 }
 .fd-badge--link:hover {
-  filter: brightness(0.97);
+  box-shadow: inset 0 0 0 var(--border-hair) var(--_fg);
 }
 .fd-badge--link:active {
   transform: translateY(1px);
-  filter: brightness(0.94);
+  box-shadow: inset 0 0 0 var(--border-control) var(--_fg);
 }
 .fd-badge--link:focus-visible {
   outline: none;

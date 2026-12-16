@@ -11,7 +11,7 @@ const meta: Meta = {
   decorators: [moduleMetadata({ imports: [FdSection, FdBadge, FdIcon, FdLink] })],
   parameters: { layout: 'padded' },
   args: {
-    title: 'Todos',
+    heading: 'Todos',
     tone: 'all',
     icon: 'checklist',
     level: '2',
@@ -21,7 +21,7 @@ const meta: Meta = {
     action: 'All',
   },
   argTypes: {
-    title: { ...text, description: 'Heading text; it also names the region' },
+    heading: { ...text, description: 'Heading text; it also names the region' },
     tone: all(TONES),
     icon: { ...choice(ICONS), description: 'Decorative icon before the title; empty for none' },
     level: {
@@ -38,7 +38,7 @@ const meta: Meta = {
     template: `
       <div style="display: grid; gap: 16px; max-width: 420px">
         @for (t of tones; track t) {
-          <section fdSection [title]="title" [tone]="t" [icon]="icon" [level]="level" [count]="count" [countLabel]="countLabel || undefined" [padded]="padded">
+          <section fdSection [heading]="heading" [tone]="t" [icon]="icon" [level]="level" [count]="count" [countLabel]="countLabel || undefined" [padded]="padded">
             @if (action) {
               <a fdLink slot="action" href="#">{{ action }} <svg fdIcon="chevron-right"></svg></a>
             }

@@ -8,7 +8,7 @@ import { FdLink } from '../button/link';
   template: `
     <section
       fdSection
-      [title]="title()"
+      [heading]="heading()"
       [tone]="tone()"
       [icon]="icon()"
       [level]="level()"
@@ -18,11 +18,11 @@ import { FdLink } from '../button/link';
       <a fdLink slot="action" href="/todos">Tous</a>
       <p>Contenu</p>
     </section>
-    <section fdSection title="Corvées"></section>
+    <section fdSection heading="Corvées"></section>
   `,
 })
 class Host {
-  title = signal('Todos');
+  heading = signal('Todos');
   tone = signal<FdSectionTone>('sakura');
   icon = signal<'checklist' | undefined>('checklist');
   level = signal<FdSectionLevel>(2);
@@ -103,5 +103,12 @@ describe('FdSection', () => {
   it('cache l’icône aux lecteurs d’écran', async () => {
     const { section } = await setup();
     expect(section.querySelector('.fd-section__icon')!.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('ne laisse aucun attribut `title` sur la carte (pas d’infobulle native)', async () => {
+    const { root } = await setup();
+    for (const section of root.querySelectorAll('section')) {
+      expect(section.hasAttribute('title')).toBe(false);
+    }
   });
 });

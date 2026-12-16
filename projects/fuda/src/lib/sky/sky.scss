@@ -18,13 +18,13 @@
   background: var(--fd-sky-ground, var(--surface));
 }
 .fd-sky::before {
-  left: -24px;
-  bottom: -6px;
+  inset-inline-start: -24px;
+  inset-block-end: -6px;
   width: 58%;
 }
 .fd-sky::after {
-  right: -24px;
-  bottom: -14px;
+  inset-inline-end: -24px;
+  inset-block-end: -14px;
   width: 70%;
 }
 .fd-sky__content {

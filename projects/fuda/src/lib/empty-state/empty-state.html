@@ -2,12 +2,18 @@
   <fd-emblem [name]="name" [size]="96" />
 } @else {
   <svg class="fd-empty__hana" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    <circle cx="12" cy="6" r="4" />
-    <circle cx="18" cy="10.5" r="4" />
-    <circle cx="15.7" cy="17.5" r="4" />
-    <circle cx="8.3" cy="17.5" r="4" />
-    <circle cx="6" cy="10.5" r="4" />
-    <circle class="fd-empty__hana-heart" cx="12" cy="12" r="2.3" />
+    <!-- Cœur découpé (masque) et non peint : il laisse voir le fond, quel qu'il soit (page, carte, section). -->
+    <mask id="fd-empty-hana-cut">
+      <rect width="24" height="24" fill="white" />
+      <circle cx="12" cy="12" r="2.3" fill="black" />
+    </mask>
+    <g mask="url(#fd-empty-hana-cut)">
+      <circle cx="12" cy="6" r="4" />
+      <circle cx="18" cy="10.5" r="4" />
+      <circle cx="15.7" cy="17.5" r="4" />
+      <circle cx="8.3" cy="17.5" r="4" />
+      <circle cx="6" cy="10.5" r="4" />
+    </g>
   </svg>
 }
 <h2 class="fd-empty__title">{{ title() }}</h2>
