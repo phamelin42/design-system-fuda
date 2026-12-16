@@ -75,6 +75,29 @@ test('checkbox: the checked control reaches the first checkbox', async ({ page }
   await expect(first).toBeDisabled();
 });
 
+test('checkbox: the drawing never takes the pointer, check() and uncheck() work without force', async ({
+  page,
+}) => {
+  await open(page, 'forms-checkbox--default', '');
+  const box = page.getByRole('checkbox', { name: /Show past stops/ });
+  const wasChecked = await box.isChecked();
+
+  await box.setChecked(!wasChecked);
+  await expect(box).toBeChecked({ checked: !wasChecked });
+  await box.setChecked(wasChecked);
+  await expect(box).toBeChecked({ checked: wasChecked });
+
+  // The centre of the drawn box, under the pointer: it must reach the input (the drawing is decorative).
+  const drawn = (await page.locator('.fd-check__box').first().boundingBox())!;
+  const target = await page.evaluate(
+    ([x, y]) => document.elementFromPoint(x, y)?.className,
+    [drawn.x + drawn.width / 2, drawn.y + drawn.height / 2],
+  );
+  expect(target).toBe('fd-check__input');
+  await page.mouse.click(drawn.x + drawn.width / 2, drawn.y + drawn.height / 2);
+  await expect(box).toBeChecked({ checked: !wasChecked });
+});
+
 test('tabs: the activation control shows a single tab list', async ({ page }) => {
   await open(page, 'navigation-tabs--default', '');
   await expect(page.getByRole('tablist')).toHaveCount(2);

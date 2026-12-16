@@ -33,6 +33,37 @@ for (const theme of ['light', 'dark'] as const) {
       await expectTarget(page.locator('.fd-check__input'), 'checkbox input');
     });
 
+    test('chip: drawn at 36 px, touched over 48 px, no overlap between two rows', async ({
+      page,
+    }) => {
+      await openStory(page, 'status-chip--default', theme);
+      const chips = page.locator('button.fd-chip');
+      const count = await chips.count();
+      expect(count).toBeGreaterThan(1);
+      // Two rows keep 12 px between their drawn chips, so the 6 px of target above and below never overlap.
+      const boxes = await Promise.all(
+        Array.from({ length: count }, (_, i) => chips.nth(i).boundingBox()),
+      );
+      for (const a of boxes) {
+        for (const b of boxes) {
+          if (a === b || a!.x >= b!.x + b!.width || b!.x >= a!.x + a!.width) continue;
+          if (a!.y < b!.y) expect(b!.y - (a!.y + a!.height)).toBeGreaterThanOrEqual(12);
+        }
+      }
+      for (let i = 0; i < count; i++) {
+        const box = (await chips.nth(i).boundingBox())!;
+        const x = box.x + box.width / 2;
+        // 5.5 px above and below the drawn chip: still the chip, so the touched height is 47 px or more.
+        for (const y of [box.y - 5.5, box.y + box.height + 5.5]) {
+          const hit = await page.evaluate(
+            ([px, py]) => document.elementFromPoint(px, py)?.closest('.fd-chip') !== null,
+            [x, y],
+          );
+          expect(hit, `chip #${i} at y=${y}`).toBe(true);
+        }
+      }
+    });
+
     test('radio group: row of 48 px and native input of 48 x 48', async ({ page }) => {
       await openStory(page, 'forms-radio-group--default', theme);
       await expectHeight(page.locator('.fd-radio'), 'fd-radio');
