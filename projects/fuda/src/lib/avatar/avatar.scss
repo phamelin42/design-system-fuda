@@ -4,8 +4,13 @@
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: var(--_size);
-  height: var(--_size);
+  /* Taille minimale, jamais fixe : les initiales suivent le texte agrandi (WCAG 1.4.4) et la pastille grandit avec elles,
+     au lieu de les rogner (« AD » lu « AI »). `fit-content` : une taille `auto` s'étirerait dans une ligne flex. */
+  inline-size: fit-content;
+  block-size: fit-content;
+  min-inline-size: var(--_size);
+  min-block-size: var(--_size);
+  aspect-ratio: 1;
   border-radius: var(--radius-full);
   overflow: hidden;
   background: var(--sakura-soft);
@@ -13,8 +18,11 @@
   box-shadow: 0 0 0 2px var(--rim);
   font: 400 calc(var(--_size) * 0.38)/1 var(--font-display);
 }
+/* Hors du flux : la photo et l'emblème remplissent la pastille sans en décider la taille. */
 .fd-avatar .fd-mon,
 .fd-avatar__photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;

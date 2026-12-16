@@ -20,7 +20,12 @@ function textBox(el: Locator) {
     range.selectNodeContents(node);
     const text = range.getBoundingClientRect();
     const box = node.getBoundingClientRect();
-    return { text, box, overflowX: node.scrollWidth - node.clientWidth };
+    return {
+      text,
+      box,
+      overflowX: node.scrollWidth - node.clientWidth,
+      overflowY: node.scrollHeight - node.clientHeight,
+    };
   });
 }
 
@@ -291,4 +296,32 @@ test('menu: opened at 200 % text, items grow with their text and stay inside the
     expect(itemBox.height).toBeGreaterThanOrEqual(47.9);
   }
   await noHorizontalScroll(page);
+});
+
+// WCAG 1.4.4: the initials of an avatar follow the text size, and the disc grows with them instead of cutting
+// them (« AD » read as « AI »).
+test('avatar: initials stay whole at 200 % text, the disc grows with them', async ({ page }) => {
+  await page.goto(
+    '/iframe.html?id=identity-avatar--default&viewMode=story&args=emblem:initials;name:Ada+Dupont',
+  );
+  await page.locator('.fd-avatar').first().waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  const sizes = await page
+    .locator('.fd-avatar')
+    .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width));
+  await applyTextZoom(page);
+
+  const avatars = await page.locator('.fd-avatar').all();
+  expect(avatars.length).toBeGreaterThanOrEqual(5);
+  for (const [i, avatar] of avatars.entries()) {
+    const { text, box, overflowX, overflowY } = await textBox(avatar);
+    expect(overflowX).toBeLessThanOrEqual(0);
+    expect(overflowY).toBeLessThanOrEqual(0);
+    expect(text.width).toBeGreaterThan(0);
+    expect(text.left).toBeGreaterThanOrEqual(box.left);
+    expect(text.right).toBeLessThanOrEqual(box.right + 0.5);
+    expect(text.top).toBeGreaterThanOrEqual(box.top);
+    expect(text.bottom).toBeLessThanOrEqual(box.bottom + 0.5);
+    expect(box.width).toBeGreaterThanOrEqual(sizes[i]);
+  }
 });
