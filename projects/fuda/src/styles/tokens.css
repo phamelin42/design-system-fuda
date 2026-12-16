@@ -131,11 +131,11 @@
   --font-text: "Fuda Degree", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", ui-rounded, system-ui, sans-serif;
 }
 
-.display { font-family: var(--font-display); font-size: 48px; line-height: 52px; font-weight: 400; letter-spacing: -0.01em; }
-.title-1 { font-family: var(--font-display); font-size: 36px; line-height: 42px; font-weight: 400; letter-spacing: -0.005em; }
-.title-2 { font-family: var(--font-display); font-size: 24px; line-height: 30px; font-weight: 400; }
-.title-3 { font-family: var(--font-text); font-size: 18px; line-height: 26px; font-weight: 700; }
-.body-lg { font-family: var(--font-text); font-size: 18px; line-height: 30px; font-weight: 500; }
-.body { font-family: var(--font-text); font-size: 16px; line-height: 26px; font-weight: 500; }
-.label { font-family: var(--font-text); font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0.01em; }
-.caption { font-family: var(--font-text); font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.01em; }
+.display { font-family: var(--font-display); font-size: 48px; line-height: 1.083334; font-weight: 400; letter-spacing: -0.01em; }
+.title-1 { font-family: var(--font-display); font-size: 36px; line-height: 1.166667; font-weight: 400; letter-spacing: -0.005em; }
+.title-2 { font-family: var(--font-display); font-size: 24px; line-height: 1.25; font-weight: 400; }
+.title-3 { font-family: var(--font-text); font-size: 18px; line-height: 1.444445; font-weight: 700; }
+.body-lg { font-family: var(--font-text); font-size: 18px; line-height: 1.666667; font-weight: 500; }
+.body { font-family: var(--font-text); font-size: 16px; line-height: 1.625; font-weight: 500; }
+.label { font-family: var(--font-text); font-size: 14px; line-height: 1.428572; font-weight: 700; letter-spacing: 0.01em; }
+.caption { font-family: var(--font-text); font-size: 12px; line-height: 1.5; font-weight: 500; letter-spacing: 0.01em; }

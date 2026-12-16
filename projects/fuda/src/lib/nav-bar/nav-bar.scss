@@ -57,7 +57,7 @@
   gap: var(--space-1);
   padding: var(--space-1) var(--space-1) var(--space-2);
   color: var(--ink-muted);
-  font: 500 13px/16px var(--font-text);
+  font: 500 13px/1.23077 var(--font-text);
   text-align: center;
   text-decoration: none;
   border-radius: var(--radius-md);
@@ -100,7 +100,7 @@
      (`line-clamp`) et un mot plus large que l'onglet (texte agrandi) par `text-overflow`, au lieu d'être scindé.
      Son nom complet reste dans le DOM, donc lu en entier. Pas de `overflow-wrap: anywhere` : « Accu / eil »
      n'est pas lisible. */
-  line-height: max(16px, 1.33em);
+  line-height: 1.33;
   overflow: hidden;
   overflow-wrap: normal;
   text-overflow: ellipsis;
@@ -127,12 +127,14 @@
   position: absolute;
   inset-block-start: var(--space-1);
   inset-inline-start: calc(50% + var(--space-2));
-  min-inline-size: 20px;
-  block-size: 20px;
+  /* Rond à toute taille de texte : la largeur minimale suit l'interligne (`lh`), comme la hauteur. */
+  min-inline-size: max(20px, 1lh);
+  min-block-size: 20px;
+  block-size: fit-content;
   padding: 0 var(--space-1);
   border-radius: var(--radius-full);
   background: var(--sakura-deep);
   color: var(--surface-raised);
-  font: 700 12px/20px var(--font-text);
+  font: 700 12px/1.666667 var(--font-text);
   text-align: center;
 }
