@@ -36,6 +36,8 @@
   cursor: inherit;
 }
 .fd-check__box {
+  /* Décor : l'`<input>` de 48 px dessous reçoit le pointeur, même quand la case s'enfonce (:active). */
+  pointer-events: none;
   flex: none;
   display: grid;
   place-items: center;
