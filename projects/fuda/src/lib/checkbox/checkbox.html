@@ -1,4 +1,4 @@
-<label class="fd-check">
+<label class="fd-check" [class.fd-check--tokiwa]="tone() === 'tokiwa'">
   <input
     class="fd-check__input"
     type="checkbox"
@@ -14,7 +14,7 @@
       <path class="fd-check__dash" d="M6 12h12" />
     </svg>
   </span>
-  <span>
+  <span class="fd-check__label">
     <ng-content />
     @if (hint()) {
       <span class="fd-check__hint">{{ hint() }}</span>

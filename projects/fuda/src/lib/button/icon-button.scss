@@ -32,7 +32,9 @@
   box-shadow: var(--focus-ring);
 }
 .fd-icon-button--outlined {
-  border-color: var(--rim);
+  /* Contour fin comme le bouton secondaire : le trait épais est réservé à l'action principale. */
+  border-width: var(--border-control);
+  border-color: var(--line-strong);
   background: var(--surface-raised);
 }
 .fd-icon-button--sm {

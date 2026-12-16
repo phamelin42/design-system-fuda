@@ -49,7 +49,7 @@
 }
 .fd-badge--soft.fd-badge--tokiwa {
   --_bg: var(--tokiwa-soft);
-  --_fg: var(--tokiwa);
+  --_fg: var(--tokiwa-press);
 }
 .fd-badge--soft.fd-badge--fuji {
   --_bg: var(--fuji-soft);
@@ -61,5 +61,46 @@
 }
 .fd-badge--soft.fd-badge--enji {
   --_bg: var(--enji-soft);
-  --_fg: var(--enji);
+  --_fg: var(--enji-press);
+}
+.fd-badge__icon {
+  flex: none;
+  inline-size: 14px;
+  block-size: 14px;
+  margin-inline-start: -2px;
+}
+/* Pastille de lien : même famille, un peu plus haute, et une cible de 48 px (le visuel reste à 32 px). */
+.fd-badge--link {
+  position: relative;
+  min-block-size: 32px;
+  padding: calc((32px - 18px) / 2) var(--space-3);
+  font-size: 13px;
+  line-height: 18px;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--duration-quick) var(--ease-kaze),
+    transform var(--duration-instant) var(--ease-kaze);
+}
+.fd-badge--link::after {
+  content: '';
+  position: absolute;
+  inset-block: -8px;
+  inset-inline: 0;
+}
+.fd-badge--link:hover {
+  filter: brightness(0.97);
+}
+.fd-badge--link:active {
+  transform: translateY(1px);
+  filter: brightness(0.94);
+}
+.fd-badge--link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.fd-badge--link .fd-badge__icon {
+  inline-size: 16px;
+  block-size: 16px;
 }
