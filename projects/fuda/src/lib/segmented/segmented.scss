@@ -19,12 +19,13 @@
   min-inline-size: 0;
   cursor: pointer;
 }
-/* La case native couvre toute l'option et reste transparente : clic et focus sont ceux du navigateur. */
+/* La case native couvre toute l'option et reste transparente : clic et focus sont ceux du navigateur. Elle déborde
+   en hauteur du remplissage et du bord de la piste : la zone touchée fait les 48 px de la piste, pas ceux de l'option. */
 .fd-segmented__input {
   position: absolute;
-  inset: 0;
+  inset-block: calc(-1 * (var(--_pad) + var(--border-control)));
+  inset-inline: 0;
   inline-size: 100%;
-  block-size: 100%;
   margin: 0;
   opacity: 0;
   cursor: inherit;
@@ -48,7 +49,9 @@
     color var(--duration-quick) var(--ease-kaze),
     box-shadow var(--duration-quick) var(--ease-kaze);
 }
-.fd-segmented__option:hover .fd-segmented__input:not(:checked, :disabled) + .fd-segmented__label {
+.fd-segmented__option:hover
+  .fd-segmented__input:not(:checked, :disabled, [aria-disabled='true'])
+  + .fd-segmented__label {
   color: var(--ink);
 }
 .fd-segmented__input:checked + .fd-segmented__label {
@@ -63,10 +66,14 @@
 .fd-segmented__input:checked:focus-visible + .fd-segmented__label {
   box-shadow: var(--focus-ring), var(--shadow-lift);
 }
-.fd-segmented__option:has(.fd-segmented__input:disabled) {
+.fd-segmented__option:has(
+  .fd-segmented__input:disabled,
+  .fd-segmented__input[aria-disabled='true']
+) {
   cursor: not-allowed;
 }
-.fd-segmented__input:disabled + .fd-segmented__label {
+.fd-segmented__input:disabled + .fd-segmented__label,
+.fd-segmented__input[aria-disabled='true'] + .fd-segmented__label {
   opacity: 0.5;
 }
 @media (forced-colors: active) {
