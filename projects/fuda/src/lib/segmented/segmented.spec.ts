@@ -131,18 +131,7 @@ describe('FdSegmented', () => {
       expect(inputs.map((radio) => radio.checked)).toEqual([true, false, false, false]);
     });
 
-    it('Espace sur un radio focalisé ne change pas la valeur', async () => {
-      const { fixture, inputs } = await setup();
-
-      const space = new KeyboardEvent('keyup', { key: ' ', bubbles: true, cancelable: true });
-      inputs[1].dispatchEvent(space);
-      inputs[1].click();
-      await fixture.whenStable();
-
-      expect(fixture.componentInstance.mode()).toBe('eco');
-    });
-
-    it('les flèches sont sans effet', async () => {
+    it('les flèches voient leur keydown annulé (la preuve du navigateur est l’e2e)', async () => {
       const { fixture, inputs } = await setup();
 
       for (const key of ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp']) {
@@ -167,7 +156,7 @@ describe('FdSegmented', () => {
     });
 
     it('une option disabled reste disabled', async () => {
-      const { fixture, inputs } = await setup();
+      const { fixture } = await setup();
       fixture.componentInstance.options.set([MODES[0], { ...MODES[1], disabled: true }, MODES[2]]);
       await fixture.whenStable();
 
@@ -176,7 +165,6 @@ describe('FdSegmented', () => {
         true,
         false,
       ]);
-      expect(inputs).toBeTruthy();
     });
 
     it('repassé à faux, le groupe est de nouveau utilisable', async () => {

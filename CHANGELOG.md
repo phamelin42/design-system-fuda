@@ -17,7 +17,7 @@ Correctifs et une entrée pour les commandes de la 0.6.0, trouvés à l'usage da
 
 - `fd-segmented` : la zone touchée de chaque option fait toute la hauteur de la piste (48 px, elle en faisait 40) : la case native déborde du remplissage ; la piste et l'aspect ne changent pas.
 - `fd-checkbox` : le dessin de la case (`.fd-check__box`) ne reçoit plus le pointeur. Pendant `:active` (0.6.0), il passait au-dessus de l'`<input>` et Playwright refusait `check()` (« intercepts pointer events ») ; l'`<input>` de 48 px garde toute la cible.
-- `fd-chip` : la **cible** de la puce fait 48 px de haut (zone étendue de 6 px au-dessus et au-dessous, pseudo-élément) ; le dessin reste à 36 px et la mise en page ne bouge pas. Deux rangées de puces gardent 12 px entre elles : les zones ne se chevauchent pas. Une règle locale qui agrandissait la puce peut être retirée.
+- `fd-chip` : la **cible** de la puce fait 48 px de haut (zone étendue de 6 px au-dessus et au-dessous, pseudo-élément) ; le dessin reste à 36 px et la mise en page ne bouge pas. **Prérequis** : la cible déborde de 6 px en haut et en bas, donc des rangées de puces qui passent à la ligne gardent un `row-gap` d'au moins 12 px, sinon une puce vole les clics de sa voisine. Une règle locale qui agrandissait la puce peut être retirée.
 
 ## 0.6.0
 

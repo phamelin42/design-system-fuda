@@ -40,16 +40,6 @@ for (const theme of ['light', 'dark'] as const) {
       const chips = page.locator('button.fd-chip');
       const count = await chips.count();
       expect(count).toBeGreaterThan(1);
-      // Two rows keep 12 px between their drawn chips, so the 6 px of target above and below never overlap.
-      const boxes = await Promise.all(
-        Array.from({ length: count }, (_, i) => chips.nth(i).boundingBox()),
-      );
-      for (const a of boxes) {
-        for (const b of boxes) {
-          if (a === b || a!.x >= b!.x + b!.width || b!.x >= a!.x + a!.width) continue;
-          if (a!.y < b!.y) expect(b!.y - (a!.y + a!.height)).toBeGreaterThanOrEqual(12);
-        }
-      }
       for (let i = 0; i < count; i++) {
         const box = (await chips.nth(i).boundingBox())!;
         const x = box.x + box.width / 2;
@@ -60,6 +50,56 @@ for (const theme of ['light', 'dark'] as const) {
             [x, y],
           );
           expect(hit, `chip #${i} at y=${y}`).toBe(true);
+        }
+      }
+    });
+
+    test('chip: in a row that wraps, the gap between two rows is shared by the chip above and below', async ({
+      page,
+    }) => {
+      await openStory(page, 'status-chip--default', theme);
+      // A narrow row that really wraps, with the gap of the story's own rows: a smaller gap there turns this red.
+      await page.evaluate(() => {
+        const story = document.querySelector('button.fd-chip')!.closest('[role=group]')!;
+        const gap = getComputedStyle(story).rowGap;
+        const wrap = document.createElement('div');
+        wrap.id = 'wrapped-chips';
+        wrap.style.cssText = `display: flex; flex-wrap: wrap; width: 150px; gap: ${gap}; margin-top: 24px`;
+        for (let i = 0; i < 6; i++) {
+          wrap.append(document.querySelector('button.fd-chip')!.cloneNode(true));
+        }
+        story.after(wrap);
+      });
+      const wrapped = page.locator('#wrapped-chips button.fd-chip');
+      const boxes = await Promise.all(
+        Array.from({ length: await wrapped.count() }, (_, i) => wrapped.nth(i).boundingBox()),
+      );
+      const rows = [...new Set(boxes.map((b) => Math.round(b!.y)))].sort((a, b) => a - b);
+      expect(rows.length, 'the row must wrap onto three rows or more').toBeGreaterThanOrEqual(3);
+
+      const hitIndex = (x: number, y: number) =>
+        page.evaluate(
+          ([px, py]) => {
+            const chip = document.elementFromPoint(px, py)?.closest('.fd-chip');
+            return chip
+              ? [...document.querySelectorAll('#wrapped-chips .fd-chip')].indexOf(chip)
+              : -1;
+          },
+          [x, y],
+        );
+      for (let a = 0; a < boxes.length; a++) {
+        for (let b = 0; b < boxes.length; b++) {
+          const above = boxes[a]!;
+          const below = boxes[b]!;
+          const left = Math.max(above.x, below.x);
+          const right = Math.min(above.x + above.width, below.x + below.width);
+          const gap = below.y - (above.y + above.height);
+          if (right - left < 4 || gap < 0 || gap > 20 || below.y <= above.y) continue;
+          const x = (left + right) / 2;
+          const bottom = above.y + above.height;
+          // Upper half of the gap: the chip above. Lower half: the chip below. Never a third chip on top.
+          expect(await hitIndex(x, bottom + gap * 0.25), `chip ${a} above chip ${b}`).toBe(a);
+          expect(await hitIndex(x, bottom + gap * 0.75), `chip ${b} below chip ${a}`).toBe(b);
         }
       }
     });
