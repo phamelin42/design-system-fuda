@@ -4,6 +4,10 @@ Les versions suivent [semver](https://semver.org/lang/fr/). En 0.x, une rupture 
 
 ## Non publié
 
+## 0.6.0
+
+Rupture visuelle (0.x : une rupture monte la mineure) : surfaces, contours et cibles de 48 px de la revue de design de Jeanette du 16/12/2026, et nouvelles commandes (`fd-segmented`, `fd-menu`, `fd-stepper`, `fd-gauge`, `fd-assignee`, `fd-chip` enrichi). Lire « À faire dans une application » avant de monter de version.
+
 ### Ajouts (commandes)
 
 - `fd-segmented` : choix unique en segments (mode d'un chauffage, filtre « Toutes / Les miennes »), pour deux à quatre options. Posé sur de vrais `<input type="radio">` : groupe radio, flèches qui choisissent et bouclent, un seul arrêt de Tab. Entrées : `legend` (nom du groupe, non dessiné), `options` (`{ value, label, disabled? }`), `value` (`model`), `disabled`. Implémente `FormValueControl<string>`. Hauteur de 48 px.
