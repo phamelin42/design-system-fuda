@@ -4,6 +4,10 @@ Les versions suivent [semver](https://semver.org/lang/fr/). En 0.x, une rupture 
 
 ## Non publié
 
+## 0.6.2
+
+Interlignes sans unité : le texte agrandi ne se chevauche plus (WCAG 1.4.4, 1.4.12). Rien à changer dans une application, sauf un `line-height` en px posé par l'application elle-même, à remplacer de la même façon.
+
 ## 0.6.1
 
 Correctifs et une entrée pour les commandes de la 0.6.0, trouvés à l'usage dans Jeanette. Rien à changer dans une application qui monte de la 0.6.0.

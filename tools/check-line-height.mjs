@@ -1,0 +1,48 @@
+// WCAG 1.4.4 et 1.4.12 : un interligne en px ne suit pas le texte agrandi (réglage de taille de texte du système),
+// les lignes se chevauchent. Les styles de la bibliothèque écrivent donc leurs interlignes sans unité (ou en em).
+// Ce contrôle échoue si un `line-height: <n>px` ou un `font: … / <n>px` réapparaît.
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
+const roots = ['projects/fuda/src', 'projects/fuda/stories'];
+
+// Exceptions justifiées : `fichier:motif` (aucune aujourd'hui).
+const exceptions = [];
+
+const files = (dir) =>
+  readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) return files(path);
+    return /\.(scss|css|ts|html)$/.test(name) && !name.endsWith('.spec.ts') ? [path] : [];
+  });
+
+// `line-height: 26px`, `line-height: max(24px, 1.5em)` (le plancher en px masque l'intention : un rapport suffit),
+// `font: 500 16px/24px …`.
+const fixed = [
+  /line-height\s*:\s*[^;}]*\d(?:\.\d+)?px/g,
+  /font\s*:[^;}]*\/\s*\d(?:\.\d+)?(?:px|rem|pt)/g,
+];
+
+const found = [];
+for (const file of roots.flatMap(files)) {
+  const rel = relative('.', file);
+  readFileSync(file, 'utf8')
+    .split('\n')
+    .forEach((line, i) => {
+      for (const re of fixed) {
+        for (const m of line.matchAll(re)) {
+          if (!exceptions.some((e) => `${rel}:${m[0]}`.includes(e))) {
+            found.push(`${rel}:${i + 1}: ${m[0]}`);
+          }
+        }
+      }
+    });
+}
+
+if (found.length > 0) {
+  console.error(
+    `Interligne en unité fixe (texte agrandi : les lignes se chevaucheraient). Écrire un rapport sans unité :\n  ${found.join('\n  ')}`,
+  );
+  process.exit(1);
+}
+console.log('check-line-height : aucun interligne en px.');
