@@ -3,6 +3,7 @@ import {
   booleanAttribute,
   Component,
   computed,
+  effect,
   inject,
   input,
   LOCALE_ID,
@@ -13,6 +14,8 @@ import {
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { FdIcon } from '../icon/icon';
+
+let nextId = 0;
 
 /** Une borne absente (`undefined`, `null`, texte illisible) ne borne pas. */
 const bound = (value: unknown): number | undefined => {
@@ -58,6 +61,19 @@ export class FdStepper implements FormValueControl<number> {
 
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly touch = output<void>();
+
+  protected readonly valueId = `fd-stepper-value-${nextId++}`;
+
+  constructor() {
+    // Une valeur de départ hors bornes (donnée enregistrée avant un changement de bornes) revient dans les bornes.
+    effect(() => {
+      const min = this.min();
+      const max = this.max();
+      const value = this.value();
+      const clamped = Math.min(max ?? Infinity, Math.max(min ?? -Infinity, value));
+      if (clamped !== value) this.value.set(clamped);
+    });
+  }
 
   protected readonly canDecrease = computed(() => {
     const min = this.min();

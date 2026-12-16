@@ -68,6 +68,24 @@ class Host {
 })
 class Several {}
 
+@Component({
+  imports: [FdMenu, FdMenuItem],
+  template: `
+    <fd-menu label="Avec inactifs">
+      <button fdMenuItem>A</button>
+      <button fdMenuItem disabled>B</button>
+      <button fdMenuItem aria-disabled="true">C</button>
+      <button fdMenuItem>D</button>
+    </fd-menu>
+    <fd-menu label="Inactif en tête">
+      <button fdMenuItem disabled>X</button>
+      <button fdMenuItem>Y</button>
+      <button fdMenuItem aria-disabled="true">Z</button>
+    </fd-menu>
+  `,
+})
+class WithDisabled {}
+
 async function setup() {
   const fixture = TestBed.createComponent(Host);
   document.body.append(fixture.nativeElement);
@@ -237,10 +255,23 @@ describe('FdMenu', () => {
     removeSpy.mockRestore();
   });
 
-  it('le défilement de la page ou un redimensionnement ferment le menu', async () => {
+  it('un redimensionnement en hauteur seule (barre d’URL, clavier virtuel) ne ferme pas le menu', async () => {
     const { fixture, trigger } = await setup();
     trigger().click();
+
     window.dispatchEvent(new Event('resize'));
+    await fixture.whenStable();
+
+    expect(trigger().getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('le défilement de la page ou un changement de largeur ferment le menu', async () => {
+    const { fixture, trigger } = await setup();
+    const width = window.innerWidth;
+    trigger().click();
+    window.innerWidth = width - 200;
+    window.dispatchEvent(new Event('resize'));
+    window.innerWidth = width;
     await fixture.whenStable();
     expect(trigger().getAttribute('aria-expanded')).toBe('false');
 
@@ -306,5 +337,50 @@ describe('FdMenu', () => {
     expect(document.activeElement).toBe(panel);
     expect(() => key(panel, 'ArrowDown')).not.toThrow();
     expect(() => key(panel, 'End')).not.toThrow();
+  });
+
+  describe('éléments inactifs', () => {
+    async function open() {
+      const fixture = TestBed.createComponent(WithDisabled);
+      document.body.append(fixture.nativeElement);
+      await fixture.whenStable();
+      const el = fixture.nativeElement as HTMLElement;
+      const menus = Array.from(el.querySelectorAll<HTMLElement>('fd-menu'));
+      const names = (menu: HTMLElement) =>
+        Array.from(menu.querySelectorAll<HTMLElement>('[role=menuitem]'));
+      const trigger = (menu: HTMLElement) =>
+        menu.querySelector<HTMLButtonElement>('button[aria-haspopup]')!;
+      return { menus, names, trigger };
+    }
+    const label = () => document.activeElement?.textContent?.trim();
+
+    it('les flèches sautent les éléments `disabled` et `aria-disabled`, en boucle', async () => {
+      const { menus, trigger } = await open();
+      trigger(menus[0]).click();
+      const panel = menus[0].querySelector<HTMLElement>('[role=menu]')!;
+      expect(label()).toBe('A');
+
+      key(panel, 'ArrowDown');
+      expect(label()).toBe('D');
+      key(panel, 'ArrowDown');
+      expect(label()).toBe('A');
+      key(panel, 'ArrowUp');
+      expect(label()).toBe('D');
+      key(panel, 'ArrowUp');
+      expect(label()).toBe('A');
+    });
+
+    it('Début et Fin, et l’ouverture, visent le premier et le dernier élément actifs', async () => {
+      const { menus, trigger } = await open();
+      trigger(menus[1]).click();
+      const panel = menus[1].querySelector<HTMLElement>('[role=menu]')!;
+      expect(label()).toBe('Y');
+      key(panel, 'End');
+      expect(label()).toBe('Y');
+      key(panel, 'Home');
+      expect(label()).toBe('Y');
+      key(panel, 'ArrowDown');
+      expect(label()).toBe('Y');
+    });
   });
 });

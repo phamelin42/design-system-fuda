@@ -1,5 +1,7 @@
 fd-gauge {
   display: block;
+  block-size: fit-content;
+  inline-size: 100%;
 }
 .fd-gauge__track {
   position: relative;

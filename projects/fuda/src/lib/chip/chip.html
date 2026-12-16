@@ -20,7 +20,8 @@
   >
     @if (shownIcon(); as name) {
       <svg class="fd-chip__icon" [fdIcon]="name"></svg>
-    } @else {
+    }
+    @if (!selectedIcon()) {
       <svg class="fd-chip__check" fdIcon="check"></svg>
     }
     {{ label() }}

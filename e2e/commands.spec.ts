@@ -61,6 +61,36 @@ test.describe('menu', () => {
     await expect(all[3]).toBeFocused();
   });
 
+  test('the arrows skip a disabled item, in both directions and at the ends', async ({ page }) => {
+    await second(page).click();
+    await expect(items(page).first()).toBeFocused();
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('menuitem', { name: 'Print' })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+    await page.keyboard.press('ArrowUp');
+    await expect(page.getByRole('menuitem', { name: 'Print' })).toBeFocused();
+    await page.keyboard.press('Home');
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+    await page.keyboard.press('End');
+    await expect(page.getByRole('menuitem', { name: 'Print' })).toBeFocused();
+  });
+
+  test('a change of height (URL bar, virtual keyboard) keeps it open, a change of width closes it', async ({
+    page,
+  }) => {
+    await menu(page).click();
+    const size = page.viewportSize()!;
+
+    await page.setViewportSize({ width: size.width, height: size.height - 200 });
+    await expect(page.getByRole('menu', { name: 'More actions' })).toBeVisible();
+
+    await page.setViewportSize({ width: size.width - 100, height: size.height - 200 });
+    await expect(page.getByRole('menu', { name: 'More actions' })).toBeHidden();
+  });
+
   test('Tab closes the menu and moves on to the next control after the trigger', async ({
     page,
   }) => {

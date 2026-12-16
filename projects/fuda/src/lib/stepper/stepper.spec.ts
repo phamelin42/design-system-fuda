@@ -92,19 +92,38 @@ describe('FdStepper', () => {
     expect(minus.getAttribute('aria-disabled')).toBe('true');
   });
 
-  it('ramène une valeur hors borne à la borne au premier pas', async () => {
-    const { fixture, host, plus, minus } = setup();
+  it('ramène une valeur hors bornes dans les bornes, au départ comme quand les bornes changent', async () => {
+    const { fixture, host } = setup();
     host.target.set(40);
-    await fixture.whenStable();
-    minus.click();
     await fixture.whenStable();
     expect(host.target()).toBe(30);
 
     host.target.set(-3);
     await fixture.whenStable();
-    plus.click();
-    await fixture.whenStable();
     expect(host.target()).toBe(5);
+
+    host.max.set(12);
+    host.target.set(20);
+    await fixture.whenStable();
+    expect(host.target()).toBe(12);
+  });
+
+  it('les deux boutons pointent vers la valeur, pour qu’un lecteur d’écran l’entende', async () => {
+    const { fixture, el, minus, plus } = setup();
+    await fixture.whenStable();
+    const output = el.querySelector('output')!;
+
+    expect(output.id).not.toBe('');
+    expect(minus.getAttribute('aria-describedby')).toBe(output.id);
+    expect(plus.getAttribute('aria-describedby')).toBe(output.id);
+  });
+
+  it('deux réglages sur la page ont chacun leur identifiant de valeur', async () => {
+    const a = setup();
+    const b = setup();
+    await a.fixture.whenStable();
+    await b.fixture.whenStable();
+    expect(a.el.querySelector('output')!.id).not.toBe(b.el.querySelector('output')!.id);
   });
 
   it('un pas décimal ne cumule pas d’erreur de virgule flottante', async () => {

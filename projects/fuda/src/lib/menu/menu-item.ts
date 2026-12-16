@@ -12,7 +12,9 @@ import { FdIcon, FdIconName } from '../icon/icon';
 /**
  * Entrée d'un `fd-menu` : `<button fdMenuItem (click)="exporter()">Exporter</button>`. Une action qui supprime ou
  * efface prend `destructive` : elle reçoit une icône de corbeille (ou la sienne), un filet qui la sépare des
- * autres et la couleur d'erreur. Le sens ne repose donc jamais sur la couleur seule.
+ * autres et la couleur d'erreur. Le sens ne repose donc jamais sur la couleur seule. Un élément `disabled` ou
+ * `aria-disabled="true"` est sauté par les flèches. Jamais avec `fdButton` ni `fdIconButton` sur le même élément
+ * (deux composants sur un élément : NG8023).
  */
 @Component({
   // Composant posé sur un élément natif (sémantique HTML conservée) : le sélecteur n'est pas un élément fd-.

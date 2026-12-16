@@ -7,11 +7,13 @@ import { FdChip } from './chip';
   template: `
     <fd-chip label="Les miennes" soft [(selected)]="mine" />
     <fd-chip label="Favorites" icon="star" selectedIcon="star-filled" [(selected)]="favorites" />
+    <fd-chip label="Pinned" icon="star" soft [(selected)]="pinned" />
   `,
 })
 class Host {
   mine = signal(false);
   favorites = signal(false);
+  pinned = signal(false);
 }
 
 const buttons = (el: HTMLElement) => Array.from(el.querySelectorAll<HTMLButtonElement>('button'));
@@ -56,5 +58,21 @@ describe('FdChip (filtre à bascule)', () => {
     favorites.click();
     await fixture.whenStable();
     expect(iconPath(favorites)).toBe(true);
+  });
+
+  it('une icône sans icône d’état actif garde la coche : l’état ne passe pas par la couleur seule', async () => {
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const pinned = buttons(fixture.nativeElement)[2];
+
+    expect(pinned.querySelector('.fd-chip__icon')).not.toBeNull();
+    expect(pinned.querySelector('.fd-chip__check')).not.toBeNull();
+
+    pinned.click();
+    await fixture.whenStable();
+
+    expect(pinned.getAttribute('aria-pressed')).toBe('true');
+    expect(pinned.querySelector('.fd-chip__icon')).not.toBeNull();
+    expect(pinned.querySelector('.fd-chip__check')).not.toBeNull();
   });
 });

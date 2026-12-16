@@ -37,6 +37,12 @@ const meta: Meta = {
             }
           </div>
         }
+        <div role="group" aria-label="Filter chips with an icon" style="display: flex; flex-wrap: wrap; gap: 12px">
+          <fd-chip label="Soft, icon only" icon="heart" soft />
+          <fd-chip label="Soft, icon only" icon="heart" soft [selected]="true" />
+          <fd-chip label="Soft, swapped icon" icon="star" selectedIcon="star-filled" soft />
+          <fd-chip label="Soft, swapped icon" icon="star" selectedIcon="star-filled" soft [selected]="true" />
+        </div>
       </div>`,
   }),
 };

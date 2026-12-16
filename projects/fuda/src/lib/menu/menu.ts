@@ -144,7 +144,7 @@ export class FdMenu {
     // Placé avant le premier rendu : showPopover est synchrone, la mise en page se lit tout de suite.
     this.place();
     this.watch();
-    if (this.items().length) this.focusAt(first === 'first' ? 0 : -1);
+    if (this.enabledItems().length) this.focusAt(first === 'first' ? 0 : -1);
     else panel.focus();
   }
 
@@ -153,13 +153,21 @@ export class FdMenu {
     if (this.isOpen()) panel.hidePopover();
   }
 
+  /** Les éléments qu'on peut atteindre : un `disabled` n'a pas le focus, un `aria-disabled` n'agit pas. */
+  private enabledItems() {
+    return this.items().filter(
+      (item) =>
+        !(item.element as HTMLButtonElement).disabled &&
+        item.element.getAttribute('aria-disabled') !== 'true',
+    );
+  }
+
   private focusAt(index: number): void {
-    const items = this.items();
-    items.at(index)?.element.focus();
+    this.enabledItems().at(index)?.element.focus();
   }
 
   private move(step: 1 | -1): void {
-    const items = this.items();
+    const items = this.enabledItems();
     if (!items.length) return;
     const current = items.findIndex((item) => item.element === this.document.activeElement);
     // Aucun élément actif (focus sur le panneau) : « suivant » vise le premier, « précédent » le dernier.
@@ -172,6 +180,8 @@ export class FdMenu {
     if (!view) return;
     const panel = this.panel().nativeElement;
     const anchor = this.trigger().getBoundingClientRect();
+    // Après `max-inline-size` : la largeur lue est celle qui sera affichée.
+    panel.style.maxInlineSize = `${this.document.documentElement.clientWidth - 2 * EDGE}px`;
     const width = panel.offsetWidth;
     const height = panel.offsetHeight;
     const viewportWidth = this.document.documentElement.clientWidth;
@@ -193,7 +203,13 @@ export class FdMenu {
     const onScroll = (event: Event) => {
       if (!panel.contains(event.target as Node)) this.close();
     };
-    const onResize = () => this.close();
+    // Seule la largeur compte : la barre d'URL mobile et le clavier virtuel ne changent que la hauteur.
+    let width = view.innerWidth;
+    const onResize = () => {
+      if (view.innerWidth === width) return;
+      width = view.innerWidth;
+      this.close();
+    };
     view.addEventListener('scroll', onScroll, { capture: true, passive: true });
     view.addEventListener('resize', onResize);
     this.cleanups.push(
