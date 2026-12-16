@@ -246,3 +246,49 @@ for (const width of [360, 390]) {
     }
   }
 }
+
+// The commands of 0.6.0: at 200 % text the label grows its control (never clipped, never a horizontal scroll),
+// and every target stays at 48 px.
+for (const [story, selector] of [
+  ['forms-segmented--default', '.fd-segmented__label'],
+  ['forms-stepper--default', '.fd-stepper'],
+  ['identity-assignee--default', '.fd-assignee'],
+  ['status-chip--default', '.fd-chip:not(.fd-chip--input)'],
+  ['status-gauge--default', '.fd-gauge'],
+] as const) {
+  test(`${story}: nothing clipped or overflowing at 200 % text`, async ({ page }) => {
+    await openStory(page, story);
+    await applyTextZoom(page);
+
+    const nodes = await page.locator(selector).all();
+    expect(nodes.length).toBeGreaterThan(0);
+    for (const node of nodes) {
+      const { text, box, overflowX } = await textBox(node);
+      expect(overflowX).toBeLessThanOrEqual(0);
+      expect(text.right).toBeLessThanOrEqual(box.right + 0.5);
+      expect(box.height).toBeGreaterThanOrEqual(story.startsWith('status-gauge') ? 8 : 28);
+    }
+    await noHorizontalScroll(page);
+  });
+}
+
+test('menu: opened at 200 % text, items grow with their text and stay inside the viewport', async ({
+  page,
+}) => {
+  await openStory(page, 'overlays-menu--default');
+  await applyTextZoom(page);
+  await page.getByRole('button', { name: 'More actions' }).click();
+
+  const panel = page.getByRole('menu', { name: 'More actions' });
+  await expect(panel).toBeVisible();
+  const box = (await panel.boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(390);
+  for (const item of await page.getByRole('menuitem').all()) {
+    const { text, box: itemBox, overflowX } = await textBox(item);
+    expect(overflowX).toBeLessThanOrEqual(0);
+    expect(text.right).toBeLessThanOrEqual(itemBox.right + 0.5);
+    expect(itemBox.height).toBeGreaterThanOrEqual(47.9);
+  }
+  await noHorizontalScroll(page);
+});

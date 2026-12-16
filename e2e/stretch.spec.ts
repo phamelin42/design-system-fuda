@@ -75,6 +75,55 @@ const CASES: Case[] = [
     col: [400, 48],
     grid: [200, 48],
   },
+  {
+    story: 'forms-segmented--default',
+    selector: '.fd-segmented',
+    row: [400, 48],
+    col: [400, 48],
+    grid: [200, 78],
+  },
+  {
+    story: 'forms-stepper--default',
+    selector: '.fd-stepper',
+    row: [162, 50],
+    col: [400, 50],
+    grid: [200, 50],
+  },
+  {
+    story: 'forms-stepper--default',
+    selector: '.fd-stepper__button',
+    row: [48, 48],
+    col: [48, 48],
+    grid: [48, 48],
+  },
+  {
+    story: 'overlays-menu--default',
+    selector: '.fd-menu__trigger',
+    row: [48, 48],
+    col: [48, 48],
+    grid: [48, 48],
+  },
+  {
+    story: 'status-gauge--default',
+    selector: '.fd-gauge',
+    row: [400, 10],
+    col: [400, 10],
+    grid: [200, 10],
+  },
+  {
+    story: 'identity-assignee--default',
+    selector: '.fd-assignee',
+    row: [81.11, 28],
+    col: [400, 28],
+    grid: [200, 28],
+  },
+  {
+    story: 'status-chip--default',
+    selector: '.fd-chip--soft',
+    row: [141.33, 36],
+    col: [400, 36],
+    grid: [200, 36],
+  },
 ];
 
 const CONTAINERS = {

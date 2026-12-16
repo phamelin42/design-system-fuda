@@ -1,0 +1,28 @@
+<button
+  fdIconButton
+  class="fd-menu__trigger"
+  type="button"
+  [label]="label()"
+  aria-haspopup="menu"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="panelId"
+  (pointerdown)="onPress()"
+  (click)="onTriggerClick()"
+  (keydown)="onTriggerKeydown($event)"
+>
+  <svg [fdIcon]="icon()"></svg>
+</button>
+<div
+  #panel
+  class="fd-menu__panel"
+  popover="auto"
+  role="menu"
+  tabindex="-1"
+  [id]="panelId"
+  [attr.aria-label]="label()"
+  (toggle)="onToggle($event)"
+  (click)="onPanelClick($event)"
+  (keydown)="onPanelKeydown($event)"
+>
+  <ng-content />
+</div>

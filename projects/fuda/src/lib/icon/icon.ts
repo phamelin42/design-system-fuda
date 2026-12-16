@@ -11,6 +11,8 @@ interface IconShape {
    * `surface-raised`) pour se détacher du remplissage. Sur un autre fond, l'application définit la variable.
    */
   cut?: string[];
+  /** Disque plein en creux (centre d'une fleur) : couleur `--fd-icon-cut`, comme `cut`. */
+  disc?: [cx: number, cy: number, r: number];
 }
 
 const STAR = 'M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.2 6-.8z';
@@ -37,6 +39,10 @@ export const ICONS = {
     ],
   },
   more: { paths: ['M5 12h.01M12 12h.01M19 12h.01'], strokeWidth: 3 },
+  // Menu d'actions (`fd-menu`) : trois points à la verticale.
+  'more-vertical': { paths: ['M12 5h.01M12 12h.01M12 19h.01'], strokeWidth: 3 },
+  minus: { paths: ['M5 12h14'] },
+  logout: { paths: ['M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3', 'M16 8l4 4-4 4', 'M20 12H9'] },
   search: { paths: ['M20 20l-4.2-4.2'], circle: [11, 11, 6.5] },
   pin: {
     paths: ['M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z'],
@@ -123,6 +129,21 @@ export const ICONS = {
     paths: [
       'M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 20h6M12 16v4',
     ],
+  },
+  // Lien vers une autre page de l'app (chaîne) et fenêtre à deux battants (état d'une pièce).
+  link: {
+    paths: [
+      'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+    ],
+  },
+  window: { paths: ['M5 4h14v16H5zM12 4v16M5 12h14'] },
+  // Hana (fleur à cinq pétales) : marque du foyer, pleine ; le cœur prend la couleur du fond.
+  hana: {
+    paths: [
+      'M12 3a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM18 7.5a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM15.7 14.5a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM8.3 14.5a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM6 7.5a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
+    ],
+    disc: [12, 12, 2.3],
+    filled: true,
   },
 } satisfies Record<string, IconShape>;
 

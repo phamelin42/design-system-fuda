@@ -4,6 +4,17 @@ Les versions suivent [semver](https://semver.org/lang/fr/). En 0.x, une rupture 
 
 ## Non publié
 
+### Ajouts (commandes)
+
+- `fd-segmented` : choix unique en segments (mode d'un chauffage, filtre « Toutes / Les miennes »), pour deux à quatre options. Posé sur de vrais `<input type="radio">` : groupe radio, flèches qui choisissent et bouclent, un seul arrêt de Tab. Entrées : `legend` (nom du groupe, non dessiné), `options` (`{ value, label, disabled? }`), `value` (`model`), `disabled`. Implémente `FormValueControl<string>`. Hauteur de 48 px.
+- `fd-menu` et `button[fdMenuItem]` : menu d'actions « ⋮ » sur l'API `popover` native, **sans CDK** (rien n'entre dans le bundle initial). Rôle `menu`, `aria-haspopup` et `aria-expanded` sur le déclencheur, flèches qui bouclent, Début, Fin, Échap et clic dehors (natifs), Tab qui ferme le menu et passe à l'élément suivant, focus rendu au déclencheur. Entrées de `fd-menu` : `label` (nom du déclencheur), `icon` (`more-vertical` ou `more`), `align`. Un élément `destructive` reçoit une icône de corbeille, un filet et la couleur d'erreur (jamais la couleur seule). Le panneau est placé à l'ouverture (sous le déclencheur, au-dessus s'il manque de place) et se ferme si la page défile ou change de **largeur** (pas pour la barre d'URL mobile ni le clavier virtuel). Les flèches sautent un élément `disabled` ou `aria-disabled`. Un élément de menu ne prend jamais `fdButton` ni `fdIconButton` (NG8023). Sans l'API `popover` (navigateur ancien), le menu reste fermé.
+- `fd-stepper` : « − 21 ℃ + » compact, deux boutons de 48 px autour de la valeur annoncée (`<output>`). Entrées : `label` (nom du groupe), `value` (`model`), `min`, `max`, `step` (ses décimales fixent l'affichage, « 21,5 » en français), `unit`, `decreaseLabel` et `increaseLabel` (« Diminuer », « Augmenter »), `disabled`. Les flèches haut et bas changent aussi la valeur. Une borne atteinte grise le bouton par `aria-disabled` (le focus reste). `FormValueControl<number>` : `min` et `max` viennent des validateurs de Signal Forms. Les boutons pointent vers la valeur (`aria-describedby`), et une valeur hors bornes revient dans les bornes.
+- `fd-gauge` : jauge d'une mesure vers un but (température vers consigne) : barre `mizu` et repère `target` sur une échelle `min`–`max`. Image pour les lecteurs d'écran : `label` dit la valeur et le but. N'affiche aucun nombre.
+- `fd-assignee` : pastille d'assigné, l'initiale dans un rond (`fuji-soft` ou `asagi-soft` par `tone`) puis le nom écrit. Non interactive.
+- `fd-chip` (filtre à bascule `aria-pressed`) : entrées `soft` (état actif doux, `sakura-soft` et `sakura-deep`), `icon` et `selectedIcon` (une icône en plus de la coche ; avec `selectedIcon`, l’icône d’état actif la remplace, par exemple `star` puis `star-filled` pour un filtre « favoris »).
+- Icônes `more-vertical` (⋮), `minus`, `link` (chaîne), `logout` (flèche qui sort d’un cadre), `window` (fenêtre à deux battants) et `hana` (fleur à cinq pétales, pleine, au cœur en creux : `--fd-icon-cut`, `Canvas` en contraste forcé).
+- Puces rapides de date (« Aujourd'hui », « Demain », « Ce week-end » avec le champ natif en repli) : pas de composant, l'application les compose avec `fd-chip` et `<input type="date">` (le calcul des dates et la langue sont les siens).
+
 Surfaces et formes (revue de design de Jeanette, 16/12/2026). Rupture visuelle : en 0.x, elle monte la version mineure.
 
 ### À faire dans une application

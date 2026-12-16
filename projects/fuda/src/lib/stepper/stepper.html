@@ -1,0 +1,21 @@
+<button
+  class="fd-stepper__button"
+  type="button"
+  [attr.aria-label]="decreaseLabel()"
+  [attr.aria-describedby]="valueId"
+  [attr.aria-disabled]="canDecrease() ? null : 'true'"
+  (click)="move(-1)"
+>
+  <svg fdIcon="minus"></svg>
+</button>
+<output class="fd-stepper__value" [id]="valueId">{{ shown() }}</output>
+<button
+  class="fd-stepper__button"
+  type="button"
+  [attr.aria-label]="increaseLabel()"
+  [attr.aria-describedby]="valueId"
+  [attr.aria-disabled]="canIncrease() ? null : 'true'"
+  (click)="move(1)"
+>
+  <svg fdIcon="plus"></svg>
+</button>

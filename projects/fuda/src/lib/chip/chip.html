@@ -13,11 +13,17 @@
 } @else {
   <button
     class="fd-chip"
+    [class.fd-chip--soft]="soft()"
     type="button"
     [attr.aria-pressed]="selected()"
     (click)="selected.set(!selected())"
   >
-    <svg class="fd-chip__check" fdIcon="check"></svg>
+    @if (shownIcon(); as name) {
+      <svg class="fd-chip__icon" [fdIcon]="name"></svg>
+    }
+    @if (!selectedIcon()) {
+      <svg class="fd-chip__check" fdIcon="check"></svg>
+    }
     {{ label() }}
   </button>
 }

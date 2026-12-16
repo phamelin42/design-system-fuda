@@ -1,0 +1,6 @@
+<div class="fd-gauge__track">
+  <div class="fd-gauge__bar" [style.--value]="valuePercent()"></div>
+  @if (targetPercent() !== null) {
+    <span class="fd-gauge__target" [style.--target]="targetPercent()"></span>
+  }
+</div>
