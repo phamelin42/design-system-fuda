@@ -24,6 +24,7 @@ const meta: Meta = {
     legend: 'Mode',
     value: 'eco',
     disabled: false,
+    ariaDisabled: false,
     options: [
       { value: 'eco', label: 'Eco' },
       { value: 'comfort', label: 'Comfort' },
@@ -35,13 +36,18 @@ const meta: Meta = {
     legend: { ...text, description: 'Accessible name of the radio group (not drawn)' },
     value: { ...text, description: 'Chosen option (`model`, two-way bindable)' },
     disabled: bool,
+    ariaDisabled: {
+      ...bool,
+      description:
+        'Disabled but still focusable: `aria-disabled` on each radio, greyed out, click, Space and arrows do nothing',
+    },
     options: { ...json, description: '`{ value, label, disabled? }[]`' },
   },
   render: (args) => ({
     props: { ...args, scopes: SCOPES },
     template: `
       <div style="display: grid; gap: 24px; max-width: 360px">
-        <fd-segmented [legend]="legend" [value]="value" [disabled]="disabled" [options]="options" />
+        <fd-segmented [legend]="legend" [value]="value" [disabled]="disabled" [ariaDisabled]="ariaDisabled" [options]="options" />
         <fd-segmented legend="Tasks shown" [options]="scopes" value="mine" />
         <fd-segmented legend="Mode (disabled)" [options]="options" value="comfort" disabled />
       </div>`,
