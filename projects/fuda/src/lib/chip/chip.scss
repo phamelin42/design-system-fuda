@@ -1,4 +1,5 @@
 .fd-chip {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -20,6 +21,15 @@
     color var(--duration-quick) var(--ease-kaze),
     box-shadow var(--duration-quick) var(--ease-kaze),
     transform var(--duration-instant) var(--ease-kaze);
+}
+/* Dessin de 36 px, cible de 48 px : la zone touchable déborde de 6 px en haut et en bas, sans toucher la mise en page
+   (deux rangées de puces gardent 12 px entre elles, les zones ne se chevauchent pas). */
+button.fd-chip::after {
+  content: '';
+  position: absolute;
+  /* Le bloc de référence est le bord intérieur : on y ajoute le contour pour déborder de 6 px du dessin. */
+  inset-block: calc(-6px - var(--border-control));
+  inset-inline: 0;
 }
 .fd-chip:hover {
   border-color: var(--ink);
