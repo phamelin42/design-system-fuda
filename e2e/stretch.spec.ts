@@ -71,9 +71,9 @@ const CASES: Case[] = [
   {
     story: 'forms-text-field--default',
     selector: 'input.fd-input',
-    row: [400, 44],
-    col: [400, 44],
-    grid: [200, 44],
+    row: [400, 48],
+    col: [400, 48],
+    grid: [200, 48],
   },
 ];
 
