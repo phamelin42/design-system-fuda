@@ -32,6 +32,10 @@ const meta: Meta = {
     min: { control: 'number', description: 'Lower bound; unset means none' },
     max: { control: 'number', description: 'Upper bound; unset means none' },
     step: { control: 'number', description: 'Size of a step; its decimals set the display' },
+    minFractionDigits: {
+      control: 'number',
+      description: 'Minimum decimals shown; unset uses those of `step`, 0 writes "21" and "21.5"',
+    },
     unit: { ...text, description: 'Shown and read after the value' },
     decreaseLabel: { ...text, description: 'Name of the "−" button (app language)' },
     increaseLabel: { ...text, description: 'Name of the "+" button (app language)' },
@@ -41,7 +45,7 @@ const meta: Meta = {
     props: args,
     template: `
       <div style="display: grid; gap: 24px; justify-items: start">
-        <fd-stepper [label]="label" [value]="value" [min]="min" [max]="max" [step]="step" [unit]="unit"
+        <fd-stepper [label]="label" [value]="value" [min]="min" [max]="max" [step]="step" [minFractionDigits]="minFractionDigits" [unit]="unit"
           [decreaseLabel]="decreaseLabel" [increaseLabel]="increaseLabel" [disabled]="disabled" />
         <fd-stepper label="At the upper bound" [value]="30" [max]="30" unit="℃" />
         <fd-stepper label="At the lower bound" [value]="0" [min]="0" />

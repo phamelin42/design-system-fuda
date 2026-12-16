@@ -53,6 +53,13 @@ export class FdStepper implements FormValueControl<number> {
   readonly step = input(1, { transform: numberAttribute });
   readonly min = input<number | undefined, unknown>(undefined, { transform: bound });
   readonly max = input<number | undefined, unknown>(undefined, { transform: bound });
+  /**
+   * Décimales affichées au minimum. Par défaut celles de `step` (0,5 donne « 21,0 »). À `0`, « 21 » et « 21,5 » :
+   * une valeur entière s'écrit sans décimale, les autres gardent celles du pas.
+   */
+  readonly minFractionDigits = input<number | undefined, unknown>(undefined, {
+    transform: bound,
+  });
   /** Lue et affichée après la valeur (« ℃ »). */
   readonly unit = input<string>();
   /** Noms des boutons (la langue de l'application, pas celle de la bibliothèque). */
@@ -93,9 +100,10 @@ export class FdStepper implements FormValueControl<number> {
   });
   protected readonly shown = computed(() => {
     const digits = this.decimals();
+    const minimum = Math.min(this.minFractionDigits() ?? digits, 20);
     const text = new Intl.NumberFormat(this.locale, {
-      minimumFractionDigits: digits,
-      maximumFractionDigits: digits,
+      minimumFractionDigits: Math.max(0, minimum),
+      maximumFractionDigits: Math.max(digits, minimum, 0),
     }).format(this.value());
     const unit = this.unit();
     // Espace insécable : « 21 ℃ » ne se coupe pas en fin de ligne.

@@ -11,6 +11,7 @@ import { FdStepper } from './stepper';
     [min]="min()"
     [max]="max()"
     [step]="step()"
+    [minFractionDigits]="minFractionDigits()"
     [disabled]="disabled()"
     [(value)]="target"
     (touch)="touched = touched + 1"
@@ -21,6 +22,7 @@ class Standalone {
   min = signal<number | undefined>(5);
   max = signal<number | undefined>(30);
   step = signal(1);
+  minFractionDigits = signal<number | undefined>(undefined);
   disabled = signal(false);
   touched = 0;
 }
@@ -154,6 +156,30 @@ describe('FdStepper', () => {
       host.target.set(21.5);
       await fixture.whenStable();
       expect(value()).toBe('21,5 ℃');
+    } finally {
+      document.documentElement.removeAttribute('lang');
+    }
+  });
+
+  it('minFractionDigits à 0 : « 21 » et « 21,5 », la valeur annoncée suit', async () => {
+    document.documentElement.lang = 'fr';
+    try {
+      const { fixture, host, value } = setup();
+      host.step.set(0.5);
+      host.minFractionDigits.set(0);
+      host.target.set(21);
+      await fixture.whenStable();
+      expect(value()).toBe('21\u00A0℃');
+      expect(fixture.nativeElement.querySelector('output').textContent.trim()).toBe('21\u00A0℃');
+
+      host.target.set(21.5);
+      await fixture.whenStable();
+      expect(value()).toBe('21,5\u00A0℃');
+
+      host.minFractionDigits.set(undefined);
+      host.target.set(21);
+      await fixture.whenStable();
+      expect(value()).toBe('21,0\u00A0℃');
     } finally {
       document.documentElement.removeAttribute('lang');
     }
