@@ -1,16 +1,25 @@
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vite';
 import { FdChip } from '../../src/public-api';
-import { both, states, text } from '../controls';
+import { both, choice, states, text } from '../controls';
 
 const meta: Meta = {
   title: 'Status/Chip',
   decorators: [moduleMetadata({ imports: [FdChip] })],
   parameters: { layout: 'padded' },
-  args: { label: 'Temples', selected: 'both', removable: 'both' },
+  args: { label: 'Temples', selected: 'both', removable: 'both', soft: false, icon: '' },
   argTypes: {
     label: text,
     selected: { ...both, description: 'Filter chip: toggled state (`model`)' },
     removable: { ...both, description: 'Input chip: shows a remove button' },
+    soft: {
+      control: 'boolean',
+      description: 'Filter chip: soft active state (`sakura-soft`), for a light row of filters',
+    },
+    icon: {
+      ...choice(['', 'star', 'heart', 'user']),
+      description:
+        'Filter chip: icon in place of the check (`star` shows `star-filled` when active)',
+    },
   },
   render: (args) => ({
     props: {
@@ -23,7 +32,8 @@ const meta: Meta = {
         @for (r of removableStates; track r) {
           <div role="group" [attr.aria-label]="r ? 'Input chips' : 'Filter chips'" style="display: flex; flex-wrap: wrap; gap: 12px">
             @for (s of selectedStates; track s) {
-              <fd-chip [label]="label" [selected]="s" [removable]="r" />
+              <fd-chip [label]="label" [selected]="s" [removable]="r" [soft]="soft"
+                [icon]="icon || undefined" [selectedIcon]="icon === 'star' ? 'star-filled' : undefined" />
             }
           </div>
         }

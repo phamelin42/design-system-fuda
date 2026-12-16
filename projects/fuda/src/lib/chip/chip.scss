@@ -49,6 +49,17 @@
   margin-left: -4px;
   opacity: 1;
 }
+.fd-chip .fd-chip__icon {
+  width: 16px;
+  height: 16px;
+  margin-left: -4px;
+}
+/* Actif doux : pour une rangée de filtres qui ne doit pas dominer la page. */
+.fd-chip--soft[aria-pressed='true'] {
+  background: var(--sakura-soft);
+  border-color: var(--sakura-deep);
+  color: var(--sakura-deep);
+}
 .fd-chip--input {
   cursor: default;
   padding-block: 0;
