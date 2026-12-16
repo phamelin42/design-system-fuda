@@ -7,3 +7,6 @@
 @if (shape().circle; as c) {
   <svg:circle [attr.cx]="c[0]" [attr.cy]="c[1]" [attr.r]="c[2]" />
 }
+@if (shape().disc; as d) {
+  <svg:circle class="fd-icon__disc" [attr.cx]="d[0]" [attr.cy]="d[1]" [attr.r]="d[2]" />
+}

@@ -64,5 +64,11 @@ export const ICON_NAMES = [
   'room',
   'plug',
   'display',
+  'more-vertical',
+  'minus',
+  'link',
+  'logout',
+  'window',
+  'hana',
 ];
 export const EMBLEMS = [...EMBLEM_NAMES];

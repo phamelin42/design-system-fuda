@@ -17,10 +17,18 @@
   fill: none;
   stroke: var(--fd-icon-cut, var(--surface-raised));
 }
+/* Disque en creux (cœur de `hana`) : plein, de la couleur du fond, sans trait. */
+.fd-icon__disc {
+  fill: var(--fd-icon-cut, var(--surface-raised));
+  stroke: none;
+}
 /* Contraste forcé : la couleur du fond est imposée par le système, pas par la pilule de l'application ; le creux
    reprend `Canvas`, sinon les détails (coches) s'effacent. */
 @media (forced-colors: active) {
   .fd-icon__cut {
     stroke: Canvas;
+  }
+  .fd-icon__disc {
+    fill: Canvas;
   }
 }
