@@ -43,9 +43,9 @@
 .fd-input {
   width: 100%;
   block-size: fit-content;
-  min-block-size: 44px;
+  min-block-size: 48px;
   box-sizing: border-box;
-  /* 8 px : 24 + 16 + les 2 px de bordure (1,5 px arrondi à 1 px) < 44, donc le minimum tient la hauteur et
+  /* 8 px : 24 + 16 + les 2 px de bordure (1,5 px arrondi à 1 px) < 48, donc le minimum tient la hauteur et
      l'input centre son texte ; à texte agrandi la ligne grandit et le champ la suit. */
   padding: var(--space-2) 14px;
   margin: 0;

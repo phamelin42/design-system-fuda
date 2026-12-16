@@ -26,6 +26,9 @@
 .fd-accordion__trigger:hover {
   background: var(--surface-sunken);
 }
+.fd-accordion__trigger:active {
+  background: color-mix(in srgb, var(--sakura-deep) 10%, transparent);
+}
 .fd-accordion__trigger:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);

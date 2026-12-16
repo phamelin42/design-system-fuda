@@ -1,0 +1,23 @@
+.fd-skeleton {
+  display: block;
+  background: var(--surface-sunken);
+  /* Un liseré fin : le puits `surface-sunken` seul se perd sur une carte claire en Jour. */
+  box-shadow: inset 0 0 0 var(--border-hair) var(--line);
+  animation: fd-pulse 1.6s var(--ease-mizu) infinite;
+}
+.fd-skeleton--line {
+  inline-size: 100%;
+  block-size: 1em;
+  min-block-size: 16px;
+  border-radius: var(--radius-sm);
+}
+.fd-skeleton--block {
+  inline-size: 100%;
+  block-size: 3.5rem;
+  border-radius: var(--radius-md);
+}
+.fd-skeleton--circle {
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--radius-full);
+}

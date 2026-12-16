@@ -1,7 +1,13 @@
-import { Component, input, ViewEncapsulation } from '@angular/core';
-import { FdEmblem, FdEmblemName } from '../emblem/emblem';
+import { Component, computed, input, ViewEncapsulation } from '@angular/core';
+import { EMBLEM_NAMES, FdEmblem, FdEmblemName } from '../emblem/emblem';
 
-/** Écran vide qui invite à agir : un emblème, une phrase, un seul bouton (contenu projeté). */
+/** Illustration d'un état vide : un des dix emblèmes, ou `hana`, la fleur rose seule (plus légère, sans disque). */
+export type FdEmptyStateArt = FdEmblemName | 'hana';
+
+/**
+ * Écran vide qui invite à agir : une illustration, une phrase, un seul bouton. Le bouton est facultatif : projeté
+ * avec `slot="action"` (ou sans emplacement, comme avant), son conteneur disparaît quand il n'y en a pas.
+ */
 @Component({
   selector: 'fd-empty-state',
   imports: [FdEmblem],
@@ -15,5 +21,12 @@ export class FdEmptyState {
   readonly title = input.required<string>();
   /** Ce que l'utilisateur gagne à agir. */
   readonly text = input<string>();
-  readonly emblem = input<FdEmblemName>('tsubame');
+  /** Illustration décorative (`aria-hidden`) : un emblème, ou `hana` (la fleur). */
+  readonly emblem = input<FdEmptyStateArt>('tsubame');
+
+  /** Le nom d'emblème, ou `null` quand l'illustration est la fleur. */
+  protected readonly emblemName = computed<FdEmblemName | null>(() => {
+    const art = this.emblem();
+    return art === 'hana' ? null : EMBLEM_NAMES.includes(art) ? art : 'tsubame';
+  });
 }

@@ -26,6 +26,12 @@ class Host {
   ];
 }
 
+@Component({
+  imports: [FdCheckbox],
+  template: `<fd-checkbox>Rose</fd-checkbox><fd-checkbox tone="tokiwa">Faite</fd-checkbox>`,
+})
+class ToneHost {}
+
 describe('formulaires de sélection', () => {
   async function setup() {
     const fixture = TestBed.createComponent(Host);
@@ -62,5 +68,13 @@ describe('formulaires de sélection', () => {
 
     radios[1].click();
     expect(fixture.componentInstance.visibility()).toBe('friends');
+  });
+
+  it('passe en vert avec `tone="tokiwa"` seulement', async () => {
+    const fixture = TestBed.createComponent(ToneHost);
+    await fixture.whenStable();
+    const [pink, green] = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.fd-check')];
+    expect(pink.classList.contains('fd-check--tokiwa')).toBe(false);
+    expect(green.classList.contains('fd-check--tokiwa')).toBe(true);
   });
 });

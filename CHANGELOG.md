@@ -15,6 +15,32 @@ Les versions suivent [semver](https://semver.org/lang/fr/). En 0.x, une rupture 
 - Icônes `more-vertical` (⋮), `minus`, `link` (chaîne), `logout` (flèche qui sort d’un cadre), `window` (fenêtre à deux battants) et `hana` (fleur à cinq pétales, pleine, au cœur en creux : `--fd-icon-cut`, `Canvas` en contraste forcé).
 - Puces rapides de date (« Aujourd'hui », « Demain », « Ce week-end » avec le champ natif en repli) : pas de composant, l'application les compose avec `fd-chip` et `<input type="date">` (le calcul des dates et la langue sont les siens).
 
+Surfaces et formes (revue de design de Jeanette, 16/12/2026). Rupture visuelle : en 0.x, elle monte la version mineure.
+
+### À faire dans une application
+
+- **Bouton secondaire : contour fin.** `button[fdButton]` (secondaire) passe d'un liseré de 2 px `rim` à un contour de 1,5 px `line-strong` (`ink` au survol). Seul `primary` garde les 2 px `rim`. `danger` et `success` prennent un contour fin de leur teinte d'appui (`enji-press`, `tokiwa-press`) ; `ghost` garde la même boîte (contour fin transparent, il n'apparaît qu'à l'appui). Les boutons à icône `outlined` passent aussi à 1,5 px. Le bouton fait la même hauteur (48 px) ; la largeur ne change pas.
+- **Cases, radios, champs, curseur : 48 px.** `fd-checkbox` et `fd-radio-group` ont une ligne d'au moins 48 px (le dessin passe de 22 à 26 px, coins `radius-md` pour la case, cible de 48 px) ; `fd-text-field`, `fd-select` (44 px avant) et `fd-slider` (44 px avant) font 48 px. À revoir : un bouton de 48 px à côté d'un champ est enfin aligné ; une mise en page calée sur 44 px grandit de 4 px.
+- **Couleurs.** `line-strong` (Jour) `#8F8499` devient `#827790` (bord des contrôles, piste de l'interrupteur) ; `ink-muted` (Jour) `#6E6788` devient `#665F81` ; en Nuit, `surface-raised` `#2B2649` devient `#342E5C`, `line` `#3D3860` devient `#4C4676` et `tokiwa` `#5FCF9C` devient `#4DBA8B` (le vert de succès est moins fluorescent). Une application qui recopiait ces valeurs en dur les met à jour.
+- **Puces douces.** Les badges `soft` `enji` et `tokiwa` prennent `enji-press` et `tokiwa-press` pour le texte (6,1:1 et 6,3:1 au lieu de 4,7:1).
+- **Barre d'onglets.** Libellés à 13 px (12 avant) et pastille à 12 px dans un disque de 20 px (11 px dans 18 px) : la barre peut gagner 1 à 2 px de haut.
+- **Bouton flottant.** Il porte le liseré de l'action principale (2 px `rim`) ; sa taille reste 56 px.
+
+### Ajouts
+
+- `section[fdSection]` : carte de section à en-tête teinté (`tone` : `sakura`, `yamabuki`, `tokiwa`, `asagi`, `enji`, `fuji` ; `icon`, `heading`, `level` de 2 à 6, `count` et `countLabel`, `padded`), lien ou bouton d'action en `slot="action"`. `<section>` nommée par son titre.
+- `fd-sky` : bandeau « ciel » d'un en-tête de page (nuages et fleur `aria-hidden`), avec les jetons `--sky` (rose en Jour, rose profond en Nuit) et `--on-sky`. `--fd-sky-ground` règle la couleur des nuages hors du fond de page.
+- `fd-skeleton` (`line`, `block`, `circle`) : emplacement de chargement qui pulse (`aria-hidden` ; mouvement réduit : statique, par `base.css`).
+- `fd-empty-state` : `emblem="hana"` (la fleur seule) et `slot="action"` facultatif (le conteneur disparaît sans action).
+- `fd-badge` : entrée `icon` (statut avec pictogramme) et `a[fdBadge]`, la pastille de lien (visuel de 32 px, cible de 48 px).
+- `fd-checkbox` : entrée `tone="tokiwa"` (coche verte, pour une case « faite »).
+- `base.css` : `.fd-row` (ligne de liste de 48 px, état pressé sur `a`, `button`, `[role=button]`) et `.fd-fab-clearance` (marge basse d'une page à bouton flottant).
+- État pressé (`:active`) sur le bouton à icône, la puce, l'onglet, l'accordéon, la case, la radio, l'onglet de la barre du bas et le bouton flottant.
+
+### Modifications
+
+- Contrastes : `contrast.spec.ts` impose 4,7:1 au texte des puces douces et de `ink-muted` sur `surface-sunken`, 3,5:1 à `line-strong` sur les trois surfaces, et 1,3:1 entre `surface-raised` et `surface` en Nuit.
+
 ## 0.5.0
 
 Rupture visuelle : les cibles tactiles passent de 44 à 48 px dans toutes les applications (0.x : une rupture monte la mineure). Prend aussi la 0.4.0, pas encore publiée : à publier d'abord.

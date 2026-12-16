@@ -8,6 +8,19 @@
 body { margin: 0; font-family: var(--font-text); font-size: 16px; line-height: 26px; font-weight: 500; color: var(--ink); background: var(--surface); -webkit-font-smoothing: antialiased; }
 .fd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+/* Ligne de liste : une rangée pleine largeur de 48 px au moins, à poser dans une section (`fd-section`) ou une
+   carte. Sur un lien ou un bouton (`a.fd-row`, `button.fd-row`) elle prend l'état pressé : une surcouche rose à
+   10 % (état « pressé » de Material 3), instantanée, pour que le toucher réponde avant la navigation. */
+.fd-row { display: flex; align-items: center; gap: var(--space-3); min-block-size: 48px; padding: var(--space-1) var(--space-4); color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+button.fd-row { inline-size: 100%; margin: 0; border: 0; background: none; font: inherit; text-align: start; }
+a.fd-row, button.fd-row, .fd-row[role="button"], .fd-row[role="link"] { cursor: pointer; transition: background-color var(--duration-instant) var(--ease-kaze); }
+a.fd-row:active, button.fd-row:active, .fd-row[role="button"]:active, .fd-row[role="link"]:active { background: color-mix(in srgb, var(--sakura-deep) 10%, transparent); }
+a.fd-row:focus-visible, button.fd-row:focus-visible, .fd-row[role="button"]:focus-visible, .fd-row[role="link"]:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--focus); }
+
+/* Page à bouton flottant (`fd-fab`) : la marge basse laisse la dernière ligne, et le chevron qui la termine, défiler
+   au-dessus du bouton au lieu de rester dessous. À poser sur le conteneur qui défile. */
+.fd-fab-clearance { padding-block-end: calc(56px + var(--space-4) * 2 + var(--fd-fab-offset, 0px) + var(--fd-safe-bottom, env(safe-area-inset-bottom, 0px))); }
+
 /* Signe degré : dans Zen Maru Gothic, « ° » (U+00B0) est un petit rond au milieu d'une chasse large
    (« 160 °C » s'affiche « 160 ˚ C »). Cette famille ne couvre que lui, avec la police système, et passe en
    tête de --font-text seulement (le « ° » épais de Dela Gothic One est correct en --font-display) : l'ordre des feuilles (@fontsource avant ou après

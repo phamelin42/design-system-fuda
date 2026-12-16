@@ -11,7 +11,9 @@
   inline-size: 56px;
   block-size: 56px;
   padding: 0;
-  border: 0;
+  box-sizing: border-box;
+  /* Même liseré que l'action principale (`fdButton primary`) : sans lui, le rose seul se distingue mal du fond (1,7:1). */
+  border: var(--border-ink) solid var(--rim);
   border-radius: var(--radius-full);
   background: var(--sakura);
   color: var(--on-sakura);
@@ -28,7 +30,9 @@
   background: var(--sakura-press);
 }
 .fd-fab:active {
-  transform: translateY(1px);
+  background: var(--sakura-press);
+  transform: translateY(1px) scale(0.96);
+  box-shadow: none;
 }
 .fd-fab:focus-visible {
   outline: none;

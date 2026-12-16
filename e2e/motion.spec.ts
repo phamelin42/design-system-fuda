@@ -25,6 +25,21 @@ test('sheet: slides up from the bottom by default', async ({ page }) => {
   expect(await sheetAnimation(page)).toBe('fd-sheet-in');
 });
 
+const skeletonAnimation = async (page: import('@playwright/test').Page) => {
+  await openStory(page, 'status-skeleton--default');
+  return page
+    .locator('.fd-skeleton')
+    .first()
+    .evaluate((el) => {
+      const style = getComputedStyle(el);
+      return [style.animationName, style.animationDuration, style.animationIterationCount];
+    });
+};
+
+test('skeleton: pulses without end by default', async ({ page }) => {
+  expect(await skeletonAnimation(page)).toEqual(['fd-pulse', '1.6s', 'infinite']);
+});
+
 test.describe('prefers-reduced-motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
@@ -40,5 +55,11 @@ test.describe('prefers-reduced-motion', () => {
     await openStory(page, 'actions-spinner--default');
     const petal = page.locator('.fd-spinner__petal').first();
     expect(await petal.evaluate((el) => getComputedStyle(el).animationName)).toBe('fd-pulse');
+  });
+
+  test('skeleton: the pulse is cut (1 ms, played once), the placeholder stays still', async ({
+    page,
+  }) => {
+    expect(await skeletonAnimation(page)).toEqual(['fd-pulse', '0.001s', '1']);
   });
 });

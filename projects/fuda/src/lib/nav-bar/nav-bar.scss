@@ -57,7 +57,7 @@
   gap: var(--space-1);
   padding: var(--space-1) var(--space-1) var(--space-2);
   color: var(--ink-muted);
-  font: 500 12px/16px var(--font-text);
+  font: 500 13px/16px var(--font-text);
   text-align: center;
   text-decoration: none;
   border-radius: var(--radius-md);
@@ -65,6 +65,10 @@
 }
 .fd-nav-item:hover {
   color: var(--ink);
+}
+/* Appui : la pilule de l'icône s'allume tout de suite (sans elle, un toucher ne répond qu'à la navigation). */
+.fd-nav-item:active .fd-nav-item__icon {
+  background: var(--sakura-soft);
 }
 .fd-nav-item:focus-visible {
   outline: none;
@@ -123,12 +127,12 @@
   position: absolute;
   inset-block-start: var(--space-1);
   inset-inline-start: calc(50% + var(--space-2));
-  min-inline-size: 18px;
-  block-size: 18px;
+  min-inline-size: 20px;
+  block-size: 20px;
   padding: 0 var(--space-1);
   border-radius: var(--radius-full);
   background: var(--sakura-deep);
   color: var(--surface-raised);
-  font: 700 11px/18px var(--font-text);
+  font: 700 12px/20px var(--font-text);
   text-align: center;
 }
