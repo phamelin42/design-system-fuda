@@ -1,0 +1,51 @@
+.fd-sky {
+  position: relative;
+  display: block;
+  /* Minimum, jamais fixe : un titre et des pastilles agrandis par le système font grandir le bandeau. */
+  min-block-size: 132px;
+  padding: var(--space-4) var(--space-4) var(--space-6);
+  background: var(--sky);
+  color: var(--on-sky);
+  overflow: hidden;
+}
+/* Nuages : deux pilules de la couleur du fond, qui mordent sur le bas du ciel comme celles de `fd-card__sora`. */
+.fd-sky::before,
+.fd-sky::after {
+  content: '';
+  position: absolute;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--fd-sky-ground, var(--surface));
+}
+.fd-sky::before {
+  left: -24px;
+  bottom: -6px;
+  width: 58%;
+}
+.fd-sky::after {
+  right: -24px;
+  bottom: -14px;
+  width: 70%;
+}
+.fd-sky__content {
+  position: relative;
+  z-index: 1;
+}
+.fd-sky__flower {
+  position: absolute;
+  inset-inline-end: var(--space-4);
+  inset-block-start: var(--space-3);
+  inline-size: 76px;
+  block-size: 76px;
+  fill: var(--surface-raised);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.fd-sky__heart {
+  fill: var(--sky);
+}
+/* En Nuit la fleur reprend le rose, à peine visible : un décor qui ne fatigue pas le soir. */
+[data-theme='dark'] .fd-sky__flower {
+  fill: var(--sakura);
+  opacity: 0.35;
+}
