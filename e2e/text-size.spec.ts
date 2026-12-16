@@ -325,3 +325,12 @@ test('avatar: initials stay whole at 200 % text, the disc grows with them', asyn
     expect(box.width).toBeGreaterThanOrEqual(sizes[i]);
   }
 });
+
+// The count badge of a nav item stays round (never an oval) when the text grows.
+test('nav-bar: the badge stays round at 200 % text', async ({ page }) => {
+  await openStory(page, 'navigation-navbar--default');
+  await applyTextZoom(page);
+  const box = await page.locator('.fd-nav-item__badge').first().boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.width).toBeGreaterThanOrEqual(box!.height - 1);
+});

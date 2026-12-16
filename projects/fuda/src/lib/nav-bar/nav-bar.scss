@@ -127,7 +127,8 @@
   position: absolute;
   inset-block-start: var(--space-1);
   inset-inline-start: calc(50% + var(--space-2));
-  min-inline-size: 20px;
+  /* Rond à toute taille de texte : la largeur minimale suit l'interligne (`lh`), comme la hauteur. */
+  min-inline-size: max(20px, 1lh);
   min-block-size: 20px;
   block-size: fit-content;
   padding: 0 var(--space-1);
