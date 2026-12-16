@@ -4,6 +4,21 @@ Les versions suivent [semver](https://semver.org/lang/fr/). En 0.x, une rupture 
 
 ## Non publié
 
+## 0.6.1
+
+Correctifs et une entrée pour les commandes de la 0.6.0, trouvés à l'usage dans Jeanette. Rien à changer dans une application qui monte de la 0.6.0.
+
+### Ajouts
+
+- `fd-segmented` : entrée `ariaDisabled` (comme `fd-switch`) : chaque radio porte `aria-disabled="true"`, grisé comme `disabled`, mais reste focalisable ; clic, Espace et flèches ne changent pas `value`. Une option `disabled` reste `disabled`.
+- `fd-stepper` : entrée `minFractionDigits` (par défaut les décimales de `step`, comportement inchangé) : à `0`, 21 s'affiche « 21 » et 21,5 « 21,5 » ; la valeur annoncée (`<output>`) suit.
+
+### Corrections
+
+- `fd-segmented` : la zone touchée de chaque option fait toute la hauteur de la piste (48 px, elle en faisait 40) : la case native déborde du remplissage ; la piste et l'aspect ne changent pas.
+- `fd-checkbox` : le dessin de la case (`.fd-check__box`) ne reçoit plus le pointeur. Pendant `:active` (0.6.0), il passait au-dessus de l'`<input>` et Playwright refusait `check()` (« intercepts pointer events ») ; l'`<input>` de 48 px garde toute la cible.
+- `fd-chip` : la **cible** de la puce fait 48 px de haut (zone étendue de 6 px au-dessus et au-dessous, pseudo-élément) ; le dessin reste à 36 px et la mise en page ne bouge pas. **Prérequis** : la cible déborde de 6 px en haut et en bas, donc des rangées de puces qui passent à la ligne gardent un `row-gap` d'au moins 12 px, sinon une puce vole les clics de sa voisine. Une règle locale qui agrandissait la puce peut être retirée.
+
 ## 0.6.0
 
 Rupture visuelle (0.x : une rupture monte la mineure) : surfaces, contours et cibles de 48 px de la revue de design de Jeanette du 16/12/2026, et nouvelles commandes (`fd-segmented`, `fd-menu`, `fd-stepper`, `fd-gauge`, `fd-assignee`, `fd-chip` enrichi). Lire « À faire dans une application » avant de monter de version.

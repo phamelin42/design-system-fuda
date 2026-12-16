@@ -17,12 +17,14 @@ const MODES: FdSegmentedOption[] = [
     [options]="options()"
     [(value)]="mode"
     [disabled]="disabled()"
+    [ariaDisabled]="ariaDisabled()"
   />`,
 })
 class Standalone {
   options = signal(MODES);
   mode = signal('eco');
   disabled = signal(false);
+  ariaDisabled = signal(false);
 }
 
 @Component({
@@ -90,6 +92,94 @@ describe('FdSegmented', () => {
 
     expect(group.getAttribute('aria-disabled')).toBe('true');
     expect(radios(group).every((radio) => radio.disabled)).toBe(true);
+  });
+
+  describe('ariaDisabled', () => {
+    const setup = async (mode = 'eco') => {
+      const fixture = TestBed.createComponent(Standalone);
+      fixture.componentInstance.mode.set(mode);
+      fixture.componentInstance.ariaDisabled.set(true);
+      await fixture.whenStable();
+      const group = fixture.nativeElement.querySelector('fd-segmented') as HTMLElement;
+      return { fixture, group, inputs: radios(group) };
+    };
+    const arrow = (input: HTMLInputElement, key: string) => {
+      const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+      input.dispatchEvent(event);
+      return event;
+    };
+
+    it('chaque radio porte aria-disabled et reste focalisable', async () => {
+      const { group, inputs } = await setup();
+
+      expect(group.getAttribute('aria-disabled')).toBe('true');
+      expect(inputs.every((radio) => radio.getAttribute('aria-disabled') === 'true')).toBe(true);
+      expect(inputs.every((radio) => !radio.disabled)).toBe(true);
+      document.body.append(group);
+      inputs[0].focus();
+      expect(document.activeElement).toBe(inputs[0]);
+      group.remove();
+    });
+
+    it('un clic ne change pas la valeur', async () => {
+      const { fixture, inputs } = await setup();
+
+      inputs[3].click();
+      await fixture.whenStable();
+
+      expect(fixture.componentInstance.mode()).toBe('eco');
+      expect(inputs.map((radio) => radio.checked)).toEqual([true, false, false, false]);
+    });
+
+    it('les flèches voient leur keydown annulé (la preuve du navigateur est l’e2e)', async () => {
+      const { fixture, inputs } = await setup();
+
+      for (const key of ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp']) {
+        expect(arrow(inputs[0], key).defaultPrevented).toBe(true);
+      }
+      await fixture.whenStable();
+
+      expect(fixture.componentInstance.mode()).toBe('eco');
+    });
+
+    it('flèche sur un groupe sans valeur : rien n’est choisi', async () => {
+      const { fixture, inputs } = await setup('');
+
+      expect(inputs.some((radio) => radio.checked)).toBe(false);
+      expect(arrow(inputs[0], 'ArrowRight').defaultPrevented).toBe(true);
+      expect(arrow(inputs[0], 'ArrowLeft').defaultPrevented).toBe(true);
+      inputs[1].click();
+      await fixture.whenStable();
+
+      expect(fixture.componentInstance.mode()).toBe('');
+      expect(inputs.some((radio) => radio.checked)).toBe(false);
+    });
+
+    it('une option disabled reste disabled', async () => {
+      const { fixture } = await setup();
+      fixture.componentInstance.options.set([MODES[0], { ...MODES[1], disabled: true }, MODES[2]]);
+      await fixture.whenStable();
+
+      expect(radios(fixture.nativeElement).map((radio) => radio.disabled)).toEqual([
+        false,
+        true,
+        false,
+      ]);
+    });
+
+    it('repassé à faux, le groupe est de nouveau utilisable', async () => {
+      const { fixture, group, inputs } = await setup();
+
+      fixture.componentInstance.ariaDisabled.set(false);
+      await fixture.whenStable();
+      expect(group.getAttribute('aria-disabled')).toBeNull();
+      expect(inputs.every((radio) => !radio.hasAttribute('aria-disabled'))).toBe(true);
+      expect(arrow(inputs[0], 'ArrowRight').defaultPrevented).toBe(false);
+
+      inputs[2].click();
+      await fixture.whenStable();
+      expect(fixture.componentInstance.mode()).toBe('boost');
+    });
   });
 
   it('une option désactivée est sautée, les autres restent actives', async () => {

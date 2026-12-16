@@ -237,6 +237,20 @@ test.describe('segmented', () => {
     await openStory(page, 'forms-segmented--default');
   });
 
+  test('what is touched is 48 px tall, the whole height of the track, in every option', async ({
+    page,
+  }) => {
+    const group = page.getByRole('radiogroup', { name: 'Mode', exact: true });
+    const track = await group.boundingBox();
+    expect(track?.height).toBeGreaterThanOrEqual(48);
+    for (const radio of await group.getByRole('radio').all()) {
+      const touch = await radio.boundingBox();
+      expect(touch?.height).toBeGreaterThanOrEqual(47.9);
+      expect(touch?.y).toBeLessThanOrEqual(track!.y + 0.5);
+      expect(touch!.y + touch!.height).toBeGreaterThanOrEqual(track!.y + track!.height - 0.5);
+    }
+  });
+
   test('Tab enters the group once, the arrows choose and loop, Tab leaves it', async ({ page }) => {
     const group = page.getByRole('radiogroup', { name: 'Mode', exact: true });
     const radio = (name: string) => group.getByRole('radio', { name, exact: true });
@@ -259,6 +273,26 @@ test.describe('segmented', () => {
     // One Tab stop for the whole group: the next Tab goes to the next group, not to Comfort.
     await page.keyboard.press('Tab');
     await expect(group.locator(':focus')).toHaveCount(0);
+  });
+
+  test('ariaDisabled: Tab still enters the group, arrows, click and Space change nothing', async ({
+    page,
+  }) => {
+    await page.goto(
+      '/iframe.html?id=forms-segmented--default&viewMode=story&args=ariaDisabled:true;value:!null',
+    );
+    await page.locator('#storybook-root > *').first().waitFor();
+    const group = page.getByRole('radiogroup', { name: 'Mode', exact: true }).first();
+    const radios = group.getByRole('radio');
+
+    await expect(radios.first()).toHaveAttribute('aria-disabled', 'true');
+    await page.keyboard.press('Tab');
+    await expect(radios.first()).toBeFocused();
+    for (const key of ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Space']) {
+      await page.keyboard.press(key);
+    }
+    await radios.nth(2).click({ force: true });
+    for (let i = 0; i < 4; i++) await expect(radios.nth(i)).not.toBeChecked();
   });
 
   test('the whole segment is the target: a click on its edge chooses it', async ({ page }) => {

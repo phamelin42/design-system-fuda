@@ -7,6 +7,9 @@
       [value]="option.value"
       [checked]="option.value === value()"
       [disabled]="disabled() || option.disabled"
+      [attr.aria-disabled]="ariaDisabled() ? 'true' : null"
+      (click)="onClick($event)"
+      (keydown)="onKeydown($event)"
       (change)="value.set(option.value)"
       (blur)="touch.emit()"
     />

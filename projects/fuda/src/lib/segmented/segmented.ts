@@ -30,7 +30,7 @@ let nextId = 0;
     class: 'fd-segmented',
     role: 'radiogroup',
     '[attr.aria-label]': 'legend()',
-    '[attr.aria-disabled]': 'disabled() || null',
+    '[attr.aria-disabled]': 'disabled() || ariaDisabled() || null',
   },
 })
 export class FdSegmented implements FormValueControl<string> {
@@ -41,7 +41,23 @@ export class FdSegmented implements FormValueControl<string> {
   readonly options = input.required<readonly FdSegmentedOption[]>();
 
   readonly disabled = input(false, { transform: booleanAttribute });
+  /**
+   * Désactivé mais focalisable : `aria-disabled="true"` sur chaque radio, grisé comme `disabled`, clic, Espace et
+   * flèches sans effet. Préférable à `disabled`, qui sort les radios de l'ordre de tabulation (le lecteur d'écran
+   * ne les trouve plus). Une option `disabled` reste `disabled`.
+   */
+  readonly ariaDisabled = input(false, { transform: booleanAttribute });
   readonly touch = output<void>();
 
   protected readonly groupName = `fd-segmented-${nextId++}`;
+
+  /** Annule le choix natif (clic, Espace) : le navigateur rend alors la case cochée d'avant, sans `change`. */
+  protected onClick(event: Event): void {
+    if (this.ariaDisabled()) event.preventDefault();
+  }
+
+  /** Les flèches déplaceraient la coche (donc la valeur) sans passer par un clic annulable partout. */
+  protected onKeydown(event: KeyboardEvent): void {
+    if (this.ariaDisabled() && event.key.startsWith('Arrow')) event.preventDefault();
+  }
 }
