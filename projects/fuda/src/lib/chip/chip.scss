@@ -18,10 +18,18 @@
     background-color var(--duration-quick) var(--ease-kaze),
     border-color var(--duration-quick) var(--ease-kaze),
     color var(--duration-quick) var(--ease-kaze),
-    box-shadow var(--duration-quick) var(--ease-kaze);
+    box-shadow var(--duration-quick) var(--ease-kaze),
+    transform var(--duration-instant) var(--ease-kaze);
 }
 .fd-chip:hover {
   border-color: var(--ink);
+}
+.fd-chip:active {
+  background: var(--sakura-soft);
+  transform: translateY(1px);
+}
+.fd-chip[aria-pressed='true']:active {
+  background: var(--sakura-press);
 }
 .fd-chip:focus-visible {
   outline: none;

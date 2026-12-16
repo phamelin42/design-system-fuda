@@ -1,20 +1,36 @@
 @use '../shared/hint';
 
+/* Dessin de 26 px, léger (contour fin `line-strong`, coins doux) ; cible de 48 px : la case native, invisible,
+   déborde du dessin de 11 px de chaque côté. Le bord du dessin reste aligné sur celui du texte voisin. */
 .fd-check {
+  --_size: 26px;
+  --_on: var(--sakura);
+  --_on-bd: var(--sakura-deep);
+  --_on-press: var(--sakura-press);
+  --_on-mark: var(--on-sakura);
   position: relative;
   display: inline-flex;
   align-items: flex-start;
   gap: 10px;
+  min-block-size: 48px;
   cursor: pointer;
   font: 500 16px/24px var(--font-text);
   color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+/* Case « faite » en vert : pour une liste de choses à faire (la sélection reste rose partout ailleurs). */
+.fd-check--tokiwa {
+  --_on: var(--tokiwa);
+  --_on-bd: var(--tokiwa);
+  --_on-press: var(--tokiwa-press);
+  --_on-mark: var(--on-tokiwa);
 }
 .fd-check__input {
   position: absolute;
-  left: 0;
-  top: 1px;
-  width: 22px;
-  height: 22px;
+  inset-inline-start: calc((var(--_size) - 48px) / 2);
+  inset-block-start: 0;
+  inline-size: 48px;
+  block-size: 48px;
   margin: 0;
   opacity: 0;
   cursor: inherit;
@@ -23,22 +39,27 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  margin-top: 1px;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  margin-block: calc((48px - var(--_size)) / 2);
   border: var(--border-control) solid var(--line-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--surface-raised);
   transition:
     background-color var(--duration-quick) var(--ease-kaze),
     border-color var(--duration-quick) var(--ease-kaze),
-    box-shadow var(--duration-quick) var(--ease-kaze);
+    box-shadow var(--duration-quick) var(--ease-kaze),
+    transform var(--duration-instant) var(--ease-kaze);
+}
+.fd-check__label {
+  /* 12 px au-dessus et au-dessous d'une ligne de 24 px : la première ligne est centrée sur le dessin. */
+  padding-block: 12px;
 }
 .fd-check__box svg {
-  width: 16px;
-  height: 16px;
+  inline-size: 18px;
+  block-size: 18px;
   fill: none;
-  stroke: var(--on-sakura);
+  stroke: var(--_on-mark);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -56,8 +77,20 @@
 }
 .fd-check__input:checked + .fd-check__box,
 .fd-check__input:indeterminate + .fd-check__box {
-  background: var(--sakura);
-  border-color: var(--sakura-deep);
+  background: var(--_on);
+  border-color: var(--_on-bd);
+}
+/* Appui : la case s'enfonce et prend sa couleur d'appui, avant même que la coche ne se dessine. */
+.fd-check:active .fd-check__box {
+  transform: scale(0.92);
+  background: var(--sakura-soft);
+}
+.fd-check:active .fd-check__input:checked + .fd-check__box,
+.fd-check:active .fd-check__input:indeterminate + .fd-check__box {
+  background: var(--_on-press);
+}
+.fd-check:has(.fd-check__input:disabled):active .fd-check__box {
+  transform: none;
 }
 .fd-check__input:checked + .fd-check__box .fd-check__mark {
   stroke-dashoffset: 0;

@@ -29,6 +29,9 @@
   color: var(--ink);
   background: var(--surface-sunken);
 }
+.fd-tab:active {
+  background: color-mix(in srgb, var(--sakura-deep) 10%, transparent);
+}
 .fd-tab[aria-selected='true'] {
   color: var(--ink);
   background: none;

@@ -42,7 +42,7 @@ function backgroundsOf(usage: string): string[] {
     .filter((name) => colors.some((c) => c.name === name));
 }
 
-// line-strong et focus sont des bords : 3:1 suffit. Les autres portent du texte : 4.5:1.
+// focus est un bord : 3:1 suffit. line-strong a sa propre marge plus bas (3,5:1). Les autres portent du texte : 4.5:1.
 const NON_TEXT = new Set(['line-strong', 'focus']);
 
 const pairs = colors
@@ -62,4 +62,43 @@ describe('contrastes des tokens', () => {
       expect(ratio).toBeGreaterThanOrEqual(NON_TEXT.has(token) ? 3 : 4.5);
     });
   }
+});
+
+// Marges confortables (revue de design de Jeanette, A11) : les paires du texte des puces douces étaient à
+// 0,06 point du seuil. Texte à 4,7:1 au moins, composants (bord de case, piste et pétale du switch éteint) à 3,5:1.
+const SOFT_TEXT = [
+  ['enji-press', 'enji-soft'],
+  ['tokiwa-press', 'tokiwa-soft'],
+  ['asagi', 'asagi-soft'],
+  ['fuji', 'fuji-soft'],
+  ['sakura-deep', 'sakura-soft'],
+  ['yamabuki-text', 'yamabuki-soft'],
+  ['ink-muted', 'surface-sunken'],
+  ['on-sky', 'sky'],
+];
+const COMPONENT = [
+  ['line-strong', 'surface'],
+  ['line-strong', 'surface-raised'],
+  ['line-strong', 'surface-sunken'],
+];
+
+describe('marges de contraste', () => {
+  for (const theme of themes) {
+    it.each(SOFT_TEXT)(`%s sur %s : au moins 4,7:1 (${theme})`, (token, background) => {
+      expect(contrast(resolve(token, theme), resolve(background, theme))).toBeGreaterThanOrEqual(
+        4.7,
+      );
+    });
+    it.each(COMPONENT)(`%s sur %s : au moins 3,5:1 (${theme})`, (token, background) => {
+      expect(contrast(resolve(token, theme), resolve(background, theme))).toBeGreaterThanOrEqual(
+        3.5,
+      );
+    });
+  }
+
+  it('une carte se détache du fond en Nuit : au moins 1,3:1 entre surface-raised et surface', () => {
+    expect(
+      contrast(resolve('surface-raised', 'dark'), resolve('surface', 'dark')),
+    ).toBeGreaterThanOrEqual(1.3);
+  });
 });

@@ -1,0 +1,34 @@
+<header class="fd-section__head">
+  @if (icon(); as name) {
+    <svg [fdIcon]="name" class="fd-section__icon"></svg>
+  }
+  @switch (level()) {
+    @case (3) {
+      <h3 class="fd-section__title" [id]="titleId">{{ heading() }}</h3>
+    }
+    @case (4) {
+      <h4 class="fd-section__title" [id]="titleId">{{ heading() }}</h4>
+    }
+    @case (5) {
+      <h5 class="fd-section__title" [id]="titleId">{{ heading() }}</h5>
+    }
+    @case (6) {
+      <h6 class="fd-section__title" [id]="titleId">{{ heading() }}</h6>
+    }
+    @default {
+      <h2 class="fd-section__title" [id]="titleId">{{ heading() }}</h2>
+    }
+  }
+  @if (count() !== undefined) {
+    <span class="fd-section__count">
+      <span [attr.aria-hidden]="countLabel() ? 'true' : null">{{ count() }}</span>
+      @if (countLabel(); as phrase) {
+        <span class="fd-sr">{{ phrase }}</span>
+      }
+    </span>
+  }
+  <ng-content select="[slot=action]" />
+</header>
+<div class="fd-section__body" [class.fd-section__body--padded]="padded()">
+  <ng-content />
+</div>

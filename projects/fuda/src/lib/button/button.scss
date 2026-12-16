@@ -1,7 +1,9 @@
 .fd-button {
   --_bg: var(--surface-raised);
   --_fg: var(--ink);
-  --_bd: var(--rim);
+  --_bd: var(--line-strong);
+  --_bd-hover: var(--ink);
+  --_bw: var(--border-control);
   --_bg-hover: var(--surface-sunken);
   /* Hauteur minimale, jamais fixe : un libellé long passe à la ligne entre les mots et le bouton grandit
      (texte agrandi par le système, WCAG 1.4.4). `--_h` et `--_lh` donnent le rendu d'avant à 100 %. */
@@ -16,9 +18,9 @@
   block-size: fit-content;
   min-block-size: var(--_h);
   box-sizing: border-box;
-  padding: calc((var(--_h) - var(--_lh)) / 2 - var(--border-ink)) var(--space-5);
+  padding: calc((var(--_h) - var(--_lh)) / 2 - var(--_bw)) var(--space-5);
   border-radius: var(--radius-md);
-  border: var(--border-ink) solid var(--_bd);
+  border: var(--_bw) solid var(--_bd);
   background: var(--_bg);
   color: var(--_fg);
   font: 700 14px/var(--_lh) var(--font-text);
@@ -44,33 +46,51 @@
 }
 .fd-button:hover {
   background: var(--_bg-hover);
+  border-color: var(--_bd-hover);
 }
+/* Appui : le fond d'appui et un léger enfoncement, tout de suite (WebView : sans cela un toucher ne montre rien). */
 .fd-button:active {
   background: var(--_bg-hover);
+  border-color: var(--_bd-hover);
   transform: translateY(1px);
 }
 .fd-button:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
+/* Contour épais (2 px, `rim`) : réservé à l'action principale, la seule de la vue. Les autres boutons ont un
+   contour fin (1,5 px) : un secondaire ne rivalise plus avec elle. */
 .fd-button--primary {
   --_bg: var(--sakura);
   --_fg: var(--on-sakura);
   --_bg-hover: var(--sakura-press);
+  --_bw: var(--border-ink);
+  --_bd: var(--rim);
+  --_bd-hover: var(--rim);
 }
 .fd-button--danger {
   --_bg: var(--enji);
   --_fg: var(--on-enji);
   --_bg-hover: var(--enji-press);
+  --_bd: var(--enji-press);
+  --_bd-hover: var(--enji-press);
 }
 .fd-button--success {
   --_bg: var(--tokiwa);
   --_fg: var(--on-tokiwa);
   --_bg-hover: var(--tokiwa-press);
+  --_bd: var(--tokiwa-press);
+  --_bd-hover: var(--tokiwa-press);
 }
+/* Fantôme : même boîte que le secondaire (contour fin), mais sans trait au repos ni au survol ; il apparaît
+   à l'appui seulement. Un texte d'action qui ne saute pas de taille. */
 .fd-button--ghost {
   --_bd: transparent;
+  --_bd-hover: transparent;
   --_bg: transparent;
+}
+.fd-button--ghost:active {
+  --_bd-hover: var(--line-strong);
 }
 .fd-button--sm {
   --_h: 36px;
@@ -92,11 +112,13 @@
   --_bg-hover: var(--surface-sunken);
   --_fg: var(--ink-muted);
   --_bd: var(--line);
+  --_bd-hover: var(--line);
   cursor: not-allowed;
   transform: none;
 }
 .fd-button--ghost:disabled {
   --_bd: transparent;
+  --_bd-hover: transparent;
   --_bg: transparent;
 }
 .fd-button[aria-busy='true'] {
