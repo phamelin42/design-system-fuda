@@ -6,10 +6,10 @@
   display: flex;
   justify-content: space-between;
   gap: var(--space-3);
-  font: 700 14px/1.4286 var(--font-text);
+  font: 700 14px/1.428572 var(--font-text);
 }
 .fd-progress__value {
-  font: 500 12px/1.6667 var(--font-text);
+  font: 500 12px/1.666667 var(--font-text);
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }

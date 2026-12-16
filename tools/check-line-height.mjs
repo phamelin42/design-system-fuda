@@ -6,8 +6,10 @@ import { join, relative } from 'node:path';
 
 const roots = ['projects/fuda/src', 'projects/fuda/stories'];
 
-// Exceptions justifiées : `fichier:motif` (aucune aujourd'hui).
-const exceptions = [];
+// Exceptions justifiées : `fichier:motif`.
+// - app-bar : Dela Gothic One a de grands jambages, l'interligne y est réglé à la mesure (1,5 em moins 2 px) ; le
+//   plancher en px ne vaut que pour le texte à 100 %, `1.5em` reprend la main dès que le texte grandit (e2e text-size).
+const exceptions = ['app-bar.scss:line-height: max(28px'];
 
 const files = (dir) =>
   readdirSync(dir).flatMap((name) => {

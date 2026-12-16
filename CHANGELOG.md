@@ -8,6 +8,8 @@ Les versions suivent [semver](https://semver.org/lang/fr/). En 0.x, une rupture 
 
 Interlignes sans unité : le texte agrandi ne se chevauche plus (WCAG 1.4.4, 1.4.12). Rien à changer dans une application, sauf un `line-height` en px posé par l'application elle-même, à remplacer de la même façon.
 
+L'avatar ne rogne plus ses initiales quand le texte est agrandi : sa pastille a une taille minimale (et non plus fixe) et grandit avec elles ; la photo et l'emblème la remplissent sans en décider la taille.
+
 ## 0.6.1
 
 Correctifs et une entrée pour les commandes de la 0.6.0, trouvés à l'usage dans Jeanette. Rien à changer dans une application qui monte de la 0.6.0.
