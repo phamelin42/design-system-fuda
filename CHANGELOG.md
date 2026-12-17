@@ -4,6 +4,15 @@ Les versions suivent [semver](https://semver.org/lang/fr/). En 0.x, une rupture 
 
 ## Non publié
 
+## 0.6.3
+
+Les cartes du thème Nuit se détachent mieux du fond (revue de design de Jeanette, V15). **Le thème Jour ne change pas** (mêmes valeurs, mêmes captures). Rien à changer dans une application.
+
+- `surface-raised` en Nuit passe de `#342E5C` à `#3C3667` : 1,51:1 avec `surface` (1,33:1 avant). Champs, toasts, dialogues et menus, posés sur la même surface, suivent. `ink` (9,9:1), `ink-muted` (5,7:1) et toutes les couleurs de texte restent à 4,5:1 au moins sur elle.
+- `line-strong` en Nuit passe de `#8D86B5` à `#948DBC` : il garde 3,5:1 au moins sur la nouvelle `surface-raised` (3,55:1 ; 3,24:1 sans ce réglage) et monte un peu sur `surface` (5,36:1, 4,90:1 avant). Il sert de bord aux champs, cases et chips et de piste au switch éteint. Le Jour ne change pas.
+- Nouveau token `line-card` : bord décoratif des cartes de liste. Égal à `line` en Jour, `#544E7F` en Nuit (2,19:1 avec `surface`, contre 1,93:1 pour `line`). `fd-section` l'utilise à la place de `line` ; `line` reste inchangé pour les séparateurs.
+- Test de contraste : écart `surface-raised` / `surface` d'au moins 1,5:1 en Nuit, `line-card` à 2:1, `ink`, `ink-muted` et `line-strong` sur `surface-raised`.
+
 ## 0.6.2
 
 Interlignes sans unité : le texte agrandi ne se chevauche plus (WCAG 1.4.4, 1.4.12). Rien à changer dans une application, sauf un `line-height` en px posé par l'application elle-même, à remplacer de la même façon.

@@ -6,6 +6,7 @@
   --surface-raised: #FFFFFF;
   --surface-sunken: #F6EBEE;
   --line: #EBDCE1;
+  --line-card: #EBDCE1;
   --line-strong: #827790;
   --ink: #4A4470;
   --ink-muted: #665F81;
@@ -51,10 +52,11 @@
 /* Le thème Nuit ne s'active que par data-theme="dark" sur <html>, jamais par prefers-color-scheme. */
 [data-theme="dark"] {
   --surface: #1F1B36;
-  --surface-raised: #342E5C;
+  --surface-raised: #3C3667;
   --surface-sunken: #171428;
   --line: #4C4676;
-  --line-strong: #8D86B5;
+  --line-card: #544E7F;
+  --line-strong: #948DBC;
   --ink: #F6F1FA;
   --ink-muted: #BDB6D6;
   --on-ink: #1F1B36;

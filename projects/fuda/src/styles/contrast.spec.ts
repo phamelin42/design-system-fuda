@@ -96,9 +96,37 @@ describe('marges de contraste', () => {
     });
   }
 
-  it('une carte se détache du fond en Nuit : au moins 1,3:1 entre surface-raised et surface', () => {
+  it('une carte se détache du fond en Nuit : au moins 1,5:1 entre surface-raised et surface', () => {
     expect(
       contrast(resolve('surface-raised', 'dark'), resolve('surface', 'dark')),
-    ).toBeGreaterThanOrEqual(1.3);
+    ).toBeGreaterThanOrEqual(1.5);
   });
+
+  it('le bord des cartes de liste est net en Nuit : au moins 2:1 avec surface', () => {
+    expect(
+      contrast(resolve('line-card', 'dark'), resolve('surface', 'dark')),
+    ).toBeGreaterThanOrEqual(2);
+  });
+
+  it('le bord des cartes de liste vaut line en Jour', () => {
+    expect(resolve('line-card', 'light')).toBe(resolve('line', 'light'));
+  });
+
+  // Surface surélevée de la Nuit : texte, bord des champs et teintes douces restent lisibles.
+  it.each([
+    ['ink', 4.5],
+    ['ink-muted', 4.5],
+    ['line-strong', 3],
+  ])('%s sur surface-raised en Nuit : au moins %s:1', (token, min) => {
+    expect(
+      contrast(resolve(token, 'dark'), resolve('surface-raised', 'dark')),
+    ).toBeGreaterThanOrEqual(min);
+  });
+
+  it.each(colors.filter((c) => c.name.endsWith('-soft')).map((c) => [c.name]))(
+    'ink sur %s en Nuit : au moins 4,5:1',
+    (soft) => {
+      expect(contrast(resolve('ink', 'dark'), resolve(soft, 'dark'))).toBeGreaterThanOrEqual(4.5);
+    },
+  );
 });
