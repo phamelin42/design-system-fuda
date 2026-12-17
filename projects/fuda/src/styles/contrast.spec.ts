@@ -89,12 +89,9 @@ describe('marges de contraste', () => {
         4.7,
       );
     });
-    // En Nuit, line-strong sur surface-raised passe à 3,24:1 : la carte plus claire (revue V15) coûte 0,4 point
-    // de marge, le seuil WCAG 1.4.11 (3:1) reste tenu avec 0,2 point de marge.
     it.each(COMPONENT)(`%s sur %s : au moins 3,5:1 (${theme})`, (token, background) => {
-      const min = theme === 'dark' && background === 'surface-raised' ? 3.2 : 3.5;
       expect(contrast(resolve(token, theme), resolve(background, theme))).toBeGreaterThanOrEqual(
-        min,
+        3.5,
       );
     });
   }
